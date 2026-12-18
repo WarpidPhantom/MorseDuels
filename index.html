@@ -1204,7 +1204,7 @@ function glock(on){
   GLOCK=on;document.body.classList.toggle('glock',on);
 }
 {const st=document.createElement('style');st.textContent='.glock #ddgm,.glock #ddqt,.glock #setup{pointer-events:none}.glock .srow[data-k]'+PERS.map(k=>':not([data-k="'+k+'"])').join('')+'{pointer-events:none;opacity:.55}';document.head.appendChild(st)}
-{const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if((DEV&&!/^duel(Accts?|Banned|DevCfg)$/.test(k))||(GLOCK&&/^duel(Modes|Pref)?$/.test(k)))return;return _si.call(this,k,v)}}
+{const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if((DEV&&!/^duel(Accts?|Banned|DevCfg|Seen)$/.test(k))||(GLOCK&&/^duel(Modes|Pref)?$/.test(k)))return;return _si.call(this,k,v)}}
 function devUI(){
   let b=document.getElementById('devb');
   decor();
@@ -1221,7 +1221,7 @@ $('#fl').addEventListener('pointerdown',e=>{
   try{d==='.'?sfx.dot():sfx.dash()}catch(x){}
   t.style.visibility='hidden';setTimeout(()=>t.style.visibility='',2500);
   seq.push(d);seq=seq.slice(-5);clearTimeout(tm);tm=setTimeout(()=>seq=[],4000);
-  if(seq.join('')==='.-...'){seq=[];DEV=!DEV;devUI()}
+  if(seq.join('')==='.-...'){seq=[];if(DEV||(window.devAllowed&&devAllowed())){DEV=!DEV;devUI()}else window.devDeny&&devDeny()}
 })}
 {const _su=setup;setup=function(){_su();gateGo()};const _ps=paintStars;paintStars=function(){_ps();decor()}}
 function buy(id){if(has(id))return true;if(STARS<COST[id])return false;OWN.push(id);try{localStorage.setItem('duelOwned',JSON.stringify(OWN))}catch(e){}addStars(-COST[id]);return true}
@@ -3051,11 +3051,11 @@ function refresh(){const ov=$('acct');if(!ov||ov.hidden)return;const f=document.
 function arender(){
   const ov=$('acct');
   const rows=ACC.map(x=>{
-    const pr=PRS[x.id],st=x.banned?'banned':!x.ph?'no password yet':pr&&pr.ok?'reachable from other devices':CF[x.id]?'name in use on another device':window.Peer?'connecting…':'offline';
+    const pr=PRS[x.id],st=x.delAt?'deletes in '+fmtLeft(x.delAt):x.banned?'banned':!x.ph?'no password yet':pr&&pr.ok?'reachable from other devices':CF[x.id]?'name in use on another device':window.Peer?'connecting…':'offline';
     const g=(GS[x.id]||[]).filter(c=>c.open),log=x.log||[],liveN=log.filter(e=>!e.rev).length;
     const ents=log.map((e,i)=>'<div class="lg'+(e.rev?' rv':'')+'"><span>'+esc(fmtT(e.t))+' · '+esc(e.dev||'Device')+'<br>'+(e.ds?(e.ds>0?'+':'')+e.ds+' Stars':'')+((e.add||[]).length?(e.ds?', ':'')+'unlocked '+e.add.map(k=>esc((typeof NAMES!=='undefined'&&NAMES[k])||k)).join(', '):'')+'</span>'+(e.rev?'<em>Reverted</em>':'<button class="rvb" data-i="'+i+'">Revert</button>')+'</div>').reverse().join('');
     return '<div class="sr acr" data-id="'+x.id+'"><div class="ar1"><div class="ar2"><i class="av" style="background:'+esc(x.c)+'">'+esc(x.n[0].toUpperCase())+'</i><div style="min-width:0"><b>'+esc(x.n)+'</b><small>'+(x.stars|0)+' Stars · '+st+'</small></div></div>'
-      +'<div class="ar3"><button class="use"'+(x.banned?' disabled>Banned':x.id===CUR&&!REM?' disabled>Active':'>Use')+'</button><button class="ed">'+(ST.edit===x.id?'Editing':'Edit')+'</button><button class="del">'+(ST.sure===x.id?'Sure?':'Delete')+'</button></div></div>'
+      +'<div class="ar3"><button class="use"'+(x.banned?' disabled>Banned':x.id===CUR&&!REM?' disabled>Active':'>Use')+'</button><button class="ed">'+(ST.edit===x.id?'Editing':'Edit')+'</button><button class="del">'+(x.delAt?'Cancel delete':ST.sure===x.id?'Sure?':'Delete')+'</button></div></div>'
       +(ST.edit===x.id?EDITHTML:'')+(g.length?'<small class="gst">'+esc(g[0].dev||'Another device')+' is using this account now.</small>':'')
       +(x.ph?'':'<div class="pwr"><input class="pwi" type="password" maxlength="40" placeholder="Set a password (4+ characters)" autocomplete="new-password"><button class="pws">Save</button></div>')
       +(log.length?'<details'+(ST.open[x.id]?' open':'')+'><summary>Changes from other devices ('+liveN+' active)</summary>'+(liveN>1?'<button class="rva">Revert all</button>':'')+ents+'</details>':'')
@@ -3072,9 +3072,8 @@ function arender(){
   ov.querySelectorAll('.acr').forEach(r=>{const id=r.dataset.id,a=ACC.find(x=>x.id===id);if(!a)return;
     r.querySelector('.use').onclick=()=>{if(REM)endRemote('');acctSave();CUR=id;asave();kickGuests(id,'The owner started using this account.');aload();arender()};
     r.querySelector('.del').onclick=()=>{
-      if(ST.sure!==id){ST.sure=id;arender();setTimeout(()=>{if(ST.sure===id){ST.sure=null;refresh()}},3000);return}
-      ST.sure=null;kickGuests(id,'This account was deleted.');const p=PRS[id];if(p){try{p.p.destroy()}catch(e){}delete PRS[id]}
-      ACC=ACC.filter(x=>x.id!==id);if(CUR===id){CUR=ACC[0]?ACC[0].id:null;aload()}asave();acctUI();arender()};
+      if(!a.delAt&&ST.sure!==id){ST.sure=id;arender();setTimeout(()=>{if(ST.sure===id){ST.sure=null;refresh()}},3000);return}
+      ST.sure=null;if(a.delAt)delete a.delAt;else a.delAt=Date.now()+DELMS;asave();acctUI();arender()};
     const pws=r.querySelector('.pws');if(pws)pws.onclick=async()=>{const v=r.querySelector('.pwi').value;if(v.length<4){r.querySelector('.pwi').focus();return}const h=await mkhash(v);a.salt=h.salt;a.ph=h.ph;asave();arender()};
     const det=r.querySelector('details');if(det)det.addEventListener('toggle',()=>{ST.open[id]=det.open});
     r.querySelectorAll('.rvb').forEach(b=>b.onclick=()=>{revert(a,+b.dataset.i);arender()});
@@ -3110,6 +3109,7 @@ function arender(){
       else if(ST.pw.length<4)ST.err='The password needs at least 4 characters.';
       if(ST.err){arender();return}
       ST.busy=true;arender();
+      if(n.toLowerCase()===DEVNAME&&!(await keyOk(window.prompt?prompt('This name is reserved. Enter the developer key:'):''))){ST.busy=false;ST.err='That name is reserved.';arender();return}
       const r=await claim(n);ST.busy=false;
       if(r.st==='taken'){ST.err='That name is already taken. Pick another one.';arender();return}
       if(ACC.length>=MAXA){try{r.p&&r.p.destroy()}catch(e){}ST.err='You already have 3 accounts.';arender();return}
@@ -3147,6 +3147,38 @@ window.isBanned=n=>BANS.includes(String(n).toLowerCase());
 window.acctBanned=()=>{const a=cur();return !!(a&&a.banned)};
 const hex2hsv=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let hh=0;if(d){hh=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60;if(hh<0)hh+=360}return[hh,mx?d/mx:0,mx]};
 const EDITHTML='<div class="aed"><p class="hint">Pick a new color</p><div class="wh"><canvas id="aew" width="220" height="220"></canvas><div class="wr"><div class="pv" id="aepv"></div><input id="aev" type="range" min="25" max="100"><small>Brightness</small></div></div><input class="aep" type="password" maxlength="40" placeholder="New password (optional, 4+ characters)" autocomplete="new-password"><p class="er" id="aeer"></p><div class="ar3"><button class="aes">Save</button><button class="aec">Cancel</button></div></div>';
+const DELMS=2*864e5;
+const fmtLeft=t=>{const m=Math.max(0,Math.ceil((t-Date.now())/6e4)),dd=m/1440|0,h=(m%1440)/60|0;return dd?dd+'d '+h+'h':h?h+'h '+(m%60)+'m':(m%60)+'m'};
+const ago=t=>{if(!t)return'a while ago';const m=Math.floor((Date.now()-t)/6e4);return m<1?'just now':m<60?m+'m ago':m<1440?(m/60|0)+'h ago':(m/1440|0)+'d ago'};
+let SEEN={};try{SEEN=JSON.parse(localStorage.getItem('duelSeen'))||{}}catch(e){}
+const sseen=()=>{try{localStorage.setItem('duelSeen',JSON.stringify(SEEN))}catch(e){}};
+function seeAcc(n,c,dv,ex){
+  const k=String(n||'').toLowerCase();if(!k||k==='player')return false;
+  let o=SEEN[k],ch=false;if(!o){o=SEEN[k]={n:String(n).slice(0,14)};ch=true}
+  if(c&&/^#[0-9a-f]{6}$/i.test(c)&&o.c!==c){o.c=c;ch=true}
+  if(dv&&!o.dev){o.dev=1;ch=true}
+  if(ex)for(const x in ex)if(o[x]!==ex[x]){o[x]=ex[x];ch=true}
+  if(!o.t||Date.now()-o.t>60000){o.t=Date.now();ch=true}
+  return ch;
+}
+const applyInfo=i=>{seeAcc(i.n,i.c,0,{stars:i.stars,banned:i.banned,delAt:i.delAt,on:1,chk:Date.now()});sseen()};
+function collect(){
+  let ch=false;
+  ACC.forEach(a=>{if(seeAcc(a.n,a.c,0,{stars:a.stars|0,banned:!!a.banned,delAt:a.delAt||0,own:1}))ch=true});
+  (window.netPpl?netPpl():[]).forEach(x=>{if(seeAcc(x.n,x.c,x.dev))ch=true});
+  if(ch)sseen();
+}
+setInterval(collect,2000);
+/* deleting an account takes 2 days. Until then it can be cancelled. */
+function finalDelete(a){
+  kickGuests(a.id,'This account was deleted.');
+  const p=PRS[a.id];if(p){try{p.p.destroy()}catch(e){}delete PRS[a.id]}
+  ACC=ACC.filter(x=>x!==a);delete SEEN[a.n.toLowerCase()];sseen();
+  if(CUR===a.id){CUR=ACC[0]?ACC[0].id:null;aload()}
+  asave();acctUI();refresh();
+}
+function sweep(){ACC.filter(a=>a.delAt&&a.delAt<=Date.now()).forEach(finalDelete)}
+setInterval(sweep,60000);sweep();
 let DF=0,DL=0;
 const keyOk=async k=>{
   if(Date.now()<DL)return false;
@@ -3167,10 +3199,11 @@ async function devApply(a,d,out){
   }else if(op==='unban'){
     delete a.banned;msg=a.n+' is unbanned.';
   }else if(op==='delete'){
-    kickGuests(a.id,'This account was deleted.');
-    const p=PRS[a.id];if(p){try{p.p.destroy()}catch(e){}delete PRS[a.id]}
-    ACC=ACC.filter(x=>x!==a);if(CUR===a.id){CUR=ACC[0]?ACC[0].id:null;aload()}
-    msg=a.n+' was deleted.';
+    if(!a.delAt)a.delAt=Date.now()+DELMS;msg=a.n+' will be deleted in '+fmtLeft(a.delAt)+'. Cancel it any time before then.';
+  }else if(op==='canceldel'){
+    delete a.delAt;msg='Deletion of '+a.n+' was cancelled.';
+  }else if(op==='info'){
+    out({devr:{ok:1,msg:'',info:{n:a.n,c:a.c,stars:a.stars|0,banned:!!a.banned,delAt:a.delAt||0}}});return;
   }else{out({devr:{ok:0,msg:'Unknown command.'}});return}
   asave();if(op!=='delete'&&a.id===CUR&&!REM)aload();acctUI();refresh();
   out({devr:{ok:1,msg}});
@@ -3195,8 +3228,11 @@ const DST={name:'',amt:'',key:'',msg:'',ok:true,sure:null,nk:'',nh:'',ms:''};
 {const dp=document.createElement('div');dp.id='devp';dp.className='ov';dp.hidden=true;document.body.appendChild(dp)}
 function openDev(){$('devp').hidden=false;drender()}
 function drender(){
-  const ov=$('devp'),net=window.netInfo?netInfo():{on:false,host:false},my=window.me(),ppl=window.netPpl?netPpl():[];
+  DST.sig=sig();
+  const ov=$('devp'),sy=$('devp').scrollTop,net=window.netInfo?netInfo():{on:false,host:false},my=window.me(),ppl=window.netPpl?netPpl():[];
   const plh=ppl.length?ppl.map(x=>'<div class="sr"><span><b>'+esc(x.n)+'</b>'+(x.dev?'<em class="dvb">DEV</em>':'')+'<small>'+(x.n===my.n?'You':'In your lobby')+'</small></span><span class="ar3"><button data-pick="'+esc(x.n)+'">Select</button>'+(net.host&&x.n!==my.n?'<button data-kick="'+esc(x.id)+'">Kick</button>':'')+'</span></div>').join(''):'<p class="hint">Nobody is in a lobby with you right now.</p>';
+  const kl=Object.values(SEEN).sort((x,y)=>x.n.localeCompare(y.n)).map(o=>'<div class="sr"><span style="display:flex;align-items:center;gap:8px;min-width:0"><i class="av" style="background:'+esc(o.c||'#8794a8')+'">'+esc(o.n[0].toUpperCase())+'</i><span style="min-width:0"><b>'+esc(o.n)+'</b>'+(o.dev?'<em class="dvb">DEV</em>':'')+'<small>'+(o.stars!=null?o.stars+' Stars · ':'')+(o.banned?'Banned · ':'')+(o.delAt?'Deletes in '+fmtLeft(o.delAt)+' · ':'')+(o.own?'This device':o.on===1?'Online':o.on===0?'Offline':'Seen '+ago(o.t))+'</small></span></span><span class="ar3"><button data-pick="'+esc(o.n)+'">Select</button>'+(o.own?'':'<button data-forget="'+esc(o.n.toLowerCase())+'">Forget</button>')+'</span></div>').join('');
+  const nk=Object.keys(SEEN).length;
   const bl=BANS.length?BANS.map(x=>'<div class="sr"><span><b>'+esc(x)+'</b></span><button data-unb="'+esc(x)+'">Unban</button></div>').join(''):'<p class="hint">No banned names.</p>';
   const sure=DST.sure&&DST.sure===normName(DST.name).toLowerCase();
   ov.innerHTML='<div class="screen" style="margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column"><h2>Developer settings</h2><div class="starbadge devon">'+ic('wrench')+'Developer mode is on</div>'
@@ -3205,7 +3241,8 @@ function drender(){
    +'<div class="sr"><span>Show DEV badge<small>Seen by others in lobbies and chat</small></span><button id="tbadge">'+(DSET.badge!==false?'On':'Off')+'</button></div>'
    +'<div class="sr dsec"><b>My stars</b><small>You have '+STARS+' now.</small><div class="pwr"><input id="dms" type="number" inputmode="numeric" min="0" max="1000000" placeholder="Amount"><button id="dmss">Set</button></div></div>'
    +'<h3 class="dh">Players in your lobby</h3>'+plh
-   +'<div class="sr dsec"><b>Account tools</b><p class="hint">Works on any account whose main device is online. Pick a player above or type a name.</p><input id="dn" maxlength="14" placeholder="Account name" autocomplete="off"><input id="da" type="number" inputmode="numeric" min="0" max="1000000" placeholder="Stars amount (for Set stars)"><div class="drow"><button id="dset">Set stars</button><button id="dban">Ban</button><button id="dunb">Unban</button><button id="ddel">'+(sure?'Sure?':'Delete')+'</button></div><p id="dm" class="'+(DST.ok?'hint':'er')+'">'+esc(DST.msg)+'</p></div>'
+   +'<div class="sr dsec"><b>Account tools</b><p class="hint">Works on any account whose main device is online. Pick a player above or type a name.</p><input id="dn" maxlength="14" placeholder="Account name" autocomplete="off"><input id="da" type="number" inputmode="numeric" min="0" max="1000000" placeholder="Stars amount (for Set stars)"><div class="drow"><button id="dset">Set stars</button><button id="dlook">Look up</button><button id="dban">Ban</button><button id="dunb">Unban</button><button id="ddel">'+(sure?'Sure?':'Delete (2 days)')+'</button><button id="dcan">Cancel delete</button></div><p id="dm" class="'+(DST.ok?'hint':'er')+'">'+esc(DST.msg)+'</p></div>'
+   +'<h3 class="dh">All known accounts ('+nk+')</h3>'+(kl||'<p class="hint">No accounts seen yet.</p>')+'<p class="hint">Lists accounts on this device and everyone you have met in a lobby. There is no central server, so Check all asks each one online for its Stars and status (needs the key).</p><button id="dchk">Check all</button>'
    +'<h3 class="dh">Banned names</h3>'+bl
    +'<div class="sr dsec"><b>Change the developer key</b><p class="hint">Type a new key, tap Make hash, then replace DEVKEY in the code with the result.</p><div class="pwr"><input id="dnk" placeholder="New key" autocomplete="off"><button id="dmh">Make hash</button></div><p class="hint" style="word-break:break-all;-webkit-user-select:text;user-select:text">'+esc(DST.nh)+'</p></div>'
    +'<button id="doff">Turn developer mode off</button><button id="dclose">Back</button></div>';
@@ -3229,9 +3266,10 @@ function drender(){
     const r=await devSend(n,op,DST.amt,DST.key),low=n.toLowerCase();
     if(op==='ban'&&!BANS.includes(low)){BANS.push(low);sdev()}
     if(op==='unban'&&r.ok){BANS=BANS.filter(x=>x!==low);sdev()}
+    if(r.ok&&r.info){applyInfo(r.info);r.msg=r.info.n+': '+r.info.stars+' Stars'+(r.info.banned?', banned':'')+(r.info.delAt?', deletes in '+fmtLeft(r.info.delAt):'')+'.'}
     DST.msg=r.msg+(op==='ban'&&!r.ok?' The name is still blocked from your lobbies.':'');DST.ok=!!r.ok;drender();
   };
-  g('#dset').onclick=()=>run('stars');g('#dban').onclick=()=>run('ban');g('#dunb').onclick=()=>run('unban');g('#ddel').onclick=()=>run('delete');
+  g('#dlook').onclick=()=>run('info');g('#dcan').onclick=()=>run('canceldel');g('#dset').onclick=()=>run('stars');g('#dban').onclick=()=>run('ban');g('#dunb').onclick=()=>run('unban');g('#ddel').onclick=()=>run('delete');
   ov.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{DST.name=b.dataset.pick;DST.sure=null;drender()});
   ov.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{netKick(b.dataset.kick);setTimeout(()=>{if(!$('devp').hidden)drender()},700)});
   ov.querySelectorAll('[data-unb]').forEach(b=>b.onclick=()=>{
@@ -3241,9 +3279,21 @@ function drender(){
   });
   g('#dmh').onclick=()=>{if(!DST.nk)return;sha(DST.nk).then(h=>{DST.nh=h;drender()})};
   g('#doff').onclick=()=>{DEV=false;devUI()};
+  ov.querySelectorAll('[data-forget]').forEach(b=>b.onclick=()=>{delete SEEN[b.dataset.forget];sseen();drender()});
+  g('#dchk').onclick=async()=>{
+    if(!DST.key){DST.msg='Enter the developer key at the top first.';DST.ok=false;return drender()}
+    const names=Object.values(SEEN).filter(o=>!o.own).map(o=>o.n);let bad=null,i=0;
+    for(let k=0;k<names.length&&!bad;k+=5){
+      DST.msg='Checking '+Math.min(names.length,k+5)+' of '+names.length+'…';DST.ok=true;if(!$('devp').hidden)drender();
+      await Promise.all(names.slice(k,k+5).map(async n=>{const r=await devSend(n,'info','',DST.key);if(r.ok&&r.info)applyInfo(r.info);else if(/developer key/i.test(r.msg))bad=r.msg;else{seeAcc(n,null,0,{on:0,chk:Date.now()});sseen()}}));
+    }
+    DST.msg=bad||'Checked '+names.length+' account'+(names.length===1?'':'s')+'.';DST.ok=!bad;drender();
+  };
   g('#dclose').onclick=()=>{ov.hidden=true};
+  ov.scrollTop=sy;
 }
-setInterval(()=>{const o=$('devp');if(o&&!o.hidden&&!(document.activeElement&&/INPUT/.test(document.activeElement.tagName)))drender()},3000);
+const sig=()=>JSON.stringify([window.netPpl?netPpl().map(x=>[x.n,x.dev]):0,BANS,STARS,Object.keys(SEEN).length,ACC.map(a=>[a.n,a.stars,a.banned,a.delAt])]);
+setInterval(()=>{const o=$('devp');if(o&&!o.hidden&&!(document.activeElement&&/INPUT/.test(document.activeElement.tagName))&&sig()!==DST.sig)drender()},3000);
 window.devHook=()=>{
   document.querySelectorAll('#devtag,.devchip,#devset').forEach(e=>e.remove());
   if(DEV){
@@ -3255,6 +3305,12 @@ window.devHook=()=>{
   }else{const o=$('devp');if(o)o.hidden=true}
   window.netWho&&netWho();
 };
+
+/* Only the account named WarpidPhantom may use developer mode. */
+const DEVNAME='warpidphantom';
+window.devAllowed=()=>{const a=cur();return !!(a&&!a.banned&&a.n.toLowerCase()===DEVNAME)};
+window.devDeny=()=>toast('Developer mode is only for WarpidPhantom. Switch to that account first.');
+setInterval(()=>{if(DEV&&!devAllowed()){DEV=false;devUI();devDeny()}},1500);
 
 aload();
 ACC.forEach((a,i)=>setTimeout(()=>reg(a),800+i*400));
@@ -3345,6 +3401,7 @@ body.cmenu #bchat{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #devp .devon{align-self:center}
 #devp .dh{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.04em;text-align:left;margin:6px 6px 0}
 #devset{margin-bottom:4px}
+#devp,#devp .screen,#devp .screen>*{animation:none!important}
 /* account editing */
 .ar1{flex-wrap:wrap}
 .aed{display:flex;flex-direction:column;gap:6px}
