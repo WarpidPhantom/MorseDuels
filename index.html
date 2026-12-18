@@ -644,6 +644,7 @@ body.cpu #p0 .spk{width:44px;height:44px}
 <p>A wrong answer costs you a point (never below zero) and locks you out for a moment.</p>
 <p>Solo trainer (its options are inside the trainer): learn each character with its verbal mnemonic, then drill by keying, reading or listening. Characters you miss come up more often.</p><p>Woodpecker tab: solve the whole set in a fixed order, then repeat it in new cycles, each one faster than the last. Accuracy comes first, then speed. Each cycle aims to beat 70% of your previous time.</p>
 <p>Verbal mnemonics: capital syllables are long sounds (dah), lowercase ones are short (dit). Find the full cheat chart, with mnemonics, under Settings, Chart.</p>
+<p>Typing indicator (in a mode's Controls options): typed codes show as plain dots, so nobody can read your answer. Confirm answer button: your answer is only checked when you press Confirm.</p>
 <button data-go="home"><span data-i="back"></span>Back</button>
 </div>
 </div>
@@ -692,37 +693,37 @@ const ALL=Object.keys(M).filter(x=>isNaN(x)),SETS={'Beginner (ETIANM)':[...'ETIA
 const OPT={win:['Points to win',[5,10,15,20]],set:['Characters',Object.keys(SETS)],lock:['Lockout seconds',[0.5,1.2,2,3]],opts:['Answer choices',[2,4,6]],flip:['Flip top player',['On','Off']],sound:['Sound',['On','Off']],vol:['Volume',['Low','Medium','High']],pitch:['Tone pitch (Hz)',[450,600,750]],wpm:['Listen speed (WPM)',[8,12,18,25]],
   time:['Match length (s)',[30,60,90,120]],rtime:['Round timer (s)',[3,5,8,12]],lives:['Lives (hearts)',[1,3,5]],tug:['Tug distance',[3,5,7]],count:['Start countdown',['Off','On']],combo:['Combo bonus',['Off','On']],power:['Jam power-up',['Off','On']],
   kb:['Key buttons',['Two','One']],khold:['One button hold delay (ms)',[150,220,300,400,500]],bmap:['Map',['Random','Dark room','Starry night','Sonar','Frozen glass']],bdiff:['Bomb difficulty',['Easy','Medium','Hard']],bombs:['Bombs per run',[1,3,5]],bswap:['Swap roles each bomb',['Off','On']],bramp:['Ramp up difficulty',['Off','On']],bclue:['Clue type',['Morse','Letter']],
-  dq:['Question per player',['Same','Different']],style:['Style',['Battle','Team']],diff:['Difficulty',['Easy','Medium','Hard']],waves:['Waves (team)',[3,5,8]],spd:['Drone speed',[0.5,0.75,1,1.25,1.5,2]],hint:['Code on drones',['Off','On']],tnext:['Auto-advance',['Off','Fast','Normal','Slow']],tmn:['Mnemonic on mistakes',['Off','On']],keytick:['Key tones',['Off','On']],theme:['Theme',['Auto','Light','Dark']],anim:['Animations',['Full','Reduced']],bg:['Background motion',['Off','On']],haptic:['Haptics',['Off','On']],show:['Code visible for (s)',[1,2,3,5]],lstep:['New letter every (rounds)',[1,2,3,5]]};
-const S={win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',combo:'On',power:'On',tnext:'Normal',kb:'Two',khold:220,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2,lstep:2};
+  dq:['Question per player',['Same','Different']],style:['Style',['Battle','Team']],diff:['Difficulty',['Easy','Medium','Hard']],waves:['Waves (team)',[3,5,8]],spd:['Drone speed',[0.5,0.75,1,1.25,1.5,2]],hint:['Code on drones',['Off','On']],tnext:['Auto-advance',['Off','Fast','Normal','Slow']],tmn:['Mnemonic on mistakes',['Off','On']],keytick:['Key tones',['Off','On']],theme:['Theme',['Auto','Light','Dark']],anim:['Animations',['Full','Reduced']],bg:['Background motion',['Off','On']],haptic:['Haptics',['Off','On']],show:['Code visible for (s)',[1,2,3,5]],lstep:['New letter every (rounds)',[1,2,3,5]],mask:['Typing indicator',['Off','On']],confirm:['Confirm answer button',['Off','On']]};
+const S={win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',combo:'On',power:'On',tnext:'Normal',kb:'Two',khold:220,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2,lstep:2,mask:'Off',confirm:'Off'};
 try{const v=JSON.parse(localStorage.getItem('duel'))||{};for(const k in OPT)if(OPT[k][1].includes(v[k]))S[k]=v[k]}catch(e){}
 let L=ALL,timer,audio,master,mcur;
 /* Every mode keeps its own copy of its options. S holds the values in use. */
-const BASE=['set','opts','lock','dq','kb','khold','combo','power','count'];
+const BASE=['set','opts','lock','dq','kb','khold','confirm','mask','combo','power','count'];
 const MODE_KEYS={
   race:['win',...BASE],
   timed:['time',...BASE],
-  rush:['win','rtime','set','opts','lock','kb','khold','combo','power','count'],
+  rush:['win','rtime','set','opts','lock','kb','khold','confirm','mask','combo','power','count'],
   survival:['lives',...BASE],
   tug:['tug',...BASE],
-  sudden:['win','set','opts','dq','kb','khold','combo','power','count'],
+  sudden:['win','set','opts','dq','kb','khold','confirm','mask','combo','power','count'],
   streak:['win',...BASE],
   golden:['win',...BASE],
   quick:['win',...BASE],steal:['win',...BASE],deuce:['win',...BASE],blackout:['win','show',...BASE],ladder:['win','lstep',...BASE],tattack:['time',...BASE],
   blitz:['lives','rtime',...BASE],
   bomb:['bmap','bdiff','bclue','bombs','bswap','bramp','lives','kb','khold','count'],
-  storm:['style','diff','spd','lives','waves','set','hint','count'],
+  storm:['style','diff','spd','lives','waves','set','hint','mask','count'],
   trainer:['set','opts','kb','khold','tnext','tmn']
 };
 const CFG={};
 {let v={};try{v=JSON.parse(localStorage.getItem('duelModes'))||{}}catch(e){}
   for(const m in MODE_KEYS){CFG[m]={};for(const k of MODE_KEYS[m])CFG[m][k]=OPT[k][1].includes(v[m]&&v[m][k])?v[m][k]:S[k]}}
 const saveM=()=>{try{localStorage.setItem('duelModes',JSON.stringify(CFG))}catch(e){}};
-const useMode=m=>Object.assign(S,{dq:'Same',kb:'Two'},CFG[m]);
+const useMode=m=>Object.assign(S,{dq:'Same',kb:'Two',mask:'Off',confirm:'Off'},CFG[m]);
 const VOL={Low:.45,Medium:1,High:1.7};
 const vib=x=>{if(S.haptic==='On')try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
 const saveS=()=>{try{localStorage.setItem('duel',JSON.stringify(S))}catch(e){}};
 const TABS=[['Sound',[['Volume',['sound','vol','keytick']],['Tones',['pitch','wpm']]]],['Display',[['Look',['theme','anim','bg','flip']],['Feel',['haptic']]]],['Chart',[['Codes','codes'],['Mnemonics','mn']]]];
-const LBL={bmap:{Random:'Mix','Dark room':'Dark','Starry night':'Stars','Frozen glass':'Frost'},spd:{0.5:'0.5×',0.75:'0.75×',1:'1×',1.25:'1.25×',1.5:'1.5×',2:'2×'},set:{'Beginner (ETIANM)':'Beginner','All letters':'Letters','Letters and numbers':'+ Numbers'}},SUF={khold:' ms',spd:'×',win:' pts',lock:' s',pitch:' Hz',wpm:' WPM',time:' s',rtime:' s',show:' s',lstep:' rd'};
+const LBL={mask:{Off:'Show code',On:'Dots only'},confirm:{Off:'Auto',On:'Confirm'},bmap:{Random:'Mix','Dark room':'Dark','Starry night':'Stars','Frozen glass':'Frost'},spd:{0.5:'0.5×',0.75:'0.75×',1:'1×',1.25:'1.25×',1.5:'1.5×',2:'2×'},set:{'Beginner (ETIANM)':'Beginner','All letters':'Letters','Letters and numbers':'+ Numbers'}},SUF={khold:' ms',spd:'×',win:' pts',lock:' s',pitch:' Hz',wpm:' WPM',time:' s',rtime:' s',show:' s',lstep:' rd'};
 const lab=(k,v)=>(LBL[k]&&LBL[k][v])||String(v);
 let stab=0,sdir=1;const subs=TABS.map(()=>0);
 function buildSet(){
@@ -773,6 +774,8 @@ function addRows(body,keys,mode,onSet){
     body.appendChild(row);
   });
 }
+const CATS=[['Goal',['win','time','lives','tug','rtime','waves','bombs','show','lstep']],['Questions',['set','opts','dq','bclue','hint']],['Difficulty',['style','diff','spd','bdiff','bmap','bramp','bswap']],['Controls',['kb','khold','confirm','mask']],['Extras',['lock','combo','power','count']]];
+function addCats(box,keys,mode,cb){box.innerHTML='';CATS.forEach(([n,ks])=>{const k=keys.filter(x=>ks.includes(x));if(!k.length)return;const g=document.createElement('div');g.className='grp';g.innerHTML='<h3>'+n+'</h3><div class="grpbody"></div>';addRows(g.querySelector('.grpbody'),k,mode,cb);box.appendChild(g)})}
 function syncSet(){
   document.querySelectorAll('.srow[data-k]').forEach(row=>{
     const k=row.dataset.k,vals=OPT[k][1],n=vals.length,cur=(row.dataset.m?CFG[row.dataset.m]:S)[k],i=Math.max(0,vals.indexOf(cur)),r=row.querySelector('input');
@@ -872,7 +875,7 @@ function scores(){
   $('#tug i').style.left=(50+(G.tug||0)/S.tug*50)+'%';
 }
 function ask(p,c,rt){
-  p.qn=(p.qn||0)+1;p.qid=(p.qid||0)+1;p.L=c;p.rt=rt;p.at=Date.now();clearTimeout(p.bt);p.typed='';p.lock=false;p.el.classList.remove('locked');
+  p.qn=(p.qn||0)+1;p.qid=(p.qid||0)+1;p.L=c;p.rt=rt;p.at=Date.now();clearTimeout(p.bt);p.typed='';p.pick=null;p.lock=false;p.el.classList.remove('locked');
   const opts=shuffle([c,...shuffle(L.filter(x=>x!==c)).slice(0,S.opts-1)]);
   const t=q(p,'target');t.classList.remove('good','bad','hid');t.classList.toggle('gold',G.mode==='golden'&&p.qn%5===0);
   t.innerHTML=rt==='key'?c:rt==='read'?show(M[c]):'<button class="spk" aria-label="Replay the sound">'+ic('volume')+'</button>';
@@ -881,7 +884,7 @@ function ask(p,c,rt){
   q(p,'typed').innerHTML='';
   p.el.classList.toggle('read',rt!=='key');p.el.classList.toggle('six',rt!=='key'&&S.opts===6);
   const k=q(p,'keys');k.innerHTML='';
-  if(rt==='key'&&S.kb==='One'){const b=document.createElement('button');b.className='one';b.innerHTML=ONE;oneKey(b,v=>press(p,v,b));k.appendChild(b);fx(t,'pop');return}
+  if(rt==='key'&&S.kb==='One'){const b=document.createElement('button');b.className='one';b.innerHTML=ONE;oneKey(b,v=>press(p,v,b));k.appendChild(b);addCf(p,k,rt);fx(t,'pop');return}
   (rt==='key'?['.','-']:opts).forEach(v=>{
     const b=document.createElement('button');
     b.innerHTML=v==='.'?show('.')+'Dot':v==='-'?show('-')+'Dash':v;
@@ -890,6 +893,7 @@ function ask(p,c,rt){
     ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>b.classList.remove('down')));
     k.appendChild(b);
   });
+  addCf(p,k,rt);
   fx(t,'pop');
 }
 const pickRt=df=>{const r=PREF.qt==='mixed'?['key','read','listen'][Math.random()*3|0]:PREF.qt;return df&&r==='listen'?'read':r};
@@ -1018,13 +1022,32 @@ function miss(p,msg,btn){
 }
 function press(p,v,b){
   if(!open||p.lock)return;
-  if(p.rt!=='key'){return v===p.L?win(p):miss(p,'Wrong letter',b)}
+  const cf=S.confirm==='On'&&!isCpu(p);
+  if(p.rt!=='key'){
+    if(cf){p.pick=v;p.el.querySelectorAll('.keys button[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===v));sfx.tap();return}
+    return v===p.L?win(p):miss(p,'Wrong letter',b)}
+  if(cf&&p.typed.length>=7)return;
   p.typed+=v;
   /* the CPU stays silent and hides its code so it can't be copied */
-  if(isCpu(p))q(p,'typed').textContent='Keying…';else{v==='.'?sfx.dot():sfx.dash();q(p,'typed').innerHTML=show(p.typed)}
+  if(isCpu(p))q(p,'typed').textContent='Keying…';else{v==='.'?sfx.dot():sfx.dash();q(p,'typed').innerHTML=typedHTML(p)}
+  if(cf)return;
   if(p.typed===M[p.L])win(p);
   else if(!M[p.L].startsWith(p.typed))miss(p,'Wrong, try again');
 }
+const typedHTML=p=>S.mask==='On'?'<span class="tind">Typing<span class="td">'+'<i></i>'.repeat(Math.min(p.typed.length,8))+'</span></span>':show(p.typed);
+function addCf(p,k,rt){
+  if(S.confirm!=='On'||isCpu(p))return;
+  if(rt==='key'){const d=document.createElement('button');d.className='sm dl';d.dataset.dl='1';d.innerHTML=ic('del')+'Delete';d.addEventListener('pointerdown',e=>{e.preventDefault();backspace(p)});k.appendChild(d)}
+  const c=document.createElement('button');c.className='cfm'+(rt==='key'?'':' cfmw');c.dataset.cf='1';c.innerHTML=ic('check')+'Confirm';
+  c.addEventListener('pointerdown',e=>{e.preventDefault();c.classList.add('down');setTimeout(()=>c.classList.remove('down'),120);confirmAns(p)});k.appendChild(c);
+}
+function confirmAns(p){
+  if(!open||p.lock||isCpu(p))return;
+  if(p.rt!=='key'){if(!p.pick)return;const v=p.pick;p.pick=null;const b=[...p.el.querySelectorAll('.keys button[data-v]')].find(x=>x.dataset.v===v);return v===p.L?win(p):miss(p,'Wrong letter',b)}
+  if(!p.typed)return;
+  p.typed===M[p.L]?win(p):miss(p,'Wrong, try again');
+}
+function backspace(p){if(!open||p.lock||p.rt!=='key')return;p.typed=p.typed.slice(0,-1);q(p,'typed').innerHTML=p.typed?typedHTML(p):''}
 function win(p){
   const df=S.dq==='Different';
   if(!df){open=false;clearTimeout(G.qt)}
@@ -1108,10 +1131,10 @@ function setup(){
   $('#ddqt').hidden=storm||bomb;
   box.innerHTML=(bomb?'':'<div class="stabs" id="vs" style="--n:2"><i class="ind" style="transform:translateX('+(cpu?100:0)+'%)"></i><button data-vs="2p" class="'+(cpu?'':'on')+'">2 players</button><button data-vs="cpu" class="'+(cpu?'on':'')+'">'+(team?'With CPU':'vs CPU')+'</button></div>')
    +(cpu?'<div class="grpbody"><div class="srow"><div class="shead"><span>CPU level</span><em id="lvtxt"></em></div><div class="lvrow"><button id="lvdn" aria-label="Lower level">−</button><input type="range" id="lv" min="1" max="25" step="1" aria-label="CPU level from 1 to 25"><button id="lvup" aria-label="Higher level">+</button></div></div></div>':'')
-   +'<div class="dd opts'+(wasOpen?' open':'')+'"><button class="ddbtn" aria-expanded="'+wasOpen+'"><span class="ico">'+ic('sliders')+'</span><span class="ddt"><b>'+meta[1]+' options</b><small id="sum"></small></span><span class="chev">'+ic('chev')+'</span></button><div class="ddwrap"><div class="ddin"><div class="grpbody"></div></div></div></div>';
+   +'<div class="dd opts'+(wasOpen?' open':'')+'"><button class="ddbtn" aria-expanded="'+wasOpen+'"><span class="ico">'+ic('sliders')+'</span><span class="ddt"><b>'+meta[1]+' options</b><small id="sum"></small></span><span class="chev">'+ic('chev')+'</span></button><div class="ddwrap"><div class="ddin"><div class="cats"></div></div></div></div>';
   const d=box.querySelector('.opts'),b=d.querySelector('.ddbtn'),sum=()=>$('#sum').textContent=summary(m);
   b.onclick=()=>{const was=d.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));d.classList.toggle('open',!was);b.setAttribute('aria-expanded',String(!was))};
-  addRows(d.querySelector('.grpbody'),MODE_KEYS[m].filter(k=>k!=='waves'||team),m,k=>k==='style'?setup():sum());sum();syncSet();
+  addCats(d.querySelector('.cats'),MODE_KEYS[m].filter(k=>k!=='waves'||team),m,k=>k==='style'?setup():sum());sum();syncSet();
   box.querySelectorAll('[data-vs]').forEach(x=>x.onclick=()=>{if(PREF.vs===x.dataset.vs)return;PREF.vs=x.dataset.vs;savePref();setup()});
   if(cpu){
     const r=$('#lv'),set=l=>{PREF.lvl=Math.min(25,Math.max(1,l));r.value=PREF.lvl;r.style.setProperty('--p',(PREF.lvl-1)/24);$('#lvtxt').textContent=PREF.lvl+' · '+BAND(PREF.lvl);savePref()};
@@ -1157,7 +1180,7 @@ const NAMES=Object.fromEntries(GM.map(g=>[g[0],g[1]]));
 let OWN=[];try{OWN=JSON.parse(localStorage.getItem('duelOwned'))||[]}catch(e){}
 let DEV=false;
 const GOH=$('#go').innerHTML;
-const has=(id,l=OWN)=>!COST[id]||DEV||l.includes(id);
+const has=(id,l=OWN)=>!COST[id]||(DEV&&!(window.DSET&&window.DSET.free===false))||l.includes(id);
 const ownList=()=>Object.keys(COST).filter(k=>OWN.includes(k));
 function decor(){document.querySelectorAll('#ddgm .ddopt').forEach(o=>{const id=o.dataset.id;let c=o.querySelector('.cost');if(!c){c=document.createElement('span');c.className='cost';o.appendChild(c)}
   if(!o._w){o._w=1;const orig=o.onclick;o.onclick=()=>{if(!has(id)&&STARS>=COST[id])buy(id);orig()}}
@@ -1181,15 +1204,16 @@ function glock(on){
   GLOCK=on;document.body.classList.toggle('glock',on);
 }
 {const st=document.createElement('style');st.textContent='.glock #ddgm,.glock #ddqt,.glock #setup{pointer-events:none}.glock .srow[data-k]'+PERS.map(k=>':not([data-k="'+k+'"])').join('')+'{pointer-events:none;opacity:.55}';document.head.appendChild(st)}
-{const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(DEV||(GLOCK&&/^duel(Modes|Pref)?$/.test(k)))return;return _si.call(this,k,v)}}
+{const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if((DEV&&!/^duel(Accts?|Banned|DevCfg)$/.test(k))||(GLOCK&&/^duel(Modes|Pref)?$/.test(k)))return;return _si.call(this,k,v)}}
 function devUI(){
   let b=document.getElementById('devb');
   decor();
-  if(!DEV){if(b)b.remove();return}
+  if(!DEV){if(b)b.remove();window.devHook&&devHook();return}
   if(b)b.remove();
   b=document.createElement('div');b.id='devb';b.textContent='Developer mode on';document.body.appendChild(b);
   try{vib([60,40,120])}catch(e){}
   setTimeout(()=>{b.style.transition='opacity .5s';b.style.opacity='0';setTimeout(()=>b.remove(),550)},2000);
+  window.devHook&&devHook();
 }
 {let seq=[],tm;
 $('#fl').addEventListener('pointerdown',e=>{
@@ -1802,7 +1826,7 @@ function drawShip(s){
 function mark(p){
   p.ships.forEach(s=>s.el.classList.toggle('lock',!!p.typed&&s.code.startsWith(p.typed)));
   const r=p.el.querySelector('.sread');
-  r.innerHTML=p.stun>W.t?'Misfire!':!p.typed?'':p.bot?'Keying…':show(p.typed);
+  r.innerHTML=p.stun>W.t?'Misfire!':!p.typed?'':p.bot?'Keying…':typedHTML(p);
   r.classList.toggle('bad',p.stun>W.t);
 }
 function skey(p,v){
@@ -2238,7 +2262,7 @@ function plist(){
   const e=el('plist'),p=on()&&N.ppl;
   if(!p||!p.length){e.hidden=true;e.innerHTML='';return}
   e.hidden=false;
-  e.innerHTML=p.map((x,i)=>'<div class="pl" data-id="'+esc2(x.id)+'"><i style="background:'+esc2(x.c)+'">'+esc2((x.n||'?')[0].toUpperCase())+'</i><span>'+esc2(x.n)+'</span>'+(x.id===N.peer.id?'<small>you</small>':i===0?'<small>host</small>':'')+(N.host&&x.id!==N.peer.id?'<button class="kk" aria-label="Kick '+esc2(x.n)+'">Kick</button>':'')+'</div>').join('');
+  e.innerHTML=p.map((x,i)=>'<div class="pl" data-id="'+esc2(x.id)+'"><i style="background:'+esc2(x.c)+'">'+esc2((x.n||'?')[0].toUpperCase())+'</i><span>'+esc2(x.n)+'</span>'+(x.dev?'<em class="dvb">DEV</em>':'')+(x.id===N.peer.id?'<small>you</small>':i===0?'<small>host</small>':'')+(N.host&&x.id!==N.peer.id?'<button class="kk" aria-label="Kick '+esc2(x.n)+'">Kick</button>':'')+'</div>').join('');
   e.querySelectorAll('.kk').forEach(b=>{let t;b.onclick=ev=>{ev.stopPropagation();if(b.dataset.s){clearTimeout(t);kick(b.closest('.pl').dataset.id);return}b.dataset.s='1';b.textContent='Sure?';t=setTimeout(()=>{delete b.dataset.s;b.textContent='Kick'},3000)}});
 }
 const scn=document.createElement('div');scn.id='cscene';document.body.appendChild(scn);
@@ -2411,6 +2435,7 @@ ps[1].el.querySelector('.keys').addEventListener('pointerdown',e=>{
   const b=e.target.closest('button[data-v]');
   if(b&&on()&&!N.host){e.preventDefault();b.classList.add('down');setTimeout(()=>b.classList.remove('down'),120);if(b.dataset.v==='.')sfx.dot();else if(b.dataset.v==='-')sfx.dash();send({v:b.dataset.v})}
 });
+ps[1].el.querySelector('.keys').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-cf],button[data-dl]');if(b&&on()&&!N.host){e.preventDefault();b.classList.add('down');setTimeout(()=>b.classList.remove('down'),120);send(b.dataset.cf?{cf:1}:{dl:1})}});
 const pass=ps[1].el.querySelector('.pass');
 ['pointerdown','pointerup','pointercancel','pointerleave'].forEach(t=>pass.addEventListener(t,()=>{if(on()&&!N.host)send({hold:t==='pointerdown'})}));
 ps[1].el.querySelector('.pw').addEventListener('click',()=>{if(on()&&!N.host)send({jam:1})});
@@ -2443,7 +2468,7 @@ const EMPTY='<p class="ce">No messages yet. Say hi! Type : and a name, like :hea
 const other=()=>{const p=N&&N.ppl&&N.ppl.find(x=>x.id!==N.peer.id);return p?p.n:(N&&N.host?'Player 2':'Host')};
 const okcol=c=>/^#[0-9a-f]{6}$/i.test(c||'');
 const mkRow=(who,t,me,code,w)=>{const d=document.createElement('div');d.className='cm'+(me?' me':'')+(code?' mc':'');
-  d.innerHTML='<b>'+(w&&okcol(w.c)?'<i class="cdot" style="background:'+w.c+'"></i>':'')+esc2(who)+'</b>'+(code?'<span class="mv">'+show(code)+'<em>'+esc2(REV[code]||'?')+'</em></span>':'<span>'+rich(t)+'</span>');return d};
+  d.innerHTML='<b>'+(w&&okcol(w.c)?'<i class="cdot" style="background:'+w.c+'"></i>':'')+esc2(who)+(w&&w.dev?'<em class="dvb">DEV</em>':'')+'</b>'+(code?'<span class="mv">'+show(code)+'<em>'+esc2(REV[code]||'?')+'</em></span>':'<span>'+rich(t)+'</span>');return d};
 function chatAdd(t,me,code,w){
   const e=cl.querySelector('.ce');if(e)e.remove();
   const who=me?'You':(w?w.n:other());
@@ -2486,17 +2511,19 @@ setInterval(()=>{
   const bombLive=on()&&N.gm==='bomb'&&!el('bomb').hidden;
   const menuUp=on()&&(inMenu||!el('net').hidden)&&!bombLive;
   const trio=!!(window.trioActive&&trioActive());
-  const live=(bombLive||menuUp)&&!trio;cb.hidden=!live;
-  b.classList.toggle('cmenu',live&&!bombLive);
+  const gameUp=on()&&!!N.gm&&!bombLive;const live=(bombLive||menuUp||gameUp)&&!trio;cb.hidden=!live;b.classList.toggle('cgame',live&&gameUp);
+  b.classList.toggle('cmenu',live&&menuUp);
   if(!live){if(!cp.hidden)setOpen(false);return}
   const spot=bombLive&&B&&B.spot===(N.host?1:0);mp.hidden=!spot;
   if(!spot&&mk){mk='';mdraw()}
 },300);
 window.netInfo=()=>({on:on(),host:!!(N&&N.host)});window.netBroadcast=m=>{send(m);sendX(m)};
+window.netPpl=()=>on()&&N.ppl?N.ppl.slice():[];window.netKick=id=>kick(id);
+window.netWho=()=>{if(!on())return;const w=window.me();send({own:ownList(),who:w});sendX({own:ownList(),who:w});if(N.host&&!N.gm)lobby()};
 setInterval(()=>{if(!on()||!N.host)return;const j=JSON.stringify(snapSync());if(j===N.sj)return;N.sj=j;const m={sync:JSON.parse(j)};send(m);sendX(m)},500);
 function got(m,src){
   if(src)src.lastRx=Date.now();
-  if(m.kick&&!N.host){const n=N;n.bye='The host kicked you from the lobby.';reset();home();note.textContent=n.bye;return}
+  if(m.kick&&!N.host){const n=N;n.bye=m.ban?'You are banned from this lobby.':'The host kicked you from the lobby.';reset();home();note.textContent=n.bye;return}
   if(m.away){if(src)src.away=Date.now();return}
   if(m.back){if(src)src.away=0;return}
   if(m.t3){window.trioMsg&&trioMsg(m.t3,src,N.ch,N.peer);return}
@@ -2505,9 +2532,9 @@ function got(m,src){
   if(m.hb)return;
   if(m.ppl){ppls(m.ppl);plist();applyCols();vcPeers(m.ppl,N.peer);return}
   if('mic' in m){vcSet(m.mic).then(()=>window.vcUI&&vcUI());return}
-  if(m.own){const t=src||N.ch;t.who=m.who;t.own=m.own;if(t===N.ch)N.rown=m.own;if(N.host)lobby();return}
+  if(m.own){const t=src||N.ch;t.who=m.who;t.own=m.own;if(t===N.ch)N.rown=m.own;if(N.host&&m.who&&window.isBanned&&isBanned(String(m.who.n||'').toLowerCase())){t.why='kick';try{t.send(JSON.stringify({kick:1,ban:1}))}catch(e){}setTimeout(()=>{try{t.close()}catch(e){}},150);return}if(N.host)lobby();return}
   if(m.need){note.textContent='Host picked '+NAMES[m.need]+'. Buy it in the game mode list (\u2605 '+COST[m.need]+').';return}
-  if(m.chat||m.mc){const w=m.w&&typeof m.w.n==='string'?{n:m.w.n.slice(0,20),c:m.w.c}:null;chatAdd(String(m.chat||'').slice(0,200),0,m.mc,w);if(N.host&&src)[N.ch,N.extra].forEach(c=>{if(c&&c!==src&&c.open)c.send(JSON.stringify(m))});return}
+  if(m.chat||m.mc){const w=m.w&&typeof m.w.n==='string'?{n:m.w.n.slice(0,20),c:m.w.c,dev:!!m.w.dev}:null;chatAdd(String(m.chat||'').slice(0,200),0,m.mc,w);if(N.host&&src)[N.ch,N.extra].forEach(c=>{if(c&&c!==src&&c.open)c.send(JSON.stringify(m))});return}
   if(N.host){
     const p=ps[0];
     if(m.quit)home();
@@ -2517,6 +2544,8 @@ function got(m,src){
     else if(m.bok){if(!B.over&&!B.got[m.bok[0]]){B.sel=m.bok[0];B.typed=m.bok[1];bok()}}
     else if('hold' in m){p.hold=m.hold;p.el.querySelector('.pass').classList.toggle('hold',m.hold);chkHold()}
     else if(m.jam)usePower(p);
+    else if(m.cf)confirmAns(p);
+    else if(m.dl)backspace(p);
     else if(m.v){const b=[...p.el.querySelectorAll('.keys button')].find(b=>b.dataset.v===m.v);press(p,m.v,b)}
   }else if(m.star){G.earned=(G.earned||0)+m.star;addStars(m.star)}
   else if(m.go)joinStart(m);
@@ -2626,7 +2655,7 @@ function open(host,id){
   peer.on('error',e=>{if(N!==n)return;reset();say(e.type==='peer-unavailable'?'No room with that code.':'Connection problem ('+e.type+'). Try again.')});
   return peer;
 }
-el('nhost').onclick=()=>{
+el('nhost').onclick=()=>{if(window.acctBanned&&acctBanned()){say('This account is banned and cannot host.');return}
   const A='ABCDEFGHJKMNPQRSTUVWXYZ';let code='';
   for(let i=0;i<4;i++)code+=A[Math.random()*A.length|0];
   const peer=open(true,ID+code);if(!peer)return;
@@ -2640,7 +2669,7 @@ el('nhost').onclick=()=>{
   });
 };
 el('njoin').onclick=()=>{vis('nin','ngo');say('Type the host’s room code.')};
-el('ngo').onclick=()=>{
+el('ngo').onclick=()=>{if(window.acctBanned&&acctBanned()){say('This account is banned and cannot join.');return}
   const code=el('nin').value.trim().toUpperCase();
   if(N||code.length!==4){say('Enter the 4-letter code.');return}
   const peer=open(false);if(!peer)return;
@@ -2884,7 +2913,7 @@ if(CUR&&!ACC.some(a=>a.id===CUR))CUR=ACC[0]?ACC[0].id:null;
 const cur=()=>REM||ACC.find(a=>a.id===CUR);
 const asave=()=>{try{localStorage.setItem('duelAccts',JSON.stringify(ACC));localStorage.setItem('duelAcct',CUR||'')}catch(e){}};
 const acctSave=()=>{const a=cur();if(!a)return;a.stars=STARS;a.owned=OWN.slice();if(a.rem){try{a.conn.send(JSON.stringify({upd:{stars:STARS,owned:OWN}}))}catch(e){}}else asave()};
-window.me=()=>{const a=cur();return a?{n:a.n,c:a.c}:{n:'Player',c:'#5b4bdb'}};
+window.me=()=>{const a=cur(),dv=!!(DEV&&DSET.badge!==false);return a?{n:a.n,c:a.c,dev:dv}:{n:'Player',c:'#5b4bdb',dev:dv}};
 function aload(){const a=cur();if(a){STARS=a.stars|0;OWN=(a.owned||[]).slice();paintStars();decor()}acctUI()}
 function acctUI(){const a=cur();$('acname').textContent=a?a.n+(a.rem?' (remote)':''):'Create account';const v=$('acav');v.style.background=a?a.c:'#8794a8';v.textContent=a?a.n[0].toUpperCase():'+'}
 {const _a=addStars;addStars=n=>{_a(n);acctSave()};const _b=buy;buy=id=>{const r=_b(id);acctSave();return r}}
@@ -2927,6 +2956,7 @@ function serve(id,c){
   c.on('data',async d=>{
     let m;try{m=JSON.parse(d)}catch(e){return}
     const a=ACC.find(x=>x.id===id);if(!a){bye({err:'That account was removed.'});return}
+    if(m.devop){await devApply(a,m.devop,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.login&&!ok){
       if(!a.ph){bye({err:'This account has no password yet. Set one on its main device first.'});return}
       if(Date.now()<(LK[id]||0)){bye({err:'Too many wrong passwords. Try again in a minute.'});return}
@@ -3021,12 +3051,12 @@ function refresh(){const ov=$('acct');if(!ov||ov.hidden)return;const f=document.
 function arender(){
   const ov=$('acct');
   const rows=ACC.map(x=>{
-    const pr=PRS[x.id],st=!x.ph?'no password yet':pr&&pr.ok?'reachable from other devices':CF[x.id]?'name in use on another device':window.Peer?'connecting…':'offline';
+    const pr=PRS[x.id],st=x.banned?'banned':!x.ph?'no password yet':pr&&pr.ok?'reachable from other devices':CF[x.id]?'name in use on another device':window.Peer?'connecting…':'offline';
     const g=(GS[x.id]||[]).filter(c=>c.open),log=x.log||[],liveN=log.filter(e=>!e.rev).length;
     const ents=log.map((e,i)=>'<div class="lg'+(e.rev?' rv':'')+'"><span>'+esc(fmtT(e.t))+' · '+esc(e.dev||'Device')+'<br>'+(e.ds?(e.ds>0?'+':'')+e.ds+' Stars':'')+((e.add||[]).length?(e.ds?', ':'')+'unlocked '+e.add.map(k=>esc((typeof NAMES!=='undefined'&&NAMES[k])||k)).join(', '):'')+'</span>'+(e.rev?'<em>Reverted</em>':'<button class="rvb" data-i="'+i+'">Revert</button>')+'</div>').reverse().join('');
     return '<div class="sr acr" data-id="'+x.id+'"><div class="ar1"><div class="ar2"><i class="av" style="background:'+esc(x.c)+'">'+esc(x.n[0].toUpperCase())+'</i><div style="min-width:0"><b>'+esc(x.n)+'</b><small>'+(x.stars|0)+' Stars · '+st+'</small></div></div>'
-      +'<div class="ar3"><button class="use"'+(x.id===CUR&&!REM?' disabled>Active':'>Use')+'</button><button class="del">'+(ST.sure===x.id?'Sure?':'Delete')+'</button></div></div>'
-      +(g.length?'<small class="gst">'+esc(g[0].dev||'Another device')+' is using this account now.</small>':'')
+      +'<div class="ar3"><button class="use"'+(x.banned?' disabled>Banned':x.id===CUR&&!REM?' disabled>Active':'>Use')+'</button><button class="ed">'+(ST.edit===x.id?'Editing':'Edit')+'</button><button class="del">'+(ST.sure===x.id?'Sure?':'Delete')+'</button></div></div>'
+      +(ST.edit===x.id?EDITHTML:'')+(g.length?'<small class="gst">'+esc(g[0].dev||'Another device')+' is using this account now.</small>':'')
       +(x.ph?'':'<div class="pwr"><input class="pwi" type="password" maxlength="40" placeholder="Set a password (4+ characters)" autocomplete="new-password"><button class="pws">Save</button></div>')
       +(log.length?'<details'+(ST.open[x.id]?' open':'')+'><summary>Changes from other devices ('+liveN+' active)</summary>'+(liveN>1?'<button class="rva">Revert all</button>':'')+ents+'</details>':'')
       +'</div>'}).join('');
@@ -3048,6 +3078,19 @@ function arender(){
     const pws=r.querySelector('.pws');if(pws)pws.onclick=async()=>{const v=r.querySelector('.pwi').value;if(v.length<4){r.querySelector('.pwi').focus();return}const h=await mkhash(v);a.salt=h.salt;a.ph=h.ph;asave();arender()};
     const det=r.querySelector('details');if(det)det.addEventListener('toggle',()=>{ST.open[id]=det.open});
     r.querySelectorAll('.rvb').forEach(b=>b.onclick=()=>{revert(a,+b.dataset.i);arender()});
+    const ed=r.querySelector('.ed');
+    if(ed)ed.onclick=()=>{if(ST.edit===id){ST.edit=null}else{ST.bk=[ST.h,ST.s,ST.v];const hs=hex2hsv(a.c);ST.h=hs[0];ST.s=hs[1];ST.v=hs[2];ST.edit=id}arender()};
+    if(ST.edit===id){
+      const pv=()=>{const h=curCol();r.querySelector('#aepv').innerHTML='<i class="av" style="background:'+h+'">'+esc(a.n[0].toUpperCase())+'</i><b>'+h+'</b>'};
+      const v=r.querySelector('#aev');v.value=Math.round(ST.v*100);const rp=wheel(r.querySelector('#aew'),pv);v.oninput=()=>{ST.v=v.value/100;rp();pv()};pv();
+      const fin=()=>{if(ST.bk){[ST.h,ST.s,ST.v]=ST.bk;ST.bk=null}ST.edit=null};
+      r.querySelector('.aec').onclick=()=>{fin();arender()};
+      r.querySelector('.aes').onclick=async()=>{
+        const pw=r.querySelector('.aep').value;
+        if(pw&&pw.length<4){r.querySelector('#aeer').textContent='The password needs at least 4 characters.';return}
+        a.c=curCol();if(pw){const h=await mkhash(pw);a.salt=h.salt;a.ph=h.ph}
+        asave();fin();acctUI();window.netWho&&netWho();arender()};
+    }
     const rva=r.querySelector('.rva');if(rva)rva.onclick=()=>{(a.log||[]).map((e,i)=>i).reverse().forEach(i=>revert(a,i));arender()};
   });
   const rl=$('rlv');if(rl)rl.onclick=()=>endRemote('You left the remote account.');
@@ -3092,6 +3135,127 @@ function arender(){
   $('acx').onclick=()=>{ov.hidden=true};
 }
 $('acctbtn').onclick=()=>{$('acct').hidden=false;arender()};
+
+/* ---- Developer tools (v3) ---- */
+const DEVKEY='42dc24782d31436220cd5c1a504dd3ce2b38e283e682db30dee4a74259e066d9';
+let DSET={free:true,badge:true};try{Object.assign(DSET,JSON.parse(localStorage.getItem('duelDevCfg')))}catch(e){}
+window.DSET=DSET;
+let BANS=[];try{BANS=JSON.parse(localStorage.getItem('duelBanned'))||[]}catch(e){}
+BANS=BANS.filter(x=>typeof x==='string');
+const sdev=()=>{try{localStorage.setItem('duelDevCfg',JSON.stringify(DSET));localStorage.setItem('duelBanned',JSON.stringify(BANS))}catch(e){}};
+window.isBanned=n=>BANS.includes(String(n).toLowerCase());
+window.acctBanned=()=>{const a=cur();return !!(a&&a.banned)};
+const hex2hsv=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let hh=0;if(d){hh=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60;if(hh<0)hh+=360}return[hh,mx?d/mx:0,mx]};
+const EDITHTML='<div class="aed"><p class="hint">Pick a new color</p><div class="wh"><canvas id="aew" width="220" height="220"></canvas><div class="wr"><div class="pv" id="aepv"></div><input id="aev" type="range" min="25" max="100"><small>Brightness</small></div></div><input class="aep" type="password" maxlength="40" placeholder="New password (optional, 4+ characters)" autocomplete="new-password"><p class="er" id="aeer"></p><div class="ar3"><button class="aes">Save</button><button class="aec">Cancel</button></div></div>';
+let DF=0,DL=0;
+const keyOk=async k=>{
+  if(Date.now()<DL)return false;
+  const ok=(await sha(String(k||'').slice(0,60)))===DEVKEY;
+  if(ok)DF=0;else{DF++;if(DF>=5){DL=Date.now()+60000;DF=0}}
+  return ok;
+};
+/* Runs on the device that holds the account. */
+async function devApply(a,d,out){
+  if(!(await keyOk(d.key))){out({devr:{ok:0,msg:'Wrong developer key (or too many tries, wait a minute).'}});return}
+  const op=d.op;let msg='Done.';
+  if(op==='stars'){
+    a.stars=Math.max(0,Math.min(1e6,Math.floor(+d.val)||0));msg=a.n+' now has '+a.stars+' Stars.';
+    (GS[a.id]||[]).forEach(c=>{try{c.send(JSON.stringify({sync:{stars:a.stars,owned:a.owned||[]}}))}catch(e){}});
+  }else if(op==='ban'){
+    a.banned=true;kickGuests(a.id,'This account was banned.');msg=a.n+' is banned.';
+    if(a.id===CUR&&!REM){toast('A developer banned this account.');try{if(netInfo().on)document.getElementById('mdrop').click()}catch(e){}}
+  }else if(op==='unban'){
+    delete a.banned;msg=a.n+' is unbanned.';
+  }else if(op==='delete'){
+    kickGuests(a.id,'This account was deleted.');
+    const p=PRS[a.id];if(p){try{p.p.destroy()}catch(e){}delete PRS[a.id]}
+    ACC=ACC.filter(x=>x!==a);if(CUR===a.id){CUR=ACC[0]?ACC[0].id:null;aload()}
+    msg=a.n+' was deleted.';
+  }else{out({devr:{ok:0,msg:'Unknown command.'}});return}
+  asave();if(op!=='delete'&&a.id===CUR&&!REM)aload();acctUI();refresh();
+  out({devr:{ok:1,msg}});
+}
+function devSend(name,op,val,key){return new Promise(res=>{
+  const a=ACC.find(x=>x.n.toLowerCase()===name.toLowerCase());
+  if(a){devApply(a,{key,op,val},m=>res(m.devr));return}
+  if(!window.Peer){res({ok:0,msg:'Could not load the connection library. Check your internet.'});return}
+  let fin=false,t,peer;
+  const end=r=>{if(!fin){fin=true;clearTimeout(t);try{peer.destroy()}catch(e){}res(r)}};
+  try{peer=new Peer()}catch(e){res({ok:0,msg:'Connection problem.'});return}
+  t=setTimeout(()=>end({ok:0,msg:'Could not reach that account. Its main device must be online with the game open.'}),10000);
+  peer.on('error',e=>end({ok:0,msg:e.type==='peer-unavailable'?'No online account with that name.':'Connection problem ('+e.type+').'}));
+  peer.on('open',()=>{
+    const c=peer.connect(AID+hx(name),{reliable:true});
+    c.on('open',()=>c.send(JSON.stringify({devop:{key,op,val}})));
+    c.on('data',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(m.devr)end(m.devr);else if(m.err)end({ok:0,msg:m.err})});
+    c.on('close',()=>end({ok:0,msg:'The connection closed.'}));
+  });
+})}
+const DST={name:'',amt:'',key:'',msg:'',ok:true,sure:null,nk:'',nh:'',ms:''};
+{const dp=document.createElement('div');dp.id='devp';dp.className='ov';dp.hidden=true;document.body.appendChild(dp)}
+function openDev(){$('devp').hidden=false;drender()}
+function drender(){
+  const ov=$('devp'),net=window.netInfo?netInfo():{on:false,host:false},my=window.me(),ppl=window.netPpl?netPpl():[];
+  const plh=ppl.length?ppl.map(x=>'<div class="sr"><span><b>'+esc(x.n)+'</b>'+(x.dev?'<em class="dvb">DEV</em>':'')+'<small>'+(x.n===my.n?'You':'In your lobby')+'</small></span><span class="ar3"><button data-pick="'+esc(x.n)+'">Select</button>'+(net.host&&x.n!==my.n?'<button data-kick="'+esc(x.id)+'">Kick</button>':'')+'</span></div>').join(''):'<p class="hint">Nobody is in a lobby with you right now.</p>';
+  const bl=BANS.length?BANS.map(x=>'<div class="sr"><span><b>'+esc(x)+'</b></span><button data-unb="'+esc(x)+'">Unban</button></div>').join(''):'<p class="hint">No banned names.</p>';
+  const sure=DST.sure&&DST.sure===normName(DST.name).toLowerCase();
+  ov.innerHTML='<div class="screen" style="margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column"><h2>Developer settings</h2><div class="starbadge devon">'+ic('wrench')+'Developer mode is on</div>'
+   +'<div class="sr dsec"><b>Developer key</b><p class="hint">Needed to change other players\' accounts. Everything else here works without it.</p><input id="dk" type="password" maxlength="60" placeholder="Developer key" autocomplete="off"></div>'
+   +'<div class="sr"><span>Unlock every mode<small>Free modes while developer mode is on</small></span><button id="tfree">'+(DSET.free!==false?'On':'Off')+'</button></div>'
+   +'<div class="sr"><span>Show DEV badge<small>Seen by others in lobbies and chat</small></span><button id="tbadge">'+(DSET.badge!==false?'On':'Off')+'</button></div>'
+   +'<div class="sr dsec"><b>My stars</b><small>You have '+STARS+' now.</small><div class="pwr"><input id="dms" type="number" inputmode="numeric" min="0" max="1000000" placeholder="Amount"><button id="dmss">Set</button></div></div>'
+   +'<h3 class="dh">Players in your lobby</h3>'+plh
+   +'<div class="sr dsec"><b>Account tools</b><p class="hint">Works on any account whose main device is online. Pick a player above or type a name.</p><input id="dn" maxlength="14" placeholder="Account name" autocomplete="off"><input id="da" type="number" inputmode="numeric" min="0" max="1000000" placeholder="Stars amount (for Set stars)"><div class="drow"><button id="dset">Set stars</button><button id="dban">Ban</button><button id="dunb">Unban</button><button id="ddel">'+(sure?'Sure?':'Delete')+'</button></div><p id="dm" class="'+(DST.ok?'hint':'er')+'">'+esc(DST.msg)+'</p></div>'
+   +'<h3 class="dh">Banned names</h3>'+bl
+   +'<div class="sr dsec"><b>Change the developer key</b><p class="hint">Type a new key, tap Make hash, then replace DEVKEY in the code with the result.</p><div class="pwr"><input id="dnk" placeholder="New key" autocomplete="off"><button id="dmh">Make hash</button></div><p class="hint" style="word-break:break-all;-webkit-user-select:text;user-select:text">'+esc(DST.nh)+'</p></div>'
+   +'<button id="doff">Turn developer mode off</button><button id="dclose">Back</button></div>';
+  const g=s=>ov.querySelector(s);
+  g('#dk').value=DST.key;g('#dk').oninput=e=>{DST.key=e.target.value};
+  g('#dn').value=DST.name;g('#dn').oninput=e=>{DST.name=e.target.value;DST.sure=null};
+  g('#da').value=DST.amt;g('#da').oninput=e=>{DST.amt=e.target.value};
+  g('#dms').value=DST.ms;g('#dms').oninput=e=>{DST.ms=e.target.value};
+  g('#dnk').value=DST.nk;g('#dnk').oninput=e=>{DST.nk=e.target.value};
+  g('#tfree').onclick=()=>{DSET.free=(DSET.free===false);sdev();decor();drender()};
+  g('#tbadge').onclick=()=>{DSET.badge=(DSET.badge===false);sdev();window.netWho&&netWho();drender()};
+  g('#dmss').onclick=()=>{if(DST.ms==='')return;const n=Math.max(0,Math.min(1e6,Math.floor(+DST.ms)||0));addStars(n-STARS);DST.ms='';drender()};
+  const run=async op=>{
+    const n=normName(DST.name);
+    const fail=m=>{DST.msg=m;DST.ok=false;drender()};
+    if(!n)return fail('Type an account name first.');
+    if(op==='stars'&&(DST.amt===''||isNaN(+DST.amt)))return fail('Type a Stars amount first.');
+    if(!DST.key)return fail('Enter the developer key at the top first.');
+    if(op==='delete'&&DST.sure!==n.toLowerCase()){DST.sure=n.toLowerCase();setTimeout(()=>{if(DST.sure===n.toLowerCase()){DST.sure=null;if(!$('devp').hidden)drender()}},3000);return fail('Tap Delete again to confirm.')}
+    DST.sure=null;DST.msg='Working…';DST.ok=true;drender();
+    const r=await devSend(n,op,DST.amt,DST.key),low=n.toLowerCase();
+    if(op==='ban'&&!BANS.includes(low)){BANS.push(low);sdev()}
+    if(op==='unban'&&r.ok){BANS=BANS.filter(x=>x!==low);sdev()}
+    DST.msg=r.msg+(op==='ban'&&!r.ok?' The name is still blocked from your lobbies.':'');DST.ok=!!r.ok;drender();
+  };
+  g('#dset').onclick=()=>run('stars');g('#dban').onclick=()=>run('ban');g('#dunb').onclick=()=>run('unban');g('#ddel').onclick=()=>run('delete');
+  ov.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{DST.name=b.dataset.pick;DST.sure=null;drender()});
+  ov.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{netKick(b.dataset.kick);setTimeout(()=>{if(!$('devp').hidden)drender()},700)});
+  ov.querySelectorAll('[data-unb]').forEach(b=>b.onclick=()=>{
+    const nm=b.dataset.unb;BANS=BANS.filter(x=>x!==nm);sdev();
+    if(DST.key)devSend(nm,'unban','',DST.key).then(r=>{DST.msg=r.msg;DST.ok=!!r.ok;if(!$('devp').hidden)drender()});
+    drender();
+  });
+  g('#dmh').onclick=()=>{if(!DST.nk)return;sha(DST.nk).then(h=>{DST.nh=h;drender()})};
+  g('#doff').onclick=()=>{DEV=false;devUI()};
+  g('#dclose').onclick=()=>{ov.hidden=true};
+}
+setInterval(()=>{const o=$('devp');if(o&&!o.hidden&&!(document.activeElement&&/INPUT/.test(document.activeElement.tagName)))drender()},3000);
+window.devHook=()=>{
+  document.querySelectorAll('#devtag,.devchip,#devset').forEach(e=>e.remove());
+  if(DEV){
+    const tag=document.createElement('div');tag.id='devtag';tag.textContent='DEV';document.body.appendChild(tag);
+    const chip=document.createElement('div');chip.className='starbadge devchip';chip.setAttribute('role','button');chip.tabIndex=0;chip.innerHTML=ic('wrench')+'Developer mode';chip.onclick=openDev;
+    const sb=document.querySelector('#home .starbadge');if(sb)sb.after(chip);
+    const sbtn=document.createElement('button');sbtn.id='devset';sbtn.innerHTML='<span class="ico">'+ic('wrench')+'</span><span>Developer settings<small>Stars, bans and account tools</small></span>';sbtn.onclick=openDev;
+    const st=document.getElementById('settings');st.insertBefore(sbtn,document.getElementById('list'));
+  }else{const o=$('devp');if(o)o.hidden=true}
+  window.netWho&&netWho();
+};
+
 aload();
 ACC.forEach((a,i)=>setTimeout(()=>reg(a),800+i*400));
 setInterval(()=>ACC.forEach(reg),30000);
@@ -3152,4 +3316,44 @@ body.cmenu #bchat{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #atoast.on{transform:translate(-50%,0)}
 
 </style>
+<style id="v3css">
+/* ===== v3: typing indicator, confirm button, option groups, dev tools ===== */
+.tind{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}
+.tind .td{display:inline-flex;gap:5px}
+.tind .td i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--acc));animation:pulse 1s infinite}
+.keys button.sel{background:color-mix(in srgb,var(--c) 26%,var(--card));border-color:var(--c);transform:translateY(3px);box-shadow:0 1px 0 var(--c)}
+.keys .cfm,.keys .dl{height:min(6.5vh,50px);font-size:16px;border-radius:14px}
+.keys .cfm{background:var(--ok);color:#fff;border-color:var(--ok);box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 60%,#000)}
+.keys .cfm.cfmw{grid-column:1/-1}
+.keys .cfm svg,.keys .dl svg{width:1.1em;height:1.1em}
+/* grouped mode options */
+.cats{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.cats .grpbody{margin-top:0}
+/* lobby list: keep the green dot apart from the name */
+#plist .pl{padding:3px 10px 3px 3px;gap:7px}
+#plist .pl::after{position:static;right:auto;top:auto;margin:0 0 0 6px;flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);animation:ring 1.8s infinite}
+#plist .pl small{margin-left:2px}
+.dvb{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;background:var(--warn);color:#fff;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:middle}
+/* developer mode indicator */
+#devtag{position:fixed;left:50%;bottom:calc(2px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:79;background:var(--warn);color:#fff;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.1em;padding:1px 10px;border-radius:99px;pointer-events:none;opacity:.9}
+.devchip{cursor:pointer;background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important}
+.devchip svg{color:var(--acc)}
+#devp input,.aep{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;padding:0 12px;min-width:0;width:100%;-webkit-user-select:text;user-select:text}
+#devp .dsec,.dsec{flex-direction:column;align-items:stretch!important;gap:8px}
+#devp .drow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#devp .sr span{min-width:0}
+#devp .devon{align-self:center}
+#devp .dh{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.04em;text-align:left;margin:6px 6px 0}
+#devset{margin-bottom:4px}
+/* account editing */
+.ar1{flex-wrap:wrap}
+.aed{display:flex;flex-direction:column;gap:6px}
+/* chat while a game is running */
+body.cgame #bchat{top:calc(50% - 22px);bottom:auto;right:92px;width:auto}
+body.cgame #bchat .tg span:not(.bd){display:none}
+body.cgame #bchat .tg{padding:0 11px}
+body.cgame #bchat .cp{position:absolute;top:46px;right:0;width:min(330px,88vw);max-height:44vh}
+body.cgame #bchat .tz{position:absolute;top:46px;right:0;width:min(300px,80vw)}
+</style>
+
 </body></html>
