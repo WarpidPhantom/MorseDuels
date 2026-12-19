@@ -814,19 +814,18 @@ const OPT={win:['Points to win',[5,10,15,20]],set:['Characters',Object.keys(SETS
   dq:['Question per player',['Same','Different']],style:['Style',['Battle','Team']],diff:['Difficulty',['Easy','Medium','Hard']],waves:['Waves (team)',[3,5,8]],spd:['Drone speed',[0.5,0.75,1,1.25,1.5,2]],hint:['Code on drones',['Off','On']],tnext:['Auto-advance',['Off','Fast','Normal','Slow']],tmn:['Mnemonic on mistakes',['Off','On']],keytick:['Key tones',['Off','On']],theme:['Theme',['Auto','Light','Dark']],anim:['Animations',['Full','Reduced']],bg:['Background motion',['Off','On']],haptic:['Haptics',['Off','On']],show:['Code visible for (s)',[1,2,3,5]],lstep:['New letter every (rounds)',[1,2,3,5]],mask:['Typing indicator',['Off','On','Side View']],confirm:['Confirm answer button',['Off','On']],zoom:['Screen zoom',[60,75,90,100,110,125,150,200]],uis:['Text and code size',[80,90,100,110,125,150]],btnh:['Button height',[70,85,100,115,130,150]],edge:['Edge space',[0,8,16,24,36]]};
 const S={win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',combo:'On',cstyle:'Battle',teams:0,power:'On',tnext:'Normal',kb:'Two',khold:220,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2,lstep:2,mask:'Off',confirm:'Off',zoom:100,uis:100,btnh:100,edge:0};
 try{const v=JSON.parse(localStorage.getItem('duel'))||{};for(const k in OPT)if(OPT[k][1].includes(v[k]))S[k]=v[k]}catch(e){}
-S.cstyle='Battle';
 const UIK=['zoom','uis','btnh','edge'];
 try{const u=JSON.parse(localStorage.getItem('duelUI'))||{};for(const k of UIK)if(OPT[k][1].includes(u[k]))S[k]=u[k]}catch(e){}
 let L=ALL,timer,audio,master,mcur;
 /* Every mode keeps its own copy of its options. S holds the values in use. */
-const BASE=['set','opts','lock','dq','kb','khold','confirm','mask','combo','power','count'];
+const BASE=['set','opts','lock','dq','kb','khold','confirm','mask','cstyle','combo','power','count'];
 const MODE_KEYS={
   race:['win','teams',...BASE],
   timed:['time',...BASE],
-  rush:['win','teams','rtime','set','opts','lock','kb','khold','confirm','mask','combo','power','count'],
+  rush:['win','teams','rtime','set','opts','lock','kb','khold','confirm','mask','cstyle','combo','power','count'],
   survival:['lives',...BASE],
   tug:['tug',...BASE],
-  sudden:['win','teams','set','opts','dq','kb','khold','confirm','mask','combo','power','count'],
+  sudden:['win','teams','set','opts','dq','kb','khold','confirm','mask','cstyle','combo','power','count'],
   streak:['win',...BASE],
   golden:['win','teams',...BASE],
   quick:['win','teams',...BASE],steal:['win',...BASE],deuce:['win',...BASE],blackout:['win','show','teams',...BASE],ladder:['win','lstep','teams',...BASE],tattack:['time',...BASE],
@@ -917,7 +916,7 @@ function addRows(body,keys,mode,onSet){
     body.appendChild(row);
   });
 }
-const CATS=[['Goal',['win','teams','style','time','lives','tug','rtime','waves','bombs','show','lstep']],['Questions',['set','opts','dq','bclue','hint']],['Controls',['kb','khold','confirm','mask']],['Extras',['lock','combo','power','count','diff','spd','bdiff','bmap','bramp','bswap']]];
+const CATS=[['Goal',['win','teams','style','cstyle','time','lives','tug','rtime','waves','bombs','show','lstep']],['Questions',['set','opts','dq','bclue','hint']],['Controls',['kb','khold','confirm','mask']],['Extras',['lock','combo','power','count','diff','spd','bdiff','bmap','bramp','bswap']]];
 let catTab=0;
 /* mode options: one tab per category (Goal, Questions, ...), showing only the chosen category's rows */
 function addCats(box,keys,mode,cb){
@@ -1447,7 +1446,7 @@ function setup(){{const ni=netCount();if(ni&&((PREF.vs==='trio'&&ni<3)||(PREF.vs
   const d=box.querySelector('.opts');$('#gsetbtn').before(d);const b=d.querySelector('.ddbtn'),sum=()=>$('#sum').textContent=summary(m);
   b.onclick=()=>{const was=d.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));d.classList.toggle('open',!was);b.setAttribute('aria-expanded',String(!was))};
   addCats(d.querySelector('.cats'),MODE_KEYS[m].filter(k=>k!=='waves'||team),m,k=>k==='style'||k==='teams'?setup():sum());
-  {const tp=teamPanel();if(tp){box.insertAdjacentHTML('beforeend',tp);teamBind(box)}}sum();syncSet();
+  {const tp=teamPanel();if(tp){d.querySelector('.ddin').insertAdjacentHTML('beforeend',tp);teamBind(d)}}sum();syncSet();
   box.querySelectorAll('[data-vs]').forEach(x=>x.onclick=()=>{if(PREF.vs===x.dataset.vs)return;PREF.vs=x.dataset.vs;savePref();setup()});
   box.querySelectorAll('[data-cn]').forEach(x=>x.onclick=()=>{PREF.cpus=+x.dataset.cn;savePref();setup()});
   box.querySelectorAll('[data-cs]').forEach(x=>x.onclick=()=>{PREF.cstyle=x.dataset.cs;savePref();setup()});
@@ -1525,8 +1524,7 @@ const NAMES=Object.fromEntries(GM.map(g=>[g[0],g[1]]));
 let OWN=[];try{OWN=JSON.parse(localStorage.getItem('duelOwned'))||[]}catch(e){}
 let DEV=false;
 const GOH=$('#go').innerHTML;
-const lobbyDev=()=>{try{return !!(window.netPpl&&netPpl().some(p=>p&&p.df))}catch(e){return false}};
-const has=(id,l=OWN)=>!COST[id]||(DEV&&!(window.DSET&&window.DSET.free===false))||lobbyDev()||l.includes(id);
+const has=(id,l=OWN)=>!COST[id]||(DEV&&!(window.DSET&&window.DSET.free===false))||l.includes(id);
 const ownList=()=>Object.keys(COST).filter(k=>OWN.includes(k));
 function decor(){document.querySelectorAll('#ddgm .ddopt').forEach(o=>{const id=o.dataset.id;let c=o.querySelector('.cost');if(!c){c=document.createElement('span');c.className='cost';o.appendChild(c)}
   if(!o._w){o._w=1;const orig=o.onclick;o.onclick=()=>{if(!has(id)&&STARS>=COST[id])buy(id);orig()}}
@@ -1572,7 +1570,6 @@ $('#fl').addEventListener('pointerdown',e=>{
 {const _su=setup;setup=function(){_su();gateGo()};const _ps=paintStars;paintStars=function(){_ps();decor()}}
 function buy(id){if(has(id))return true;if(STARS<COST[id])return false;OWN.push(id);try{localStorage.setItem('duelOwned',JSON.stringify(OWN))}catch(e){}addStars(-COST[id]);return true}
 decor();
-let _lf=null;setInterval(()=>{const f=lobbyDev();if(f!==_lf){_lf=f;decor()}},500);
 $('#go').onclick=()=>{if(!has(PREF.gm))return;PREF.gm==='storm'?startStorm():PREF.gm==='bomb'?startBomb():start()};
 (function(){const f=$('#fl'),c=['var(--a)','var(--b)','var(--acc)'];for(let n=0;n<18;n++){const e=document.createElement('i');e.style.cssText='left:'+Math.random()*100+'%;width:'+(Math.random()<.5?12:34)+'px;--fc:'+c[n%3]+';--d:'+(9+Math.random()*10)+'s;--dl:-'+Math.random()*14+'s;--r:'+(Math.random()*60-30)+'deg;--x:'+(Math.random()*120-60)+'px';f.appendChild(e)}})();
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
@@ -2760,8 +2757,8 @@ function hostStart(){
   if(N.extra&&N.extra.open&&N.ch.open&&PREF.vs!=='trio'){note.textContent='Three players are connected. Pick Trio to play together.';return}
   if(N.extra&&N.extra.open&&N.ch.open){
     const lack=[];if(!has('bomb'))lack.push('You');
-    if(!DEV&&!lobbyDev()&&!(N.rown||[]).includes('bomb')){lack.push('Player 2');send({need:'bomb'})}
-    if(!DEV&&!lobbyDev()&&!(N.extra.own||[]).includes('bomb')){lack.push('Player 3');sendX({need:'bomb'})}
+    if(!DEV&&!(N.rown||[]).includes('bomb')){lack.push('Player 2');send({need:'bomb'})}
+    if(!DEV&&!(N.extra.own||[]).includes('bomb')){lack.push('Player 3');sendX({need:'bomb'})}
     if(lack.length){note.textContent=lack.join(' and ')+' must buy Defuse the bomb in the game mode list first, so Trio cannot start.';return}
     wipe();trioHost([N.ch,N.extra],N.peer);return;
   }
@@ -3349,7 +3346,7 @@ if(CUR&&!ACC.some(a=>a.id===CUR))CUR=ACC[0]?ACC[0].id:null;
 const cur=()=>REM||ACC.find(a=>a.id===CUR);
 const asave=()=>{try{localStorage.setItem('duelAccts',JSON.stringify(ACC));localStorage.setItem('duelAcct',CUR||'')}catch(e){}};
 const acctSave=()=>{const a=cur();if(!a)return;a.stars=STARS;a.owned=OWN.slice();if(a.rem){try{a.conn.send(JSON.stringify({upd:{stars:STARS,owned:OWN}}))}catch(e){}}else asave()};
-window.me=()=>{const a=cur(),dv=!!(DEV&&DSET.badge!==false),df=!!(DEV&&DSET.free!==false);return a?{n:a.n,c:a.c,dev:dv,df}:{n:'Player',c:'#5b4bdb',dev:dv,df}};
+window.me=()=>{const a=cur(),dv=!!(DEV&&DSET.badge!==false);return a?{n:a.n,c:a.c,dev:dv}:{n:'Player',c:'#5b4bdb',dev:dv}};
 function aload(){const a=cur();if(a){STARS=a.stars|0;OWN=(a.owned||[]).slice();paintStars();decor()}acctUI()}
 function acctUI(){const a=cur();$('acname').textContent=a?a.n+(a.rem?' (remote)':''):'Create account';const v=$('acav');v.style.background=a?a.c:'#8794a8';v.textContent=a?a.n[0].toUpperCase():'+'}
 {const _a=addStars;addStars=n=>{_a(n);acctSave()};const _b=buy;buy=id=>{const r=_b(id);acctSave();return r}}
@@ -4672,7 +4669,7 @@ body.allcpu .p .target{order:0}body.allcpu .p .typed{order:1}body.allcpu .p .key
 #home>#ddgm::before,#home>#ddqt::before,#home>#setup::before{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 2px 10px}
 #home>#ddgm::before{content:'Game mode'}
 #home>#ddqt::before{content:'Question type'}
-#home>#setup::before{content:'Player Settings'}
+#home>#setup::before{content:'Players & rules'}
 #home>#ddgm .ddbtn,#home>#ddqt .ddbtn{background:var(--bg)}
 #home>#setup .opts{margin-top:8px}
 @media (min-width:860px){
@@ -4748,348 +4745,4 @@ function tick(){
 setInterval(tick,200);
 })();
 </script>
-
-<style id="v6css">
-/* ===== v6: organised Local panel + motion everywhere ===== */
-@keyframes v6rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes v6pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-@keyframes v6shine{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(320%) skewX(-18deg)}}
-@keyframes v6float{50%{transform:translateY(-5px)}}
-@keyframes v6glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 22%,transparent)}}
-@keyframes v6flow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
-@keyframes v6rip{from{transform:translate(-50%,-50%) scale(0);opacity:.45}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
-@keyframes v6wig{25%{transform:rotate(-4deg) scale(1.05)}75%{transform:rotate(4deg) scale(1.05)}}
-@keyframes v6line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes v6chip{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:none}}
-@keyframes v6idle{50%{transform:translateY(-3px)}}
-@keyframes v6spin{to{transform:rotate(360deg)}}
-
-/* ---- Local panel layout ---- */
-#menu #home{grid-template-areas:"head" "result" "sum" "mode" "qt" "setup" "go" "gset";row-gap:14px}
-#home>#lsum{grid-area:sum}
-@media (min-width:860px){#menu #home{grid-template-areas:"head head" "result result" "sum sum" "mode setup" "qt setup" "gset go"}}
-#lsum{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 14%,var(--card)),color-mix(in srgb,var(--b) 14%,var(--card)));border:1px solid var(--line);position:relative;overflow:hidden}
-#lsum::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:v6shine 5s 1s ease-in-out infinite;pointer-events:none}
-#lsum .ch{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink);animation:v6chip .45s cubic-bezier(.2,1.3,.4,1) both}
-#lsum .ch:nth-child(2){animation-delay:.06s}#lsum .ch:nth-child(3){animation-delay:.12s}#lsum .ch:nth-child(4){animation-delay:.18s}
-#lsum .ch svg{width:15px;height:15px;color:var(--acc)}
-#lsum .ch.lock{border-color:var(--warn);color:var(--warn)}
-#lsum .ch.lock svg{color:var(--warn)}
-#lsum .ch small{font-weight:500;color:var(--mute);font-size:12px}
-/* cards */
-#home>#ddgm,#home>#ddqt,#home>#setup{position:relative;overflow:visible;transition:transform .3s cubic-bezier(.3,1,.4,1),box-shadow .3s,border-color .3s}
-#home>#ddgm::after,#home>#ddqt::after,#home>#setup::after{content:"";position:absolute;left:18px;right:18px;top:-1px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--a),var(--acc),var(--b),var(--a));background-size:200% 100%;animation:v6flow 6s linear infinite,v6line .7s .2s both;transform-origin:left}
-@media(hover:hover){#home>#ddgm:hover,#home>#ddqt:hover,#home>#setup:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 50%,var(--line));box-shadow:0 18px 36px -16px color-mix(in srgb,var(--acc) 45%,transparent)}}
-#home>#ddgm::before,#home>#ddqt::before,#home>#setup::before{display:flex;align-items:center;gap:10px;font-size:12px;margin:0 2px 12px}
-#home>#ddgm::before{content:'1  ·  Game mode'}
-#home>#ddqt::before{content:'2  ·  Question type'}
-#home>#setup::before{content:'3  ·  Player Settings'}
-#home>#ddgm{animation:v6rise .55s .05s cubic-bezier(.2,1.1,.4,1) both}
-#home>#ddqt{animation:v6rise .55s .15s cubic-bezier(.2,1.1,.4,1) both}
-#home>#setup{animation:v6rise .55s .25s cubic-bezier(.2,1.1,.4,1) both}
-#home>#lsum{animation:v6rise .5s both}
-#home>#gsetbtn{animation:v6rise .55s .35s both}
-#home>#go{animation:v6rise .55s .4s both,v6glow 2.6s 1s ease-in-out infinite;overflow:hidden;position:sticky;background:linear-gradient(110deg,var(--a),var(--acc),var(--b),var(--a));background-size:250% 100%}
-#home>#go:not(:disabled){animation:v6rise .55s .4s both,v6flow 5s linear infinite,v6glow 2.6s 1s ease-in-out infinite}
-#home>#go::after{content:"";position:absolute;top:0;bottom:0;left:0;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:v6shine 3.2s 1.2s ease-in-out infinite;pointer-events:none}
-#home>#go:disabled::after{display:none}
-#lhead h2{background:linear-gradient(90deg,var(--a),var(--acc),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;background-size:200% 100%;animation:v6flow 6s linear infinite}
-#lhead{border-bottom:1px solid var(--line);margin-bottom:2px}
-/* option groups */
-#home .cathead{display:flex;align-items:center;gap:10px;color:var(--acc);animation:v6chip .4s both}
-#home .cathead::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-#home .grpbody{border-radius:18px;background:var(--bg);animation:v6rise .45s both}
-#home .srow{transition:background .25s}
-@media(hover:hover){#home .srow:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}}
-#home .srow:nth-child(1){animation:v6chip .4s .02s both}#home .srow:nth-child(2){animation:v6chip .4s .07s both}#home .srow:nth-child(3){animation:v6chip .4s .12s both}#home .srow:nth-child(4){animation:v6chip .4s .17s both}#home .srow:nth-child(5){animation:v6chip .4s .22s both}#home .srow:nth-child(n+6){animation:v6chip .4s .27s both}
-#home .shead em{transition:transform .25s,background .25s}
-#home .srow:active .shead em{transform:scale(1.12)}
-#home .tgl2{transition:background .25s,transform .15s}
-#home .tgl2:active{transform:scale(.92)}
-#home .tgl2 i{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
-#home .tgl2.on{animation:v6pop .35s}
-#home .stabs button.on{animation:v6pop .35s}
-#home .ddopt.sel .tick{animation:v6pop .4s}
-#home .ddopt{transition:background .2s,transform .15s,padding-left .25s}
-@media(hover:hover){#home .ddopt:hover{padding-left:18px}}
-#home input[type=range]::-webkit-slider-thumb{transition:transform .15s,box-shadow .2s}
-#home input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 22%,transparent)}
-#home .ddbtn .ico{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-#home .dd.open>.ddbtn .ico{transform:rotate(-8deg) scale(1.1)}
-#home .tpanel .lkrow{animation:v6chip .4s both}
-
-/* ---- Motion everywhere ---- */
-#menu .screen:not([hidden]){animation:v6rise .45s cubic-bezier(.2,1.1,.4,1) both}
-#hub:not([hidden])>*,#playsel:not([hidden])>*,#others:not([hidden])>*{animation:v6rise .5s both}
-#hub>*:nth-child(2),#playsel>*:nth-child(2),#others>*:nth-child(2){animation-delay:.08s}
-#hub>*:nth-child(3),#playsel>*:nth-child(3),#others>*:nth-child(3){animation-delay:.16s}
-#menu .logo{animation:v6float 3.2s ease-in-out infinite}
-#menu .starbadge{position:relative;overflow:hidden}
-#menu .starbadge::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:v6shine 3.8s 1s ease-in-out infinite}
-#menu .starbadge svg{animation:v6spin 8s linear infinite}
-#menu .gd .gds .gdi{animation:v6float 3.6s ease-in-out infinite}
-#menu .gd .gdb .gdi{animation:v6float 2.8s ease-in-out infinite}
-@media(hover:hover){#menu .gd button:hover .gdi{animation:v6wig .5s}#menu .bigtwo button:hover .gdi{animation:v6wig .5s}}
-#menu .bigtwo button{transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
-#menu .bigtwo button:hover{transform:translateY(-6px) scale(1.02)}
-#menu .bigtwo button:active{transform:scale(.97)}
-#menu .bigtwo button:nth-child(1){animation:v6rise .5s .05s both}#menu .bigtwo button:nth-child(2){animation:v6rise .5s .15s both}
-.hsec{transition:box-shadow .3s,transform .3s}
-.hsec[open]{box-shadow:0 12px 28px -16px color-mix(in srgb,var(--acc) 50%,transparent)}
-.hsec[open] .hb{animation:v6rise .35s both}
-.hsec .chev{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-.lobr{transition:transform .2s,box-shadow .2s}
-.lobr:active{transform:scale(.98)}
-#lobs .lobr{animation:v6rise .4s both}
-#lobs .lobr:nth-child(2){animation-delay:.05s}#lobs .lobr:nth-child(3){animation-delay:.1s}#lobs .lobr:nth-child(4){animation-delay:.15s}
-.frcard{animation:v6rise .4s both;transition:transform .2s,box-shadow .2s}
-@media(hover:hover){.frcard:hover{transform:translateY(-2px)}}
-.srow{transition:background .25s}
-.spanel .srow{animation:v6chip .4s both}
-.spanel .srow:nth-child(2){animation-delay:.05s}.spanel .srow:nth-child(3){animation-delay:.1s}.spanel .srow:nth-child(4){animation-delay:.15s}.spanel .srow:nth-child(n+5){animation-delay:.2s}
-/* ripple */
-.rpl{position:relative;overflow:hidden}
-.rip{position:absolute;width:260px;height:260px;border-radius:50%;background:currentColor;pointer-events:none;animation:v6rip .6s ease-out forwards;transform:translate(-50%,-50%) scale(0)}
-/* game screens */
-.p .target:not(.pop):not(.tada):not(.shake):not(.gold):not(.good):not(.bad){animation:v6idle 3.4s ease-in-out infinite}
-.p .score{transition:transform .2s}
-.p .score span{display:inline-block;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
-.p .keys button{transition:transform .08s,box-shadow .08s,background .2s,filter .2s}
-.p .keys button:active,.p .keys button.down{filter:brightness(1.12)}
-.p .typed .m{animation:v6chip .25s both}
-#bar{animation:v6rise .5s both}
-.tug i{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
-.half{animation:v6rise .55s both}
-.half>*{animation:v6rise .5s both}
-.half>*:nth-child(2){animation-delay:.1s}.half>*:nth-child(3){animation-delay:.18s}.half>*:nth-child(4){animation-delay:.26s}.half>*:nth-child(5){animation-delay:.34s}.half>*:nth-child(6){animation-delay:.42s}
-.half .badge{animation:bounce 1s infinite alternate,v6pop .6s both}
-.hull{animation:v6idle 2.4s ease-in-out infinite}
-.sbase{animation:v6glow 2s ease-in-out infinite}
-.sctl button:active{transform:translateY(4px) scale(.97)}
-.bkeys button:active{transform:translateY(3px)}
-.slot{transition:transform .2s,border-color .25s}
-.slot.ok{animation:v6pop .4s}
-.cm{animation:v6chip .3s both}
-#cd span{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--acc) 60%,transparent))}
-.ddlist li{animation:v6chip .3s both}
-.ddlist li:nth-child(2){animation-delay:.03s}.ddlist li:nth-child(3){animation-delay:.06s}.ddlist li:nth-child(4){animation-delay:.09s}.ddlist li:nth-child(5){animation-delay:.12s}.ddlist li:nth-child(n+6){animation-delay:.15s}
-@media(prefers-reduced-motion:reduce){#home>*,#lsum *,.half,.half>*{animation:none!important}}
-</style>
-<script>
-(()=>{
-const box=document.createElement('div');box.id='lsum';
-const res=document.getElementById('result');res.after(box);
-const VS={'2p':'Duo','trio':'Trio','quad':'Quad'};
-let last='';
-function draw(){
-  try{
-    const g=GM.find(x=>x[0]===PREF.gm)||GM[0],qt=QT.find(x=>x[0]===PREF.qt)||QT[0],bomb=PREF.gm==='bomb',storm=PREF.gm==='storm';
-    const vs=PREF.vs==='cpu'?'CPU level '+PREF.lvl:(VS[PREF.vs]||'Duo')+(cpuN()?' + '+cpuN()+' CPU':'');
-    const locked=!has(PREF.gm);
-    const h='<span class="ch'+(locked?' lock':'')+'">'+ic(g[3])+g[1]+(locked?' <small>locked</small>':'')+'</span>'
-      +(bomb||storm?'':'<span class="ch">'+ic(qt[3])+qt[1]+'</span>')
-      +'<span class="ch">'+ic('swap')+vs+'</span>'
-      +'<span class="ch">'+ic('sliders')+'<small>'+summary(PREF.gm)+'</small></span>';
-    if(h!==last){last=h;box.innerHTML=h}
-  }catch(e){}
-}
-setInterval(draw,300);draw();
-/* ripple on taps */
-document.addEventListener('pointerdown',e=>{
-  if(document.documentElement.classList.contains('calm'))return;
-  const b=e.target.closest&&e.target.closest('#menu button,#over button,#train button,#brole button');
-  if(!b||b.disabled||b.closest('.gd,.tgl2,.lvrow,.stabs.sub,#hubside'))return;
-  if(getComputedStyle(b).position==='static')b.style.position='relative';
-  b.classList.add('rpl');
-  const r=b.getBoundingClientRect(),d=document.createElement('span');
-  d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';
-  b.appendChild(d);setTimeout(()=>d.remove(),650);
-},true);
-})();
-</script>
-
-<style id="v7css">
-/* ===== v7: Local panel fits one screen, tabs, label spacing ===== */
-@keyframes v7in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes v7tab{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-#menu:has(#home:not([hidden])){overflow:hidden}
-#menu #home:not([hidden]){display:flex;flex-direction:column;gap:8px;width:100%;max-width:680px;height:100%;align-self:stretch;margin:0 auto;text-align:left;padding:0}
-#home>#lhead{order:0;position:static;padding:2px 0 4px;margin:0;border:0;flex:none}
-#home>#lhead h2{font-size:20px}
-#home>#result{display:none!important}
-#home>p{order:2;margin:0;font-size:12px;line-height:1.3;text-align:center;flex:none}
-#home>p:empty{display:none}
-#home>#lsum{order:1;flex:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:6px 8px;border-radius:16px;gap:6px;scrollbar-width:none}
-#home>#lsum::-webkit-scrollbar{display:none}
-#lsum .ch{flex:none;padding:4px 10px;font-size:12px}
-#home>#ltabs{order:3;flex:none}
-#menu #ltabs button{flex-direction:column;gap:2px;font-size:12px;min-height:50px;padding:4px 2px;justify-content:center;text-align:center}
-#ltabs button svg{width:18px;height:18px}
-#ltabs button:disabled{opacity:.35}
-/* flatten the old "Game setup" wrapper so every part is a direct child */
-#home #allset,#home #allset>.dright-body,#home #tiles{display:contents!important}
-#home #allset>.ddbtn{display:none!important}
-#home #tiles>*{visibility:visible!important;opacity:1!important;margin:0!important;pointer-events:auto}
-.glock #home #tiles>.opts{pointer-events:none}
-/* only the chosen tab's panel shows */
-#home[data-tab=mode] :is(#setup,#tiles>.opts,#tiles>#gsetbtn){display:none!important}
-#home[data-tab=players] :is(#ddgm,#ddqt,#tiles>.opts,#tiles>#gsetbtn){display:none!important}
-#home[data-tab=rules] :is(#ddgm,#ddqt,#setup){display:none!important}
-/* panel cards */
-#menu #home :is(#ddgm,#ddqt,#setup,#tiles>.opts){order:5;flex:1 1 auto!important;width:auto!important;min-height:0!important;overflow:auto!important;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;position:relative;animation:v7tab .35s cubic-bezier(.2,1.1,.4,1) both!important;touch-action:pan-y;overscroll-behavior:contain}
-#home :is(#ddgm,#ddqt,#setup)::before,#home :is(#ddgm,#ddqt,#setup)::after{display:none!important}
-#home #ddgm>.ddbtn,#home #ddqt>.ddbtn{display:none!important}
-#home #ddgm>.ddwrap,#home #ddqt>.ddwrap{grid-template-rows:1fr!important;opacity:1!important}
-#home :is(#ddgm,#ddqt) .ddlist{max-height:none!important;overflow:visible!important;margin:0;padding:0;border:0;background:transparent}
-#home #ddgm .ddlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
-#menu #home #ddgm .ddopt{font-size:11px;min-height:84px;border-radius:14px;background:var(--bg)}
-#menu #home #ddgm .ddopt.sel{background:color-mix(in srgb,var(--acc) 18%,var(--card));box-shadow:0 0 0 2px var(--acc)}
-#home #ddqt .ddlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#menu #home #ddqt .ddopt{flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:110px;border-radius:16px;background:var(--bg);gap:6px;position:relative}
-#menu #home #ddqt .ddopt .ddt{text-align:center;font-size:14px}
-#menu #home #ddqt .ddopt .ddt small{font-size:11px;margin-top:3px}
-#menu #home #ddqt .ddopt .tick{position:absolute;top:6px;right:6px;margin:0}
-#menu #home #ddqt .ddopt.sel{background:color-mix(in srgb,var(--acc) 18%,var(--card));box-shadow:0 0 0 2px var(--acc)}
-#menu #home #ddqt .ddopt:hover{padding-left:12px}
-#home>#setup{gap:10px}
-#home #tiles>#gsetbtn{order:6;flex:none!important;aspect-ratio:auto!important;flex-direction:row!important;width:100%!important;min-height:44px!important;height:auto!important;padding:6px 14px!important;justify-content:flex-start!important;text-align:left!important;font-size:14px!important;animation:none!important}
-#home #tiles>#gsetbtn>span:last-child{width:auto}
-#home #tiles>#gsetbtn .ico{width:32px;height:32px}
-#menu #home>#go{order:9;flex:none;min-height:56px;font-size:18px;position:relative;bottom:auto}
-#home>#mdrop{order:10;flex:none;min-height:40px}
-/* rules tab: category sub-tabs */
-#home .cats .cathead{display:none!important}
-#home .cats{margin-top:0}
-.ctabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;scrollbar-width:none;position:sticky;top:-10px;z-index:3;background:var(--card);padding:4px 0}
-.ctabs::-webkit-scrollbar{display:none}
-#menu .ctabs button{flex:1 0 auto;min-height:38px;height:38px;padding:0 14px;border-radius:99px;font-size:13px;justify-content:center;text-align:center;box-shadow:none;background:var(--bg);animation:none}
-#menu .ctabs button.on{background:var(--acc);color:#fff;border-color:var(--acc);animation:v6pop .3s}
-/* keep labels away from the left border; stop edge tick labels spilling out */
-#menu .srow,#settings .srow{padding:10px 18px 8px!important}
-.srow .shead{padding-left:2px}
-.ticks span:first-child{transform:translateX(-13px);text-align:left}
-.ticks span:last-child{transform:translateX(calc(-100% + 13px));text-align:right}
-#setup .vslab{padding-left:8px}
-#menu .lklab{padding-left:10px}
-#home .grpbody{background:transparent;border:0}
-#home .grpbody>.srow{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
-#home .grpbody>.srow:first-child{border-top:1px solid var(--line)}
-@media(max-height:640px){
- #home>#lsum{display:none}
- #menu #ltabs button{flex-direction:row;min-height:40px;gap:6px}
- #home>#lhead{padding:0}
- #menu #home>#go{min-height:48px;font-size:16px}
-}
-@media(max-width:360px){#ltabs button span{font-size:11px}}
-</style>
-<script>
-(()=>{
-const home=document.getElementById('home');if(!home)return;
-const TABS=[['mode','Game','flag'],['players','Player Settings','swap'],['rules','Rules','sliders']];
-home.dataset.tab='mode';
-const bar=document.createElement('div');bar.id='ltabs';bar.className='stabs';bar.style.setProperty('--n',TABS.length);
-bar.innerHTML='<i class="ind"></i>'+TABS.map(t=>'<button type="button" data-t="'+t[0]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>').join('');
-(document.getElementById('lsum')||document.getElementById('result')).after(bar);
-const btns=[...bar.querySelectorAll('button')],ind=bar.querySelector('.ind');
-function setTab(t){
-  const i=Math.max(0,TABS.findIndex(x=>x[0]===t));
-  home.dataset.tab=TABS[i][0];ind.style.transform='translateX('+i*100+'%)';
-  btns.forEach((b,k)=>b.classList.toggle('on',k===i));
-}
-btns.forEach(b=>b.addEventListener('click',()=>{if(!b.disabled)setTab(b.dataset.t)}));
-setTab('mode');
-let catSel='Goal';
-function sync(){
-  const o=document.querySelector('#tiles>.opts');if(!o)return;
-  const cats=o.querySelector('.cats');if(!cats)return;
-  const heads=[...cats.querySelectorAll(':scope>.cathead')],names=heads.map(h=>h.textContent),key=names.join('|');
-  if(!names.length)return;
-  if(!names.includes(catSel))catSel=names[0];
-  let b=o.querySelector('.ctabs');
-  if(!b||b.dataset.k!==key){
-    if(b)b.remove();
-    b=document.createElement('div');b.className='ctabs';b.dataset.k=key;
-    b.innerHTML=names.map(n=>'<button type="button" data-c="'+n+'">'+n+'</button>').join('');
-    b.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>{catSel=x.dataset.c;sync()}));
-    cats.before(b);
-  }
-  b.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===catSel));
-  heads.forEach(h=>{const g=h.nextElementSibling,on=h.textContent===catSel;if(g&&g.hidden===on)g.hidden=!on});
-  const tp=o.querySelector('.tpanel');if(tp){const on=catSel===names[0];if(tp.hidden===on)tp.hidden=!on}
-}
-const t=document.getElementById('tiles');
-if(t)new MutationObserver(()=>queueMicrotask(sync)).observe(t,{childList:true,subtree:true});
-setInterval(sync,300);sync();
-})();
-</script>
-
-<style id="v8css">
-/* ===== v8: use the whole screen. Narrow = 3 tabs (mode and type share the first). Wide = everything at once, no tabs. ===== */
-#menu #home #ddqt{flex:none!important;padding:8px}
-#menu #home #ddqt .ddopt{min-height:66px;flex-direction:row;gap:10px;justify-content:flex-start;text-align:left}
-#menu #home #ddqt .ddopt .ddt{text-align:left;font-size:14px}
-#menu #home #ddqt .ddopt .ddt small{display:none}
-#home>#lhead{grid-area:head}#home>#lsum{grid-area:sum}#home>p{grid-area:note}
-#home #ddgm{grid-area:mode}#home #ddqt{grid-area:qt}#home #setup{grid-area:setup}
-#home #tiles>.opts{grid-area:rules}#home #tiles>#gsetbtn{grid-area:gset}
-#home>#go{grid-area:go}#home>#mdrop{grid-area:drop}
-@media(min-width:700px){
- #home>#ltabs{display:none!important}
- #menu #home:not([hidden]){display:grid;max-width:1320px;column-gap:12px;row-gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1.2fr) minmax(0,1fr) auto auto auto;grid-template-areas:"head head" "sum sum" "note note" "mode setup" "qt rules" "qt gset" "go go" "drop drop"}
- /* every panel is visible */
- #menu #home[data-tab] :is(#ddgm,#setup,#tiles>.opts){display:block!important}
- #menu #home[data-tab] #setup{display:flex!important}
- #menu #home[data-tab] #ddqt:not([hidden]){display:block!important}
- #menu #home[data-tab] #tiles>#gsetbtn{display:flex!important}
- #menu #home #ddqt{flex:none}
- #menu #home #ddqt .ddopt{min-height:84px;flex-direction:column;justify-content:center;text-align:center}
- #menu #home #ddqt .ddopt .ddt{text-align:center}
- #menu #home #ddqt .ddopt .ddt small{display:block}
- #menu #home>#go{width:min(520px,100%);justify-self:center}
-}
-@media(min-width:1000px){
- #menu #home:not([hidden]){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto auto;grid-template-areas:"head head head" "sum sum sum" "note note note" "mode qt rules" "mode setup rules" "mode setup gset" "go go go" "drop drop drop"}
- #menu #home #ddqt .ddlist{grid-template-columns:1fr 1fr}
- #menu #home #ddqt .ddopt{min-height:72px}
-}
-/* short landscape screens: the Start button moves up beside the title, panels get the height */
-@media(min-width:1000px) and (max-height:560px){
- #menu #home:not([hidden]){grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto auto;grid-template-areas:"head head go" "note note note" "mode qt rules" "mode setup rules" "mode setup gset" "drop drop drop";row-gap:6px}
- #menu #home>#go{min-height:42px;font-size:15px;width:100%;border-radius:14px}
- #home>#lsum{display:none}
- #menu #home #ddqt .ddopt{min-height:56px}
- #menu #home #ddqt .ddopt .ddt small{display:none}
-}
-@media(min-width:700px) and (max-width:999px) and (max-height:560px){
- #menu #home:not([hidden]){grid-template-areas:"head go" "note note" "mode setup" "qt rules" "qt gset" "drop drop";grid-template-rows:auto auto minmax(0,1.2fr) minmax(0,1fr) auto auto;row-gap:6px}
- #menu #home>#go{min-height:42px;font-size:15px;width:100%;border-radius:14px}
- #home>#lsum{display:none}
-}
-</style>
-<style id="v9css">
-/* v9: panels scroll inside their own box; grid gets a definite height so rows can't grow past the screen */
-@media(min-width:700px){
- #menu #home:not([hidden]){height:calc(100dvh - 32px)!important;max-height:calc(100dvh - 32px)!important;grid-template-rows:auto auto auto minmax(0,1.2fr) minmax(0,1fr) auto auto auto!important}
- #menu #home>*,#menu #home #ddgm,#menu #home #ddqt,#menu #home #setup,#menu #home #tiles>.opts{min-height:0!important}
- #menu #home #ddgm,#menu #home #ddqt,#menu #home #setup,#menu #home #tiles>.opts{height:auto!important;max-height:100%!important;overflow-y:auto!important;overscroll-behavior:contain}
- #menu #home #tiles>.opts{align-self:stretch}
-}
-@media(min-width:1000px){
- #menu #home:not([hidden]){grid-template-rows:auto auto auto minmax(0,1fr) minmax(0,1fr) auto auto auto!important}
-}
-@media(min-width:1000px) and (max-height:560px){
- #menu #home:not([hidden]){grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto auto!important}
-}
-@media(min-width:700px) and (max-width:999px) and (max-height:560px){
- #menu #home:not([hidden]){grid-template-rows:auto auto minmax(0,1.2fr) minmax(0,1fr) auto auto!important}
-}
-</style>
-<style id="v10css">
-@media(max-width:699px){
- #menu #home #ddgm,#menu #home #ddqt,#menu #home #setup,#menu #home #tiles>.opts{width:100%!important;align-self:stretch!important;box-sizing:border-box}
- #menu #home #ddgm{flex:1 1 0!important;min-height:0!important}
- #menu #home #ddgm .ddin{display:block!important}
- #menu #home #ddgm .ddlist{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:8px;margin:0 0 8px}
-}
-</style>
 </body></html>
