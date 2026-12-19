@@ -38,7 +38,7 @@
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Morse Duel</title>
-<meta name="claude:search" content="A Morse code duel game on one touchscreen, for two players facing each other or one player against a CPU with levels 1 to 25. Modes include race, timed, survival, tug of war, quick draw, steal, win by two, blackout, ladder, time attack and a Signal Storm drone-shooting mode, each with its own options. Has a two-phone duel over Wi-Fi or hotspot, a solo Morse trainer and an ultrasonic radio that sends and receives Morse as a 17,000 Hz tone. Modern, split-screen look. Has a star shop that unlocks modes and a three-player Defuse Trio mode with Blind, Deaf and Mute roles.">
+<meta name="claude:search" content="A Morse code duel game on one touchscreen, for two players facing each other or one player against a CPU with levels 1 to 25. Modes include race, timed, survival, tug of war, quick draw, steal, adrenaline, blackout, ladder, time attack and a Signal Storm drone-shooting mode, each with its own options. Has a two-phone duel over Wi-Fi or hotspot, a solo Morse trainer and an ultrasonic radio that sends and receives Morse as a 17,000 Hz tone. Modern, split-screen look. Has a star shop that unlocks modes and a three-player Defuse Trio mode with Blind, Deaf and Mute roles.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head><body>
 
@@ -158,7 +158,7 @@ button.good .m,button.bad .m{color:#fff}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes slide{from{opacity:0;transform:translateX(var(--dir,24px))}}
 @keyframes pulse{50%{transform:scale(1.03)}}
-#fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}#fl i{pointer-events:auto}#fl i::before{content:'';position:absolute;inset:-16px}#home{pointer-events:none}#home>*:not(#fl){pointer-events:auto}#devb{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:80;background:#12a150;color:#fff;font:700 13px 'Space Grotesk',sans-serif;padding:6px 14px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:scin .4s both;pointer-events:none;white-space:nowrap}
+#fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}#fl i{pointer-events:auto}#fl i::before{content:'';position:absolute;inset:-16px}#home{pointer-events:none}#home>*:not(#fl){pointer-events:auto}#devb{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;z-index:80;background:#12a150;color:#fff;font:700 13px 'Space Grotesk',sans-serif;padding:6px 14px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:scin .4s both;pointer-events:none;white-space:nowrap}
 #fl i{position:absolute;bottom:-40px;height:12px;border-radius:99px;background:var(--fc);opacity:0;animation:drift var(--d) linear infinite;animation-delay:var(--dl)}
 @keyframes drift{0%{transform:translate(0,0) rotate(var(--r));opacity:0}10%{opacity:.4}90%{opacity:.25}100%{transform:translate(var(--x),-115vh) rotate(calc(var(--r)*3));opacity:0}}
 .logo{position:relative}
@@ -731,7 +731,7 @@ body.cpu #p0 .spk{width:44px;height:44px}
 <p>Defuse the bomb is co-op. You play a run of bombs together. One player is the Spotter, the other is the Defuser, and the roles swap after every bomb. The Spotter finds the numbered codes and reads them out loud. Easy has no fakes. On Medium the fakes carry a question mark. On Hard they copy a real number but one dot or dash is off, and each map gives them away differently. Before you press Ready, both players can hold Hold both to swap to trade roles.</p><p>Maps: Dark room (flashlight and crates), Sonar (a sweep reveals echoes) and Frozen glass (rub off the frost). Choose one in the mode's options, or Mix for a new map each bomb.</p>
 <p>Defuser: tap a slot, key the code with Dot and Dash, then press OK. If it is the right letter for that slot it locks in. Delete removes the last dot or dash. A blast costs a heart. Defuse fast and flawlessly for up to three stars per bomb. Bombs per run, swapping and difficulty ramp are in the mode's options.</p>
 <p>One button: in a mode's options, Key buttons can be set to One. Then you key with a single button: tap for a dot, hold for a dash (the label flips to Dash once you hold long enough).</p>
-<p>More modes: Streak (win a number of rounds in a row, a slip resets you), Blitz (the round timer shrinks every round and you lose lives for slips or running out of time) and Golden rounds (every fifth question is worth triple).</p><p>Even more modes: Quick draw (faster answers score up to 3 points), Steal (a correct answer takes a point from your rival), Win by two (reach the target and lead by two), Blackout (the code vanishes after a few seconds, so remember it), Ladder (starts with a few letters and adds another as you play) and Time attack (one shared clock: right answers add 3 seconds, slips take 2 away, most points when it ends).</p>
+<p>More modes: Streak (win a number of rounds in a row, a slip resets you), Blitz (the round timer shrinks every round and you lose lives for slips or running out of time) and Golden rounds (every fifth question is worth triple).</p><p>Even more modes: Quick draw (faster answers score up to 3 points), Steal (a correct answer takes a point from your rival), Adrenaline (first to the target, but if you trail the leader by 4 or more points every right answer is worth +3 until you close the gap), Blackout (the code vanishes after a few seconds, so remember it), Ladder (starts with a few letters and adds another as you play) and Time attack (one shared clock: right answers add 3 seconds, slips take 2 away, most points when it ends).</p>
 <p>Pass: in the duel modes, both players hold Hold to pass for two seconds to skip the current question.</p>
 <p>vs CPU: play the bottom half against a computer opponent from level 1 (slow, makes many mistakes) to level 25 (very fast, rarely wrong). You can pass on your own. Beat a level to jump straight to the next one. In Signal Storm team style the CPU is your partner.</p>
 <p>Combo: three correct in a row scores a bonus point and earns a Jam, which locks a rival out for a moment. Each double, triple or longer combo earns more Jams. With three or more players, tap Jam and pick who to jam.</p>
@@ -811,8 +811,8 @@ const ALL=Object.keys(M).filter(x=>isNaN(x)),SETS={'Beginner (ETIANM)':[...'ETIA
 const OPT={win:['Points to win',[5,10,15,20]],set:['Characters',Object.keys(SETS)],lock:['Lockout seconds',[0.5,1.2,2,3]],opts:['Answer choices',[2,4,6]],flip:['Flip top player',['On','Off']],sound:['Sound',['On','Off']],vol:['Volume',['Low','Medium','High']],pitch:['Tone pitch (Hz)',[450,600,750]],wpm:['Listen speed (WPM)',[8,12,18,25]],
   time:['Match length (s)',[30,60,90,120]],rtime:['Round timer (s)',[3,5,8,12]],lives:['Lives (hearts)',[1,3,5]],tug:['Tug distance',[3,5,7]],count:['Start countdown',['Off','On']],combo:['Combo bonus',['Off','On']],cstyle:['CPU style',['Battle','Team']],teams:['Teams',[0,2,3]],power:['Jam power-up',['Off','On']],
   kb:['Key buttons',['Two','One']],khold:['One button hold delay (ms)',[150,220,300,400,500]],bmap:['Map',['Random','Dark room','Sonar','Frozen glass']],bdiff:['Bomb difficulty',['Easy','Medium','Hard']],bombs:['Bombs per run',[1,3,5]],bswap:['Swap roles each bomb',['Off','On']],bramp:['Ramp up difficulty',['Off','On']],bclue:['Clue type',['Morse','Letter']],
-  dq:['Question per player',['Same','Different']],style:['Style',['Battle','Team']],diff:['Difficulty',['Easy','Medium','Hard']],waves:['Waves (team)',[3,5,8]],spd:['Drone speed',[0.5,0.75,1,1.25,1.5,2]],hint:['Code on drones',['Off','On']],tnext:['Auto-advance',['Off','Fast','Normal','Slow']],tmn:['Mnemonic on mistakes',['Off','On']],keytick:['Key tones',['Off','On']],theme:['Theme',['Auto','Light','Dark']],anim:['Animations',['Full','Reduced']],bg:['Background motion',['Off','On']],haptic:['Haptics',['Off','On']],show:['Code visible for (s)',[1,2,3,5]],lstep:['New letter every (rounds)',[1,2,3,5]],mask:['Typing indicator',['Off','On','Side View']],confirm:['Confirm answer button',['Off','On']],zoom:['Screen zoom',[60,75,90,100,110,125,150,200]],uis:['Text and code size',[80,90,100,110,125,150]],btnh:['Button height',[70,85,100,115,130,150]],edge:['Edge space',[0,8,16,24,36]]};
-const S={win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',combo:'On',cstyle:'Battle',teams:0,power:'On',tnext:'Normal',kb:'Two',khold:220,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2,lstep:2,mask:'Off',confirm:'Off',zoom:100,uis:100,btnh:100,edge:0};
+  dq:['Question per player',['Same','Different']],style:['Style',['Battle','Team']],diff:['Difficulty',['Easy','Medium','Hard']],waves:['Waves (team)',[3,5,8]],spd:['Drone speed',[0.5,0.75,1,1.25,1.5,2]],hint:['Code on drones',['Off','On']],tnext:['Auto-advance',['Off','Fast','Normal','Slow']],tmn:['Mnemonic on mistakes',['Off','On']],keytick:['Key tones',['Off','On']],theme:['Theme',['Auto','Light','Dark']],anim:['Animations',['Full','Reduced']],bg:['Background motion',['Off','On']],haptic:['Haptics',['Off','On']],show:['Code visible for',[250,500,750,1000,1500,2000,3000,4000,5000,7500,10000]],lstep:['New letter every (rounds)',[1,2,3,5]],mask:['Typing indicator',['Off','On','Side View']],confirm:['Confirm answer button',['Off','On']],zoom:['Screen zoom',[60,75,90,100,110,125,150,200]],uis:['Text and code size',[80,90,100,110,125,150]],btnh:['Button height',[70,85,100,115,130,150]],edge:['Edge space',[0,8,16,24,36]]};
+const S={win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',combo:'On',cstyle:'Battle',teams:0,power:'On',tnext:'Normal',kb:'Two',khold:220,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2000,lstep:2,mask:'Off',confirm:'Off',zoom:100,uis:100,btnh:100,edge:0};
 try{const v=JSON.parse(localStorage.getItem('duel'))||{};for(const k in OPT)if(OPT[k][1].includes(v[k]))S[k]=v[k]}catch(e){}
 const UIK=['zoom','uis','btnh','edge'];
 try{const u=JSON.parse(localStorage.getItem('duelUI'))||{};for(const k of UIK)if(OPT[k][1].includes(u[k]))S[k]=u[k]}catch(e){}
@@ -843,9 +843,10 @@ const VOL={Low:.45,Medium:1,High:1.7};
 const vib=x=>{if(S.haptic==='On')try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
 const saveS=()=>{try{localStorage.setItem('duel',JSON.stringify(S))}catch(e){}try{const u={};for(const k of UIK)u[k]=S[k];localStorage.setItem('duelUI',JSON.stringify(u))}catch(e){}};
 const TABS=[['Sound',[['Volume',['sound','vol','keytick']],['Tones',['pitch','wpm']]]],['Display',[['Look',['theme','anim','bg','flip']],['Feel',['haptic']],['Screen',['zoom','uis','btnh','edge']]]],['Chart',[['Codes','codes'],['Mnemonics','mn']]]];
-const LBL={mask:{Off:'Show code',On:'Dots only','Side View':'Side view'},confirm:{Off:'Auto',On:'Confirm'},bmap:{Random:'Mixed'},spd:{0.5:'0.5×',0.75:'0.75×',1:'1×',1.25:'1.25×',1.5:'1.5×',2:'2×'},set:{'Beginner (ETIANM)':'Beginner','All letters':'Letters','Letters and numbers':'+ Numbers'}},SUF={khold:' ms',spd:'×',win:' pts',lock:' s',pitch:' Hz',wpm:' WPM',time:' s',rtime:' s',show:' s',lstep:' rd',zoom:'%',uis:'%',btnh:'%',edge:' px'};
+const LBL={mask:{Off:'Show code',On:'Dots only','Side View':'Side view'},confirm:{Off:'Auto',On:'Confirm'},bmap:{Random:'Mixed'},spd:{0.5:'0.5×',0.75:'0.75×',1:'1×',1.25:'1.25×',1.5:'1.5×',2:'2×'},set:{'Beginner (ETIANM)':'Beginner','All letters':'Letters','Letters and numbers':'+ Numbers'}},SUF={khold:' ms',spd:'×',win:' pts',lock:' s',pitch:' Hz',wpm:' WPM',time:' s',rtime:' s',lstep:' rd',zoom:'%',uis:'%',btnh:'%',edge:' px'};
 const lab=(k,v)=>(LBL[k]&&LBL[k][v])||String(v);
 LBL.teams={0:'Off',2:'2 teams',3:'3 teams'};
+LBL.show=Object.fromEntries([250,500,750,1000,1500,2000,3000,4000,5000,7500,10000].map(v=>[v,v<1000?v+' ms':(v/1000)+' s']));
 let stab=0,sdir=1;const subs=TABS.map(()=>0);
 function buildSet(){
   const list=$('#list');
@@ -892,7 +893,7 @@ function content(){
 }
 function addRows(body,keys,mode,onSet){
   keys.forEach(k=>{
-    const [label,allv]=OPT[k],vals=k==='mask'&&!netCount()?allv.filter(v=>v!=='Side View'):allv,n=allv.length,kind=n===2?'sw':vals.every(v=>typeof v==='number')?'sl':'dd',row=document.createElement('div');
+    const [label,allv]=OPT[k],vals=k==='mask'&&!netCount()?allv.filter(v=>v!=='Side View'):allv,n=allv.length,kind=n===2?'sw':k==='show'?'dd':vals.every(v=>typeof v==='number')?'sl':'dd',row=document.createElement('div');
     row.className='srow';row.dataset.k=k;row.dataset.t=kind;if(mode)row.dataset.m=mode;
     const setv=v=>{const src=mode?CFG[mode]:S;if(src[k]===v)return;src[k]=v;if(mode){saveM();syncSet()}else{saveS();apply()}sfx.tap();vib(6);onSet&&onSet(k)};
     if(kind==='sw'){
@@ -1035,7 +1036,7 @@ const sameTeam=(i,w)=>teamsOn()?teamOfIdx(i)===teamOfIdx(w):cTeam()?isCpu(ps[i])
 function placeHalf(h,i){if(ps.length===4){h.style.gridColumn=i<2?'1':'2';h.style.gridRow=SIDE[i]===0?'1':'2'}else if(i===0){h.style.gridColumn='1 / 3';h.style.gridRow='1'}else{h.style.gridColumn=i===2?'1':'2';h.style.gridRow='2'}}
 const PREF={cstyle:'Battle',gm:'race',qt:'key',vs:'2p',lvl:5,cpus:0};try{Object.assign(PREF,JSON.parse(localStorage.getItem('duelPref')))}catch(e){}
 if(PREF.gm==='bomb')PREF.gm='storm';
-PREF.lvl=Math.min(25,Math.max(1,PREF.lvl|0||5));PREF.cpus=Math.min(4,Math.max(0,PREF.cpus|0));if(PREF.cstyle!=='Team')PREF.cstyle='Battle';PREF.watch=!!PREF.watch;PREF.showcpu=!!PREF.showcpu;PREF.teamOf=Array.isArray(PREF.teamOf)?PREF.teamOf.slice(0,4).map(v=>Number.isInteger(v)?v:-1):[-1,-1,-1,-1];while(PREF.teamOf.length<4)PREF.teamOf.push(-1);PREF.links=Array.isArray(PREF.links)?PREF.links.slice(0,4).map(v=>typeof v==='string'?v:''):['','','',''];while(PREF.links.length<4)PREF.links.push('');PREF.lvls=Array.isArray(PREF.lvls)?PREF.lvls.slice(0,4).map(v=>v?Math.min(25,Math.max(1,v|0)):0):[0,0,0,0];while(PREF.lvls.length<4)PREF.lvls.push(0);
+PREF.lvl=Math.min(25,Math.max(1,PREF.lvl|0||5));PREF.cpus=Math.min(4,Math.max(0,PREF.cpus|0));if(PREF.cstyle!=='Team')PREF.cstyle='Battle';PREF.watch=!!PREF.watch;PREF.showcpu=!!PREF.showcpu;PREF.teamOf=Array.isArray(PREF.teamOf)?PREF.teamOf.slice(0,4).map(v=>Number.isInteger(v)?v:-1):[-1,-1,-1,-1];while(PREF.teamOf.length<4)PREF.teamOf.push(-1);PREF.links=Array.isArray(PREF.links)?PREF.links.slice(0,4).map(v=>typeof v==='string'?v:''):['','','',''];while(PREF.links.length<4)PREF.links.push('');PREF.lkd=Array.isArray(PREF.lkd)?PREF.lkd.slice(0,4).map(v=>typeof v==='string'?v.slice(0,24):''):['','','',''];while(PREF.lkd.length<4)PREF.lkd.push('');PREF.lvls=Array.isArray(PREF.lvls)?PREF.lvls.slice(0,4).map(v=>v?Math.min(25,Math.max(1,v|0)):0):[0,0,0,0];while(PREF.lvls.length<4)PREF.lvls.push(0);
 /* CPU players on top of the humans: Duo +1 or +2, Trio +1, Quad none */
 const SLIDE={};
 const cpuMaxFor=vs=>vs==='2p'?2:vs==='trio'?(netCount()?0:1):0;
@@ -1065,7 +1066,7 @@ var netHook=null;
 function earnStar(i,n){if(netHook&&netHook.star(i,n))return;G.earned=(G.earned||0)+n;addStars(n)}
 function winStars(w){return netHook?netHook.win(w):!isCpu(ps[w])}
 const goalStreak=()=>Math.max(3,Math.round(S.win/2));
-const GT={race:()=>'First to '+S.win,timed:()=>'Most points wins',rush:()=>'First to '+S.win+', beat the clock',survival:()=>'Last one standing',tug:()=>'Tug of war',sudden:()=>'First to '+S.win+', no slips',streak:()=>'First to '+goalStreak()+' in a row',blitz:()=>'Shrinking timer, last one standing',golden:()=>'First to '+S.win+', every 5th is triple',quick:()=>'First to '+S.win+', speed pays',steal:()=>'First to '+S.win+', steal points',deuce:()=>'First to '+S.win+', win by 2',blackout:()=>'First to '+S.win+', remember it',ladder:()=>'First to '+S.win+' · '+(G.lad||'')+' letters',tattack:()=>'Most points, answers add time',bomb:()=>'Defuse the bomb together',storm:()=>'Signal Storm'};
+const GT={race:()=>'First to '+S.win,timed:()=>'Most points wins',rush:()=>'First to '+S.win+', beat the clock',survival:()=>'Last one standing',tug:()=>'Tug of war',sudden:()=>'First to '+S.win+', no slips',streak:()=>'First to '+goalStreak()+' in a row',blitz:()=>'Shrinking timer, last one standing',golden:()=>'First to '+S.win+', every 5th is triple',quick:()=>'First to '+S.win+', speed pays',steal:()=>'First to '+S.win+', steal points',deuce:()=>'First to '+S.win+', +3 when 4+ behind',blackout:()=>'First to '+S.win+', remember it',ladder:()=>'First to '+S.win+' · '+(G.lad||'')+' letters',tattack:()=>'Most points, answers add time',bomb:()=>'Defuse the bomb together',storm:()=>'Signal Storm'};
 function goalText(){$('#goal').textContent=(GT[G.mode||PREF.gm]||GT.race)()}
 const q=(p,c)=>p.el.querySelector('.'+c);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1080,7 +1081,7 @@ function ask(p,c,rt){
   const t=q(p,'target');t.classList.remove('good','bad','hid');t.classList.toggle('gold',G.mode==='golden'&&p.qn%5===0);
   t.innerHTML=rt==='key'?zd(c):rt==='read'?show(M[c]):'<button class="spk" aria-label="Replay the sound">'+ic('volume')+'</button>';
   if(rt==='listen')t.querySelector('.spk').onclick=()=>playMorse(M[c]);
-  if(G.mode==='blackout'&&rt!=='listen'){const id=p.qid;p.bt=setTimeout(()=>{if(p.qid===id&&open){t.classList.add('hid');t.innerHTML='?'}},S.show*1000)}
+  if(G.mode==='blackout'&&rt!=='listen'){const id=p.qid;p.bt=setTimeout(()=>{if(p.qid===id&&open){t.classList.add('hid');t.innerHTML='?'}},S.show)}
   q(p,'typed').innerHTML='';
   p.el.classList.toggle('read',rt!=='key');p.el.classList.toggle('six',rt!=='key'&&S.opts===6);
   const k=q(p,'keys');k.innerHTML='';
@@ -1127,8 +1128,8 @@ function burst(p,kinds,colors,n){
 function floater(p,html,c){const e=document.createElement('div');e.className='float '+c;e.innerHTML=html;p.el.appendChild(e);setTimeout(()=>e.remove(),1200)}
 function celebrate(w){
   const o=$('#over');o.innerHTML='';
-  if(w>=0&&winStars(w)){const ws=Math.min(5,Math.max(1,CPU.on?Math.ceil(CPU.lvl/5):3));G.earned=(G.earned||0)+ws;creditWin(w,ws)}
-  const earn=G.earned?'<div class="earn">'+ic('star',1)+' +'+G.earned+' Stars</div>':'';
+  if(w>=0&&winStars(w)){const ws=Math.min(5,Math.max(1,CPU.on?Math.ceil(CPU.lvl/5):3));const got=creditWin(w,ws);G.earned=(G.earned||0)+got}
+  const earn=(G.earned?'<div class="earn">'+ic('star',1)+' +'+G.earned+' Stars</div>':'')+(G.sentNote?'<div class="earn">'+G.sentNote+'</div>':'');
   ps.forEach((p,i)=>{
     if(isCpu(p))return;
     const h=document.createElement('div'),won=w>=0&&sameTeam(i,w),draw=w<0,wn=w<0?'':(ps.length>2&&G.mode==='tug'?(SIDE[w]?'Bottom team':'Top team'):names[w]);
@@ -1152,7 +1153,6 @@ function verdict(){
   if(G.mode==='survival'||G.mode==='blitz'){const alive=ps.filter(p=>p.lives>0);if(alive.length>1)return null;return alive.length?ps.indexOf(alive[0]):-1}
   if(G.mode==='tug')return G.tug<=-S.tug?SIDE.indexOf(0):G.tug>=S.tug?SIDE.indexOf(1):null;
   if(G.mode==='timed'||G.mode==='tattack')return null;
-  if(G.mode==='deuce'){const W=S.win;for(let i=0;i<n;i++){const best=Math.max(...ps.filter((_,j)=>j!==i).map(x=>x.score));if(ps[i].score>=W&&ps[i].score-best>=2)return i}return null}
   if(teamsOn()){
     const T=teamCount(),tot=Array.from({length:T},(_,t)=>ps.reduce((a,p,k)=>a+(teamOfIdx(k)===t?p.score:0),0));
     const top=Math.max(...tot),best=tot.map((v,t)=>v===top?t:-1).filter(t=>t>=0);
@@ -1199,13 +1199,16 @@ function useJamAll(p){
 }
 /* accounts: each human slot can be linked to a saved account; that account gets the stars when the slot wins */
 function linkAccts(){try{return(JSON.parse(localStorage.getItem('duelAccts'))||[]).filter(a=>a&&a.id&&typeof a.n==='string')}catch(e){return[]}}
-function creditWin(i,ws){
-  const id=!netCount()&&PREF.links&&PREF.links[i];
-  if(!id){addStars(ws);return}
-  if(id===CUR){addStars(ws);return}
-  const a=ACC.find(x=>x.id===id);
-  if(!a){addStars(ws);return}
-  a.stars=(a.stars|0)+ws;asave();
+function creditWin(w,ws){
+  /* returns the Stars this account keeps. Slots bound to another account send their win there instead. */
+  G.sentNote='';
+  const own=l=>!l||l===CUR;
+  const bound=!netCount()?[0,1,2,3].filter(k=>k<ps.length&&!isCpu(ps[k])&&!own(PREF.links[k])):[];
+  if(!bound.length){addStars(ws);return ws}
+  const wl=PREF.links[w];
+  if(!own(wl)){const nm=giveStars(wl,ws);G.sentNote=ic('star',1)+' '+ws+' sent to '+nm;return 0}
+  if(bound.some(k=>!sameTeam(k,w))){const half=Math.max(1,Math.floor(ws/2));addStars(half);return half}
+  return 0;
 }
 function linkRows(){
   if(netCount()||PREF.gm==='bomb'||PREF.gm==='storm')return '';
@@ -1213,17 +1216,18 @@ function linkRows(){
   if(!idx.length)return '';
   const accs=linkAccts(),clean=t=>String(t).replace(/[<>"]/g,'');
   const me=accs.find(x=>x.id===localStorage.getItem('duelAcct'));
-  const rows=idx.map(i=>{const cur=accs.find(a=>a.id===PREF.links[i]);
+  const lname=l=>!l?'':String(l).startsWith('r:')?String(l).slice(2):((accs.find(a=>a.id===l)||{}).n||'');
+  const rows=idx.map(i=>{
     const who=PREF.vs==='cpu'?'You':'Player '+(i+1);
-    return '<div class="lkrow"><span class="lklab">'+who+'</span><input class="lkin" data-i="'+i+'" value="'+(cur?clean(cur.n):'')+'" placeholder="Type account name" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Account name for '+who+'"></div>'}).join('');
-  const sum=idx.map(i=>{const cur=accs.find(a=>a.id===PREF.links[i]);return cur?clean(cur.n):''}).filter(Boolean).join(', ')||'Not bound';
+    return '<div class="lkrow"><span class="lklab">'+who+'</span><input class="lkin" data-i="'+i+'" value="'+clean(PREF.lkd[i]||lname(PREF.links[i]))+'" placeholder="Type account name, press Enter" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Account name for '+who+'"></div>'}).join('');
+  const sum=idx.map(i=>clean(lname(PREF.links[i]))).filter(Boolean).join(', ')||'Not bound';
   let friends='';
   if(false){
     const fl=(Array.isArray(me.friends)?me.friends:[]).map(id=>accs.find(x=>x.id===id)).filter(Boolean);
     friends='<div class="frhead"><span>Friends</span></div>'+(fl.length?'<div class="frs">'+fl.map(f=>'<span class="frc"><button type="button" class="frb" data-fid="'+f.id+'">'+clean(f.n)+'</button><button type="button" class="frx" data-fid="'+f.id+'" aria-label="Remove '+clean(f.n)+'">×</button></span>').join('')+'</div>':'<p class="mhint">No friends yet.</p>')+'<div class="fradd"><input class="frin" placeholder="Friend account name" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Add friend by account name"><button type="button" class="frbtn">Add</button></div><p class="mhint">Tap a friend to bind them to the player you last typed in.</p>';
   } else friends='';
   const bo=!!document.querySelector('.bindwrap.open');
-  return '<div class="dd sdd bindwrap'+(bo?' open':'')+'"><button type="button" class="ddbtn" aria-expanded="'+bo+'"><span class="ddt"><b>Bind to account</b><small>'+clean(sum)+'</small></span><span class="chev">'+ic('chev')+'</span></button><div class="ddwrap"><div class="ddin"><div class="grpbody lvcpus">'+rows+'</div>'+(accs.length?'<p class="mhint">Type the exact name of an account you made.</p>':'<p class="mhint">Make an account from the account button to bind it to a player.</p>')+'<div class="frsec">'+friends+'</div></div></div></div>';
+  return '<div class="dd sdd bindwrap'+(bo?' open':'')+'"><button type="button" class="ddbtn" aria-expanded="'+bo+'"><span class="ddt"><b>Bind to account</b><small>'+clean(sum)+'</small></span><span class="chev">'+ic('chev')+'</span></button><div class="ddwrap"><div class="ddin"><div class="grpbody lvcpus">'+rows+'</div>'+'<p class="mhint">Type an account name and press Enter. If that player wins, the Stars are sent to that account (waiting in My Requests until it is online). You only get half the Stars, and only when that player loses.</p>'+'<div class="frsec">'+friends+'</div></div></div></div>';
 }
 function usePower(p,to){
   if(!p.power)return;const o=(to&&to!==p&&ps.includes(to))?to:ps.filter(x=>x!==p).sort((a,b)=>b.score-a.score)[0];p.power--;pwLabel(p);
@@ -1317,6 +1321,7 @@ function win(p){
   const gold=G.mode==='golden'&&p.qn%5===0,bonus=S.combo==='On'&&p.streak%3===0&&G.mode!=='streak'&&G.mode!=='quick';
   let gain=gold?3:bonus?2:1,fast=false;
   if(G.mode==='quick'){const t=Date.now()-(p.at||0),th=p.rt==='key'?[3000,6000]:p.rt==='read'?[1800,3500]:[3500,6000];gain=t<th[0]?3:t<th[1]?2:1;fast=gain===3}
+  let adr=false;if(G.mode==='deuce'){const lead=Math.max(...ps.filter(x=>x!==p).map(x=>x.score));if(lead-p.score>=4){gain=Math.max(gain,3);adr=true}}
   const reveal=x=>{clearTimeout(x.bt);if(G.mode==='blackout'&&x.rt!=='listen'){const t=q(x,'target');t.classList.remove('hid');t.innerHTML=x.rt==='key'?zd(x.L):show(M[x.L])}};
   (df?[p]:ps).forEach(reveal);
 
@@ -1330,7 +1335,7 @@ function win(p){
   (df?[p]:ps).forEach(x=>{const t=q(x,'target');fx(t,'tada');t.classList.add('good');x.el.querySelectorAll('.keys button').forEach(b=>{if(b.dataset.v===p.L)b.classList.add('good')})});
   floater(p,'+'+gain+(G.mode==='tattack'?' +3s':''),'plus');burst(p,['spark','dot','dash','spark'],['var(--ok)','var(--c)','var(--acc)'],bonus?24:16);
   if(!isCpu(p))vib(40);
-  (df?[p]:ps).forEach(x=>q(x,'typed').innerHTML=(df?'':names[i]+' ')+'got it: <b>'+p.L+'</b> '+show(M[p.L])+(bonus?' <u>combo</u>':'')+(fast?' <u>fast</u>':''));
+  (df?[p]:ps).forEach(x=>q(x,'typed').innerHTML=(df?'':names[i]+' ')+'got it: <b>'+p.L+'</b> '+show(M[p.L])+(bonus?' <u>combo</u>':'')+(fast?' <u>fast</u>':'')+(adr?' <u>adrenaline</u>':''));
   const w=verdict();
   if(w!==null){endGame(w,1200);return}
   if(df){p.lock=true;p.el.classList.add('locked');const r=round;setTimeout(()=>{if(r===round&&open)reask(p)},1300)}
@@ -1362,7 +1367,7 @@ function doPass(){
   ps.forEach(p=>{p.hold=false;const b=p.el.querySelector('.pass');b.classList.remove('fill','hold');q(p,'typed').textContent='Skipped';fx(q(p,'target'),'shake')});
   tone(500,.18,{type:'triangle',slide:-200});clearTimeout(timer);timer=setTimeout(next,700);
 }
-const GM=[['race','Race','First to the target score','flag'],['timed','Timed','Most points before the clock ends','clock'],['rush','Rush','Beat the round timer or both lose a point','flame'],['survival','Survival','Wrong answers cost lives','heart'],['tug','Tug of war','Pull the marker to your side','swap'],['sudden','Sudden death','One slip and you are out','alert'],['streak','Streak','Win rounds in a row. A slip resets you','flame'],['blitz','Blitz','The timer shrinks every round. Lose lives, last one standing','zap'],['golden','Golden rounds','Every fifth question is worth triple points','trophy'],['quick','Quick draw','Faster answers score up to 3 points','spark'],['steal','Steal','A correct answer takes a point from your rival','thumb'],['deuce','Win by two','Reach the target and lead by two','star'],['blackout','Blackout','The code vanishes. Answer from memory','search'],['ladder','Ladder','Starts easy and adds a new letter as you play','next'],['tattack','Time attack','Right answers add seconds, slips cost them','clock'],['bomb','Defuse the bomb','Co-op run. One spots, one defuses, roles swap','bomb'],['storm','Signal Storm','Shoot down letter drones. Battle or team up','zap']];
+const GM=[['race','Race','First to the target score','flag'],['timed','Timed','Most points before the clock ends','clock'],['rush','Rush','Beat the round timer or both lose a point','flame'],['survival','Survival','Wrong answers cost lives','heart'],['tug','Tug of war','Pull the marker to your side','swap'],['sudden','Sudden death','One slip and you are out','alert'],['streak','Streak','Win rounds in a row. A slip resets you','flame'],['blitz','Blitz','The timer shrinks every round. Lose lives, last one standing','zap'],['golden','Golden rounds','Every fifth question is worth triple points','trophy'],['quick','Quick draw','Faster answers score up to 3 points','spark'],['steal','Steal','A correct answer takes a point from your rival','thumb'],['deuce','Adrenaline','Trailing by 4 or more? Right answers are worth +3','zap'],['blackout','Blackout','The code vanishes. Answer from memory','search'],['ladder','Ladder','Starts easy and adds a new letter as you play','next'],['tattack','Time attack','Right answers add seconds, slips cost them','clock'],['bomb','Defuse the bomb','Co-op run. One spots, one defuses, roles swap','bomb'],['storm','Signal Storm','Shoot down letter drones. Battle or team up','zap']];
 const QT=[['key','Letter to Morse','Tap the dots and dashes','type'],['read','Morse to Letter','Pick the matching letter','radio'],['listen','Listen','Hear it, pick the letter','volume'],['mixed','Mixed','A new type every round','shuffle']];
 {const t=document.createElement('div');t.id='tiles';$('#ddgm').before(t);['ddgm','ddqt','gsetbtn'].forEach(i=>t.appendChild(document.getElementById(i)));
   const w=document.createElement('div');w.id='allset';w.className='dright'+(window._allOpen?' open':'');
@@ -1394,7 +1399,7 @@ function summary(m){
   if(m==='streak')return ['First to '+Math.max(3,Math.round(c.win/2))+' in a row',lab('set',c.set),c.opts+' choices'].join(' · ');
   if(m==='storm')return [c.style,c.diff,c.spd+'× speed',c.lives+(c.lives>1?' hearts':' heart'),c.style==='Team'?c.waves+' waves':''].filter(Boolean).join(' · ');
   const goal=m==='timed'||m==='tattack'?c.time+' s':m==='survival'?c.lives+(c.lives>1?' lives':' life'):m==='tug'?'Distance '+c.tug:c.win+' pts';
-  return [goal,m==='rush'?c.rtime+' s rounds':'',m==='blackout'?c.show+' s peek':'',m==='ladder'?'+1 letter / '+c.lstep+' rd':'',m==='deuce'?'win by 2':'',m==='tattack'?'+3 s / -2 s':'',m==='quick'?'speed bonus':'',lab('set',c.set),c.opts+' choices'].filter(Boolean).join(' · ');
+  return [goal,m==='rush'?c.rtime+' s rounds':'',m==='blackout'?lab('show',c.show)+' peek':'',m==='ladder'?'+1 letter / '+c.lstep+' rd':'',m==='deuce'?'+3 when 4+ behind':'',m==='tattack'?'+3 s / -2 s':'',m==='quick'?'speed bonus':'',lab('set',c.set),c.opts+' choices'].filter(Boolean).join(' · ');
 }
 const TEAM_OK=['race','golden','quick','rush','sudden','blackout','ladder'];
 const teamVal=m=>{const c=CFG[m];return c&&c.teams!==undefined?c.teams:S.teams};
@@ -1452,14 +1457,14 @@ function setup(){{const ni=netCount();if(ni&&((PREF.vs==='trio'&&ni<3)||(PREF.vs
   box.querySelectorAll('[data-cs]').forEach(x=>x.onclick=()=>{PREF.cstyle=x.dataset.cs;savePref();setup()});
   const bw=box.querySelector('.bindwrap');if(bw){const bb=bw.firstElementChild;bb.onclick=()=>{const o=!bw.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>{if(x!==bw)x.classList.remove('open')});bw.classList.toggle('open',o);bb.setAttribute('aria-expanded',String(o));sfx.tap()}}
   box.querySelectorAll('.lkin').forEach(inp=>{const i=+inp.dataset.i;
-    const apply=()=>{const t=inp.value.trim().toLowerCase();
-      if(!t){PREF.links[i]='';savePref();inp.classList.remove('bad');setup();return}
+    const apply=()=>{const raw=frClean(inp.value),t=raw.toLowerCase();
+      PREF.lkd[i]=raw;
+      if(!t){PREF.links[i]='';PREF.lkd[i]='';savePref();inp.classList.remove('bad');setup();return}
       const a=linkAccts().find(x=>String(x.n).toLowerCase()===t);
-      if(!a){inp.classList.add('bad');inp.title='No account has that name';return}
-      PREF.links[i]=a.id;savePref();inp.classList.remove('bad');inp.title='';setup()};
+      PREF.links[i]=a?a.id:'r:'+raw;savePref();inp.classList.remove('bad');inp.title='';setup()};
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apply();inp.blur()}};
-    inp.onchange=apply;
-    inp.oninput=()=>inp.classList.remove('bad');});
+    inp.onchange=()=>{const raw=frClean(inp.value);PREF.lkd[i]=raw;savePref();if(!raw||linkAccts().some(x=>String(x.n).toLowerCase()===raw.toLowerCase()))apply()};
+    inp.oninput=()=>{PREF.lkd[i]=inp.value.slice(0,24);inp.classList.remove('bad');savePref()};});
   box.querySelectorAll('.lkin').forEach(inp=>inp.addEventListener('focus',()=>{window.lkLast=+inp.dataset.i}));
   const meAcc=()=>ACC.find(x=>x.id===CUR);
   box.querySelectorAll('.frb').forEach(bt=>bt.onclick=()=>{const idx=[...box.querySelectorAll('.lkin')].map(x=>+x.dataset.i);
@@ -1559,14 +1564,11 @@ function devUI(){
   setTimeout(()=>{b.style.transition='opacity .5s';b.style.opacity='0';setTimeout(()=>b.remove(),550)},2000);
   window.devHook&&devHook();
 }
-{let seq=[],tm;
 $('#fl').addEventListener('pointerdown',e=>{
   const t=e.target.closest('i');if(!t)return;const d=t.offsetWidth<20?'.':'-';
   try{d==='.'?sfx.dot():sfx.dash()}catch(x){}
   t.style.visibility='hidden';setTimeout(()=>t.style.visibility='',2500);
-  seq.push(d);seq=seq.slice(-5);clearTimeout(tm);tm=setTimeout(()=>seq=[],4000);
-  if(seq.join('')==='.-...'){seq=[];if(DEV||(window.devAllowed&&devAllowed())){DEV=!DEV;devUI()}else window.devDeny&&devDeny()}
-})}
+});
 {const _su=setup;setup=function(){_su();gateGo()};const _ps=paintStars;paintStars=function(){_ps();decor()}}
 function buy(id){if(has(id))return true;if(STARS<COST[id])return false;OWN.push(id);try{localStorage.setItem('duelOwned',JSON.stringify(OWN))}catch(e){}addStars(-COST[id]);return true}
 decor();
@@ -1856,8 +1858,8 @@ function briefing(cb){
   [0,1].forEach(i=>{
     const sp=i===B.spot,h=document.createElement('div');
     h.className='half won';h.style.setProperty('--c',i?'var(--b)':'var(--a)');
-    if(!i&&S.flip==='On')h.style.transform='rotate(180deg)';
-    if(CPU.on)h.style.transform='';h.innerHTML='<div class="badge">'+ic(sp?'search':'wrench')+'</div><h2>'+names[i]+': '+(sp?'Spotter':'Defuser')+'</h2><p>'+(sp?MAPS[B.map].how+' Read the numbered codes out loud.'+(S.bdiff==='Medium'?' Ignore the ones marked ?.':S.bdiff==='Hard'?' Some numbers appear twice with one signal changed. Read both to your partner.':''):'Pick a slot, key the code your partner reads, then press OK.')+'</p><div class="bmeta">'+meta()+'</div><button class="rdy">'+ic('check')+'Ready</button><button class="pass">'+ic('swap')+'Hold both to swap</button>';
+    if(!i&&S.flip==='On')h.style.rotate='180deg';
+    if(CPU.on)h.style.rotate='';h.innerHTML='<div class="badge">'+ic(sp?'search':'wrench')+'</div><h2>'+names[i]+': '+(sp?'Spotter':'Defuser')+'</h2><p>'+(sp?MAPS[B.map].how+' Read the numbered codes out loud.'+(S.bdiff==='Medium'?' Ignore the ones marked ?.':S.bdiff==='Hard'?' Some numbers appear twice with one signal changed. Read both to your partner.':''):'Pick a slot, key the code your partner reads, then press OK.')+'</p><div class="bmeta">'+meta()+'</div><button class="rdy">'+ic('check')+'Ready</button><button class="pass">'+ic('swap')+'Hold both to swap</button>';
     const b=h.querySelector('.rdy'),sw=h.querySelector('.pass');
     b.onclick=()=>{rdy[i]=true;hold[i]=false;chk();b.disabled=true;sw.disabled=true;b.textContent='Waiting for partner';if(rdy[0]&&rdy[1]){o.hidden=true;cb()}};
     sw.addEventListener('pointerdown',e=>{e.preventDefault();hold[i]=true;sw.classList.add('hold');chk()});
@@ -1922,9 +1924,9 @@ function mkField(){
   /* Morse drawn as shapes */
   function code(t,y,color){
     if(S.bclue!=='Morse')return text(t.letter,0,y,26,color);
-    const parts=[...t.code].map(x=>x==='.'?8:24),gap=9,len=parts.reduce((n,p)=>n+p,0)+gap*(parts.length-1),k=Math.min(1,(iw-8)/len);
+    const parts=[...t.code].map(x=>x==='.'?9:26),gap=10,len=parts.reduce((n,p)=>n+p,0)+gap*(parts.length-1),k=Math.min(1,(iw-8)/len);
     let x=-len*k/2;
-    parts.forEach(p=>{const w=p*k;g.fillStyle=color;w<12*k?disc(x+w/2,y,5*k+.5,color):g.fillRect(x,y-4,w,8);x+=w+gap*k});
+    parts.forEach(p=>{const w=p*k;g.fillStyle=color;if(w<14*k)disc(x+w/2,y,5.5*k+.5,color);else{const h=9*k+.5,r=h/2;g.beginPath();g.moveTo(x+r,y-r);g.lineTo(x+w-r,y-r);g.arc(x+w-r,y,r,-Math.PI/2,Math.PI/2);g.lineTo(x+r,y+r);g.arc(x+r,y,r,Math.PI/2,Math.PI*1.5);g.closePath();g.fill()}x+=w+gap*k});
   }
   function card(t){
     g.save();g.translate(t.x,t.y);g.rotate(t.tilt);
@@ -2139,7 +2141,7 @@ function bombOver(dead){clearInterval(BCI);
   const o=$('#over');o.innerHTML='';
   [0,1].forEach(i=>{
     if(CPU.on&&!i)return;const h=document.createElement('div');h.className='half'+(all?' won':'');h.style.setProperty('--c',all?'var(--ok)':dead?'var(--bad)':'var(--acc)');
-    if(!i&&S.flip==='On')h.style.transform='rotate(180deg)';
+    if(!i&&S.flip==='On')h.style.rotate='180deg';
     h.innerHTML='<div class="badge">'+ic(all?'trophy':dead?'alert':'thumb')+'</div><h2>'+title+'</h2><p>'+msg+'</p><div class="final">'+ic('star',1)+' '+R.stars+' / '+R.n*3+' stars</div><button>'+ic('redo')+'Rematch</button><button>'+ic('home')+'Main menu</button>';
     const [a,m]=h.querySelectorAll('button');a.onclick=startBomb;m.onclick=exitBomb;
     [a,m].forEach(x=>{x.disabled=true;setTimeout(()=>x.disabled=false,1000)});o.appendChild(h);
@@ -3392,6 +3394,7 @@ function serve(id,c){
     if(m.devop){await devApply(a,m.devop,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.freq){frOnRequest(a,m.freq,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.accepted){frOnAccepted(a,m.accepted,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
+    if(m.gift){frOnGift(a,m.gift,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.cancel){frOnCancel(a,m.cancel,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.login&&!ok){
       if(!a.ph){bye({err:'This account has no password yet. Set one on its main device first.'});return}
@@ -3482,10 +3485,47 @@ async function frAsk(name){
   frRender(!r?'They are offline. The request is waiting and will send next time you open Friends.':r.st==='friends'?'You are now friends with '+name+'.':r.st==='none'?name+' is not taking requests right now.':'Request sent to '+name+'.');
 }
 async function frSyncAll(){
-  const m=frMe();if(!m||!(m.outbox||[]).length)return;
-  for(const name of [...m.outbox]){const r=await frSend(name,{freq:{n:m.n,c:m.c}});frApply(m,name,r)}
-  frRender();
+  const m=frMe();if(!m)return;
+  for(const name of [...(m.cq||[])]){const r=await frSend(name,{cancel:{n:m.n}});if(r){m.cq=(m.cq||[]).filter(x=>x!==name);asave()}}
+  for(const name of [...(m.outbox||[])]){const r=await frSend(name,{freq:{n:m.n,c:m.c}});frApply(m,name,r)}
+  frRender();frFlush();
 }
+function frCancel(i){
+  const m=frMe();if(!m)return;const name=(m.outbox||[])[i];if(!name)return;
+  m.outbox.splice(i,1);m.cq=m.cq||[];if(!m.cq.includes(name))m.cq.push(name);asave();
+  frRender('Cancelled your request to '+name+'.');
+  frSend(name,{cancel:{n:m.n}}).then(r=>{if(r){m.cq=(m.cq||[]).filter(x=>x!==name);asave()}});
+}
+/* Stars for a bound account. Local accounts get them straight away. Others are sent over the network, or kept in My Requests (cannot be cancelled) until that account is online. */
+function giveLocal(a,amt,from){
+  if(CUR===a.id&&!REM){addStars(amt);return}
+  a.stars=(a.stars|0)+amt;(a.log=a.log||[]).push({t:Date.now(),dev:'Stars from '+from,ds:amt,add:[],rev:0});if(a.log.length>30)a.log.shift();asave();
+  (GS[a.id]||[]).forEach(c=>{try{c.send(JSON.stringify({sync:{stars:a.stars,owned:a.owned}}))}catch(x){}});
+}
+function giveStars(link,amt){
+  const me=frMe(),l=String(link||'');
+  if(!l.startsWith('r:')){const a=ACC.find(x=>x.id===l);if(a){giveLocal(a,amt,me?me.n:'a friend');return a.n}addStars(amt);return 'you'}
+  const name=l.slice(2);
+  if(!me){addStars(amt);return 'you'}
+  me.sendq=me.sendq||[];me.sendq.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),to:name,amt,t:Date.now()});asave();
+  setTimeout(frFlush,300);return name;
+}
+let FLB=0;
+async function frFlush(){
+  const m=frMe();if(!m||FLB||!(m.sendq||[]).length)return;FLB=1;
+  try{for(const g of [...m.sendq]){
+    const r=await frSend(g.to,{gift:{id:g.id,from:m.n,amt:g.amt}});
+    if(r&&r.st==='ok'){m.sendq=(m.sendq||[]).filter(x=>x.id!==g.id);asave();frRefresh();toast('\u2605 '+g.amt+' delivered to '+g.to+'.')}
+  }}finally{FLB=0}
+}
+function frOnGift(a,m,out){
+  const amt=Math.max(0,Math.min(50,m.amt|0)),id=String(m.id||'').slice(0,40),from=frClean(m.from);
+  a.gids=a.gids||[];
+  if(!id||!amt||a.gids.includes(id)){out({st:'ok'});return}
+  a.gids.push(id);if(a.gids.length>60)a.gids.shift();
+  giveLocal(a,amt,from||'a player');asave();toast((from||'A player')+' sent you \u2605 '+amt+'.');out({st:'ok'});
+}
+setInterval(frFlush,10000);setTimeout(frFlush,4000);
 async function frAccept(i){
   const m=frMe();if(!m)return;const x=(m.inbox||[])[i];if(!x)return;
   m.inbox.splice(i,1);m.fr=m.fr||[];if(!m.fr.some(f=>f.n===x.n))m.fr.push({n:x.n,c:x.c});asave();
@@ -3512,13 +3552,13 @@ function frRender(msg){
     body='<div class="frsearchrow"><input id="frq" class="frin" placeholder="Search friends" value="'+frClean(window.frQ,24)+'" autocomplete="off" spellcheck="false"></div>'+
       (fr.length?fr.map((x,i)=>'<div class="frcard" data-name="'+frClean(x.n).toLowerCase()+'">'+av(x,true)+'<div class="frmeta"><b>'+frClean(x.n)+'</b><small>Friend</small></div><span class="frspace"></span><button class="frmini ghost" data-rm="'+i+'">Remove</button></div>').join(''):empty('No friends yet','Send a friend request from My Requests. Once they accept, they show up here.'));
   }else{
-    const sub=tabs([['in','Requests'+(inbox.length?' · '+inbox.length:'')],['out','My Requests'+(out.length?' · '+out.length:'')]],frSub,'data-sub');
+    const sub=tabs([['in','Requests'+(inbox.length?' · '+inbox.length:'')],['out','My Requests'+(out.length+(m.sendq||[]).length?' · '+(out.length+(m.sendq||[]).length):'')]],frSub,'data-sub');
     if(frSub==='in'){
       desc='Players who want to be your friend. Accept to add them, or decline to ignore the request.';
       body=sub+(inbox.length?inbox.map((x,i)=>'<div class="frcard">'+av(x,true)+'<div class="frmeta"><b>'+frClean(x.n)+'</b><small>Wants to be friends</small></div><span class="frspace"></span><div class="frbtns"><button class="frmini acc" data-acc="'+i+'">Accept</button><button class="frmini ghost" data-dec="'+i+'">Decline</button></div></div>').join(''):empty('No requests','When someone sends you a friend request, it appears here.'));
     }else{
-      desc='Send a request by account name. It waits here until they accept, or until you cancel it.';
-      body=sub+'<div class="fradd"><input id="frnm" class="frin" placeholder="Their account name" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="frbtn frplus" id="frsend" aria-label="Send friend request">+</button></div>'+note+(out.length?out.map((n,i)=>'<div class="frcard">'+av({n,c:'#8794a8'},true)+'<div class="frmeta"><b>'+frClean(n)+'</b><small>Waiting for them to accept</small></div><span class="frspace"></span><button class="frmini ghost" data-cancel="'+i+'">Cancel</button></div>').join(''):empty('No waiting requests','Type an account name above and tap + to send one.'));
+      desc='Send a request by account name. It waits here until they accept, or until you cancel it. Stars owed to bound accounts wait here too and cannot be cancelled.';
+      body=sub+'<div class="fradd"><input id="frnm" class="frin" placeholder="Their account name" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="frbtn frplus" id="frsend" aria-label="Send friend request">+</button></div>'+note+(out.length?out.map((n,i)=>'<div class="frcard">'+av({n,c:'#8794a8'},true)+'<div class="frmeta"><b>'+frClean(n)+'</b><small>Waiting for them to accept</small></div><span class="frspace"></span><button class="frmini ghost" data-cancel="'+i+'">Cancel</button></div>').join(''):'')+(m.sendq||[]).map(g=>'<div class="frcard">'+av({n:g.to,c:'#d99a1c'},true)+'<div class="frmeta"><b>\u2605 '+(g.amt|0)+' for '+frClean(g.to)+'</b><small>Sending when they are online. Cannot be cancelled</small></div></div>').join('')+(out.length||(m.sendq||[]).length?'':empty('No waiting requests','Type an account name above and tap + to send one.'));
     }
   }
   b.innerHTML=tabs([['friends','Friends'+(fr.length?' · '+fr.length:'')],['requests','Requests'+(inbox.length?' · '+inbox.length:'')]],frTab,'data-tab')+'<p class="frdesc">'+desc+'</p><div class="frlist">'+body+'</div>';
@@ -3534,7 +3574,7 @@ function frRender(msg){
   b.querySelectorAll('[data-cancel]').forEach(x=>x.onclick=()=>frCancel(+x.dataset.cancel));
   if(q&&window.frQ&&!q.value)q.value=window.frQ;
 }
-function frOpen(){page('friends');frRender();frSyncAll()}
+function frOpen(){page('friends');frRender();frSyncAll();frFlush()}
 $('frbtn').onclick=frOpen;
 /* log in to an account that lives on another device */
 function rlogin(n,pw,done){
@@ -3571,7 +3611,7 @@ function endRemote(msg){
 const hsv2rgb=(h,s,v)=>{const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return[f(5),f(3),f(1)].map(x=>Math.round(x*255))};
 const rgb2hex=c=>'#'+c.map(x=>x.toString(16).padStart(2,'0')).join('');
 const lumOf=c=>{const l=c.map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*l[0]+.7152*l[1]+.0722*l[2]};
-let ST={n:'',pw:'',h:215,s:.8,v:.85,err:'',note:'',busy:false,rn:'',rpw:'',rerr:'',rbusy:false,open:{},sure:null};
+let ST={n:'',pw:'',h:215,s:.8,v:.85,err:'',note:'',busy:false,rn:'',rpw:'',rerr:'',rbusy:false,open:{},sure:null,tab:'accts'};
 /* keeps white text readable on the chosen color */
 function curCol(){let v=ST.v,c=hsv2rgb(ST.h,ST.s,v);while(lumOf(c)>.3&&v>.2){v-=.03;c=hsv2rgb(ST.h,ST.s,v)}return rgb2hex(c)}
 function wheel(cv,upd){
@@ -3617,7 +3657,12 @@ function arender(){
       +(ST.err?'<p class="er">'+esc(ST.err)+'</p>':'')+(ST.note?'<p class="hint">'+esc(ST.note)+'</p>':'')
       +'<button id="acmk"'+(ST.busy?' disabled':'')+'>'+(ST.busy?'Checking name…':'Create account')+'</button></div>';
   const rform=REM?'':'<div class="sr" style="flex-direction:column;align-items:stretch"><b>Use an account from another device</b><p class="hint">Type the account name and its password. The device that made the account must be online with the game open. If its owner starts using it, you are removed.</p><input id="arn" maxlength="14" placeholder="Account name" autocomplete="off"><input id="arp" type="password" maxlength="40" placeholder="Password" autocomplete="current-password">'+(ST.rerr?'<p class="er">'+esc(ST.rerr)+'</p>':'')+'<button id="arg"'+(ST.rbusy?' disabled':'')+'>'+(ST.rbusy?'Connecting…':'Log in')+'</button></div>';
-  ov.innerHTML='<div class="screen" style="margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column"><h2>Accounts</h2><p>This device keeps up to 3 accounts. Each has its own color, Stars and unlocked modes, and its name and color show to friends online.</p>'+rows+remRow+form+rform+'<button id="acx">Back</button></div>';
+  const tab=ST.tab||'accts';
+  const tabs='<div class="atabs">'+[['accts','Accounts'],['signup','Sign Up'],['login','Log In']].map(x=>'<button type="button" data-at="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
+  const accBody=(ST.note?'<p class="hint">'+esc(ST.note)+'</p>':'')+((rows||remRow)?rows+remRow:'<div class="sr"><span>No accounts here yet. Use the Sign Up tab to make one.</span></div>');
+  const loginBody=rform||'<div class="sr"><span>You are logged in to '+esc(REM.n)+'. Leave it in the Accounts tab first.</span></div>';
+  ov.innerHTML='<div class="screen" style="margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column"><h2>Accounts</h2><p>This device keeps up to 3 accounts. Each has its own color, Stars and unlocked modes, and its name and color show to friends online.</p>'+tabs+(tab==='signup'?form:tab==='login'?loginBody:accBody)+'<button id="acx">Back</button></div>';
+  ov.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{ST.tab=b.dataset.at;arender()});
   /* rows */
   ov.querySelectorAll('.acr').forEach(r=>{const id=r.dataset.id,a=ACC.find(x=>x.id===id);if(!a)return;
     r.querySelector('.use').onclick=()=>{if(REM)endRemote('');acctSave();CUR=id;asave();kickGuests(id,'The owner started using this account.');aload();arender()};
@@ -3668,7 +3713,7 @@ function arender(){
       const first=!ACC.length,h=await mkhash(ST.pw);
       const a={id:Date.now().toString(36),n,c:curCol(),stars:first?STARS:0,owned:first?OWN.slice():[],salt:h.salt,ph:h.ph,log:[]};
       ACC.push(a);CUR=a.id;asave();if(r.p)attach(a,r.p);else reg(a);aload();
-      ST.n=ST.pw='';ST.note=r.st==='offline'?'Account made. There was no internet, so the name was only checked on this device.':'';arender()};
+      ST.n=ST.pw='';ST.tab='accts';ST.note=r.st==='offline'?'Account made. There was no internet, so the name was only checked on this device.':'';arender()};
   }
   /* remote login */
   const arn=$('arn');
@@ -3680,7 +3725,7 @@ function arender(){
       else if(ACC.some(a=>a.n.toLowerCase()===n.toLowerCase()))ST.rerr='That account is on this device. Use the Use button.';
       if(ST.rerr){arender();return}
       ST.rbusy=true;arender();
-      rlogin(n,ST.rpw,e=>{ST.rbusy=false;ST.rerr=e;if(!e){ST.rn=ST.rpw=''}arender()})};
+      rlogin(n,ST.rpw,e=>{ST.rbusy=false;ST.rerr=e;if(!e){ST.rn=ST.rpw='';ST.tab='accts'}arender()})};
   }
   $('acx').onclick=()=>{ov.hidden=true};
 }
@@ -3850,12 +3895,18 @@ window.devHook=()=>{
   window.netWho&&netWho();
 };
 
-/* Only the account named WarpidPhantom may use developer mode. */
+/* Only the account named WarpidPhantom may use developer mode. Everyone else gets no message at all. */
 const DEVNAME='warpidphantom';
 window.devAllowed=()=>{const a=cur();return !!(a&&!a.banned&&a.n.toLowerCase()===DEVNAME)};
-window.devDeny=()=>toast('Developer mode is only for WarpidPhantom. Switch to that account first.');
-let autoDev=null;
-setInterval(()=>{const a=cur(),ok=devAllowed();if(ok){if(autoDev!==a.id){autoDev=a.id;if(!DEV){DEV=true;devUI()}}}else{autoDev=null;if(DEV){DEV=false;devUI()}}},1000);
+window.devDeny=()=>{};
+setInterval(()=>{if(DEV&&!devAllowed()){DEV=false;devUI()}},1000);
+/* Invisible button at the bottom right of the account panel: press, long press, press, press, press */
+{const css=document.createElement('style');css.textContent='#adevb{display:none;position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9999;opacity:.1;border:1px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}#acct:not([hidden])+#adevb{display:flex}#adevb button{width:38px;height:34px;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:none;outline:none}#adevb button+button{border-left:1px solid var(--ink)}#adevb button:active{background:var(--ink);color:var(--card)}.atabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin:8px 0}#acct .atabs button{border:0;box-shadow:none;background:transparent;color:var(--ink);min-height:38px;border-radius:99px;font-size:13px;font-weight:700;width:auto}#acct .atabs button.on{background:var(--acc);color:#fff}';document.head.appendChild(css);
+const bt=document.createElement('div');bt.id='adevb';bt.setAttribute('aria-hidden','true');bt.innerHTML='<button type="button" tabindex="-1" data-k="." aria-label="Dot">'+show('.')+'</button><button type="button" tabindex="-1" data-k="-" aria-label="Dash">'+show('-')+'</button>';$('acct').after(bt);
+const GOAL='.-...';let at=0,tm;
+bt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  at=k===GOAL[at]?at+1:(k===GOAL[0]?1:0);clearTimeout(tm);tm=setTimeout(()=>at=0,3000);
+  if(at===GOAL.length){at=0;if(devAllowed()){DEV=!DEV;devUI()}}})}
 
 aload();
 ACC.forEach((a,i)=>setTimeout(()=>reg(a),800+i*400));
