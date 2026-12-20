@@ -826,6 +826,11 @@ const OPT={fs:['Full screen',['Off','On']],win:['Points to win',[5,10,15,20]],se
   OPT.ptime=['Time limit (s)',rng(5,30,1),{min:5,max:30,step:1}];
   OPT.pbonus=['Bonus time (s)',rng(1,10,1),{min:1,max:10,step:1}];
   OPT.plives=['Lives',rng(1,10,1),{min:1,max:10,step:1}];
+  OPT.pwin=['Points to win',[0,3,5,10,15,20]];
+  OPT.pshrink=['Time shrink',['Off','On']];
+  OPT.pevery=['Shrink every (turns)',[2,3,4,5]];
+  OPT.pdrop=['Shrink by (s)',[1,2,3]];
+  OPT.ncool=['Cooldown (s)',[1,2,3,5]];
   OPT.wmin=['Word letters min',[3,4,5,6,7]];
   OPT.wmax=['Word letters max',[3,4,5,6,7]];
   OPT.wretry=['Retry (letters back)',rng(1,5,1),{min:1,max:5,step:1}];
@@ -835,7 +840,7 @@ const OPT={fs:['Full screen',['Off','On']],win:['Points to win',[5,10,15,20]],se
   OPT.pchill=['Chill Times rarity',['Off','Common','Rare','Epic']];
   OPT.pload=['Loading rarity',['Off','Common','Rare','Epic']];
   OPT.pill=['Illusion rarity',['Off','Common','Rare','Epic']]}
-const S={fs:'Off',win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',ready:'Off',combo:'On',cstyle:'Battle',teams:0,power:'On',tnext:'Normal',kb:'Two',khold:220,hdel:2000,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2000,lstep:2,mask:'Off',confirm:'Off',zoom:100,uis:100,btnh:100,edge:0,ptime:10,pbonus:5,plives:3,wmin:3,wmax:5,wretry:1,pdur:5,pjam:'Common',pinv:'Common',pchill:'Rare',pload:'Common',pill:'Rare'};
+const S={fs:'Off',win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',ready:'Off',combo:'On',cstyle:'Battle',teams:0,power:'On',tnext:'Normal',pwin:0,pshrink:'Off',pevery:3,pdrop:1,ncool:2,kb:'Two',khold:220,hdel:2000,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2000,lstep:2,mask:'Off',confirm:'Off',zoom:100,uis:100,btnh:100,edge:0,ptime:10,pbonus:5,plives:3,wmin:3,wmax:5,wretry:1,pdur:5,pjam:'Common',pinv:'Common',pchill:'Rare',pload:'Common',pill:'Rare'};
 try{const v=JSON.parse(localStorage.getItem('duel'))||{};for(const k in OPT)if(OPT[k][1].includes(v[k]))S[k]=v[k]}catch(e){}
 const UIK=['zoom','uis','btnh','edge','fs'];
 try{const u=JSON.parse(localStorage.getItem('duelUI'))||{};for(const k of UIK)if(OPT[k][1].includes(u[k]))S[k]=u[k]}catch(e){}
@@ -855,7 +860,8 @@ const MODE_KEYS={
   golden:['win','teams',...BASE],
   quick:['win','teams',...BASE],steal:['win','teams',...BASE],deuce:['win','teams',...BASE],blackout:['win','show','teams',...BASE],ladder:['win','lstep','teams',...BASE],
   blitz:['lives','rtime',...BASE],
-  potato:['ptime','pbonus','plives',...BASE],mword:['win','wmin','wmax','wretry',...BASE],
+  potato:['ptime','pbonus','plives','pwin','pshrink','pevery','pdrop',...BASE],
+  nospam:['win','ncool',...BASE],mword:['win','wmin','wmax','wretry',...BASE],
   bomb:['bmap','bdiff','bclue','bombs','bswap','bramp','lives','kb','khold','count'],
   storm:['style','diff','spd','lives','waves','set','hint','mask','count'],
   trainer:['set','opts','kb','khold','tnext','tmn']
@@ -947,7 +953,8 @@ function addRows(body,keys,mode,onSet){
     body.appendChild(row);
   });
 }
-const CATS=[['Goal',['win','teams','style','cstyle','time','lives','tug','rtime','waves','bombs','show','lstep','ptime','pbonus','plives']],['Questions',['set','opts','dq','bclue','hint','wmin','wmax','wretry']],['Controls',['kb','khold','hdel','confirm','mask']],['Extras',['lock','combo','power','pdur','pjam','pinv','pchill','pload','pill','count','ready','diff','spd','bdiff','bmap','bramp','bswap']]];
+LBL.pwin={0:'Lives decide'};
+const CATS=[['Goal',['win','teams','style','cstyle','time','lives','tug','rtime','waves','bombs','show','lstep','ptime','pbonus','plives','pwin','pshrink','pevery','pdrop','ncool']],['Questions',['set','opts','dq','bclue','hint','wmin','wmax','wretry']],['Controls',['kb','khold','hdel','confirm','mask']],['Extras',['lock','combo','power','pdur','pjam','pinv','pchill','pload','pill','count','ready','diff','spd','bdiff','bmap','bramp','bswap']]];
 let catTab=0;
 /* mode options: one tab per category (Goal, Questions, ...), showing only the chosen category's rows */
 function addCats(box,keys,mode,cb){
@@ -1109,17 +1116,17 @@ var netHook=null;
 function earnStar(i,n){if(netHook&&netHook.star(i,n))return;G.earned=(G.earned||0)+n;addStars(n)}
 function winStars(w){return netHook?netHook.win(w):!isCpu(ps[w])}
 const goalStreak=()=>Math.max(3,Math.round(S.win/2));
-const GT={race:()=>'First to '+S.win,timed:()=>'Most points wins',rush:()=>'First to '+S.win+', beat the clock',survival:()=>'Last one standing',tug:()=>'Tug of war',sudden:()=>'First to '+S.win+', no slips',streak:()=>'First to '+goalStreak()+' in a row',blitz:()=>'Shrinking timer, last one standing',golden:()=>'First to '+S.win+', every 5th is triple',quick:()=>'First to '+S.win+', speed pays',steal:()=>'First to '+S.win+', steal points',deuce:()=>'First to '+S.win+', +3 when 4+ behind',blackout:()=>'First to '+S.win+', remember it',ladder:()=>'First to '+S.win+' · '+(G.lad||'')+' letters',bomb:()=>'Defuse the bomb together',storm:()=>'Signal Storm',potato:()=>'Pass the potato before it blows up',mword:()=>'First to '+S.win+' · spell each word letter by letter',combine:()=>'First to '+S.win+' · '+((G.mix||[]).map(i=>NAMES[i]).join(' + ')||'pick modes')};
+const GT={race:()=>'First to '+S.win,timed:()=>'Most points wins',rush:()=>'First to '+S.win+', beat the clock',survival:()=>'Last one standing',tug:()=>'Tug of war',sudden:()=>'First to '+S.win+', no slips',streak:()=>'First to '+goalStreak()+' in a row',blitz:()=>'Shrinking timer, last one standing',golden:()=>'First to '+S.win+', every 5th is triple',quick:()=>'First to '+S.win+', speed pays',steal:()=>'First to '+S.win+', steal points',deuce:()=>'First to '+S.win+', +3 when 4+ behind',blackout:()=>'First to '+S.win+', remember it',ladder:()=>'First to '+S.win+' · '+(G.lad||'')+' letters',bomb:()=>'Defuse the bomb together',storm:()=>'Signal Storm',potato:()=>'Pass the potato before it blows up',nospam:()=>'First to '+S.win+', cooldown after each answer',mword:()=>'First to '+S.win+' · spell each word letter by letter',combine:()=>'First to '+S.win+' · '+((G.mix||[]).map(i=>NAMES[i]).join(' + ')||'pick modes')};
 function goalText(){$('#goal').textContent=(GT[G.mode||PREF.gm]||GT.race)()}
 const q=(p,c)=>p.el.querySelector('.'+c);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function scores(){
-  ps.forEach((p,i)=>{const pips=(gm_('survival')||gm_('blitz')||gm_('potato'))?'<span class="pips">'+Array.from({length:gm_('potato')?S.plives:S.lives},(_,k)=>'<i class="'+(k<p.lives?'':'off')+'"></i>').join('')+'</span>':'';
+  ps.forEach((p,i)=>{const pips=(gm_('survival')||gm_('blitz')||(gm_('potato')&&!(S.pwin>0)))?'<span class="pips">'+Array.from({length:gm_('potato')?S.plives:S.lives},(_,k)=>'<i class="'+(k<p.lives?'':'off')+'"></i>').join('')+'</span>':'';
     q(p,'score').innerHTML='<b>'+names[i]+(teamsOn()?' · T'+(teamOfIdx(i)+1):'')+'</b>'+pips+'<span>'+p.score+'</span>'+(S.combo==='On'&&p.streak>=2?'<u>x'+p.streak+'</u>':'')});
   $('#tug i').style.left=(50+(G.tug||0)/S.tug*50)+'%';
 }
 function ask(p,c,rt){
-  p.qn=(p.qn||0)+1;p.qid=(p.qid||0)+1;p.L=c;p.rt=rt;p.at=Date.now();clearTimeout(p.bt);p.typed='';p.pick=null;p.lock=false;p.el.classList.remove('locked');if(p.out){p.lock=true;p.el.classList.add('locked')}if(p.jamRounds>0){p.lock=true;p.el.classList.add('locked')}
+  p.qn=(p.qn||0)+1;p.qid=(p.qid||0)+1;p.L=c;p.rt=rt;p.at=Date.now();clearTimeout(p.bt);p.typed='';p.pick=null;p.lock=!!(p.cdUntil>Date.now());p.el.classList.toggle('locked',p.lock);if(p.out){p.lock=true;p.el.classList.add('locked')}if(p.jamRounds>0){p.lock=true;p.el.classList.add('locked')}
   const opts=shuffle([c,...shuffle(L.filter(x=>x!==c)).slice(0,S.opts-1)]);
   const t=q(p,'target');t.classList.remove('good','bad','hid');t.classList.toggle('gold',gm_('golden')&&p.qn%5===0);
   t.innerHTML=rt==='key'?zd(c):rt==='read'?show(M[c]):'<button class="spk" aria-label="Replay the sound">'+ic('volume')+'</button>';
@@ -1471,6 +1478,7 @@ function start(){
 function miss(p,msg,btn){
   p.wrong=(p.wrong||0)+1;
   if(gm_('mword')){mwMiss(p,msg,btn);return}
+  if(gm_('nospam'))nospamLock(p);
   sfx.bad();p.streak=0;const idx=ps.indexOf(p);let lost=false,extra='';
   if(gm_('survival')||gm_('blitz')){p.lives--;extra=' (life lost)'}
   else if(G.mode==='tug'){G.tug+=SIDE[idx]?-1:1;extra=' (pulled back)'}
@@ -1525,6 +1533,7 @@ function confirmAns(p){
 function backspace(p){if(!open||p.lock||p.rt!=='key')return;p.typed=p.typed.slice(0,-1);q(p,'typed').innerHTML=p.typed?typedHTML(p):''}
 function win(p){
   if(gm_('potato')){potatoWin(p);return}
+  if(gm_('nospam'))nospamLock(p);
   if(gm_('mword')){mwWin(p);return}
   const df=S.dq==='Different';
   if(!df){open=false;clearTimeout(G.qt)}
@@ -1580,9 +1589,15 @@ function doPass(){
   ps.forEach(p=>{p.hold=false;const b=p.el.querySelector('.pass');b.classList.remove('fill','hold');q(p,'typed').textContent='Skipped';fx(q(p,'target'),'shake')});
   tone(500,.18,{type:'triangle',slide:-200});clearTimeout(timer);timer=setTimeout(next,700);
 }
+/* ---- No spam: each answer locks the player for a short cooldown that survives the next question ---- */
+function nospamLock(p){
+  const ms=(S.ncool||2)*1000;p.cdUntil=Date.now()+ms;p.lock=true;p.el.classList.add('locked');
+  setTimeout(()=>{if(p.cdUntil<=Date.now()){p.lock=false;p.el.classList.remove('locked')}},ms+30);
+}
 /* ---- Hot potato: one holder answers against one shared clock. A right answer passes the potato to someone else and the clock keeps its time plus Bonus Time. The clock hitting zero blows the potato up and costs the holder a life. ---- */
 function potatoGo(){
-  G.pTot=S.ptime*1000;G.pEnd=Date.now()+G.pTot;
+  G.pTot=S.ptime*1000;G.pEnd=Date.now()+G.pTot;G.turns=0;
+  let pc=document.getElementById('pclock');if(!pc){pc=document.createElement('div');pc.id='pclock';document.body.appendChild(pc)}pc.hidden=false;
   const alive=ps.map((p,k)=>k).filter(k=>ps[k].lives>0);
   clearInterval(tick);tick=setInterval(potatoTick,100);
   potatoAsk(alive[Math.random()*alive.length|0]);
@@ -1591,6 +1606,7 @@ function potatoGo(){
 function potatoTick(){
   if(G.mode!=='potato')return;
   const left=Math.max(0,G.pEnd-Date.now()),f=Math.min(1,left/G.pTot);
+  const pc=document.getElementById('pclock');if(pc)pc.textContent=Math.ceil(left/1000)+' s';
   ps.forEach(p=>{const b=q(p,'rb').firstChild;if(!b)return;b.style.transition='none';b.style.width=(f*100)+'%'});
   if(left<=0&&open)potatoBoom();
 }
@@ -1616,8 +1632,10 @@ function potatoWin(p){
   if(!chilled())p.score++;
   fx(q(p,'target'),'tada');q(p,'target').classList.add('good');
   floater(p,'Passed','plus');scores();sfx.ok();vib(40);
+  if(S.pwin>0&&p.score>=S.pwin){endGame(i,600);return}
   if(!chilled()&&S.power==='On'&&p.streak%3===0)givePower(p);
   G.pEnd+=S.pbonus*1000;
+  G.turns=(G.turns||0)+1;if(S.pshrink==='On'&&G.turns%S.pevery===0)G.pTot=Math.max(3000,G.pTot-S.pdrop*1000);
   const others=ps.map((x,k)=>k).filter(k=>k!==i&&ps[k].lives>0);
   if(!others.length){endGame(i,600);return}
   potatoAsk(others[Math.random()*others.length|0]);
@@ -1625,10 +1643,10 @@ function potatoWin(p){
 function potatoBoom(){
   const h=G.pHolder,p=ps[h];if(!p)return;
   open=false;clearTimeout(G.qt);sfx.bad();vib([120,60,120]);
-  p.lives--;p.streak=0;
+  if(!(S.pwin>0))p.lives--;p.streak=0;
   fx(p.el,'miss');fx(q(p,'score'),'drop');floater(p,'Boom!','minus');burst(p,['x','zap','dot','dash'],['var(--bad)'],18);
   q(p,'target').classList.add('bad');
-  q(p,'typed').textContent=p.lives>0?'Exploded! Life lost':'Exploded! Out';
+  q(p,'typed').textContent=S.pwin>0?'Exploded! No life lost':(p.lives>0?'Exploded! Life lost':'Exploded! Out');
   scores();
   const w=verdict();
   if(w!==null){endGame(w,1100);return}
@@ -1701,7 +1719,7 @@ function mwMiss(p,msg,btn){
   p.lock=true;p.el.classList.add('locked');
   setTimeout(()=>{if(open&&G.mode==='mword')mwAsk(p)},S.lock*1000);
 }
-const GM=[['race','Race','First to the target score','flag'],['timed','Timed','Most points before the clock ends','clock'],['rush','Rush','Beat the round timer or both lose a point','flame'],['survival','Survival','Wrong answers cost lives','heart'],['tug','Tug of war','Pull the marker to your side','swap'],['sudden','Sudden death','One slip and you are out','alert'],['streak','Streak','Win rounds in a row. A slip resets you','flame'],['blitz','Blitz','The timer shrinks every round. Lose lives, last one standing','zap'],['golden','Golden rounds','Every fifth question is worth triple points','trophy'],['quick','Quick draw','Faster answers score up to 3 points','spark'],['steal','Steal','A correct answer takes a point from your rival','thumb'],['deuce','Adrenaline','Trailing by 4 or more? Right answers are worth +3','zap'],['blackout','Blackout','The code vanishes. Answer from memory','search'],['ladder','Ladder','Starts easy and adds a new letter as you play','next'],['bomb','Defuse the bomb','Co-op run. One spots, one defuses, roles swap','bomb'],['storm','Signal Storm','Shoot down letter drones. Battle or team up','zap'],['potato','Hot potato','Pass the potato on with a right answer. Time runs out and it blows up, costing a life','thumb'],['mword','Morse word','Spell random words letter by letter. A slip rewinds you','bulb'],['combine','Mode combiner','Mix 2 or 3 of your modes into one match','next']];
+const GM=[['race','Race','First to the target score','flag'],['timed','Timed','Most points before the clock ends','clock'],['rush','Rush','Beat the round timer or both lose a point','flame'],['survival','Survival','Wrong answers cost lives','heart'],['tug','Tug of war','Pull the marker to your side','swap'],['sudden','Sudden death','One slip and you are out','alert'],['streak','Streak','Win rounds in a row. A slip resets you','flame'],['blitz','Blitz','The timer shrinks every round. Lose lives, last one standing','zap'],['golden','Golden rounds','Every fifth question is worth triple points','trophy'],['quick','Quick draw','Faster answers score up to 3 points','spark'],['steal','Steal','A correct answer takes a point from your rival','thumb'],['deuce','Adrenaline','Trailing by 4 or more? Right answers are worth +3','zap'],['blackout','Blackout','The code vanishes. Answer from memory','search'],['ladder','Ladder','Starts easy and adds a new letter as you play','next'],['bomb','Defuse the bomb','Co-op run. One spots, one defuses, roles swap','bomb'],['storm','Signal Storm','Shoot down letter drones. Battle or team up','zap'],['potato','Hot potato','Pass the potato on with a right answer. Time runs out and it blows up, costing a life','thumb'],['nospam','No spam','Every answer starts a cooldown. Slow down and make each one count','clock'],['mword','Morse word','Spell random words letter by letter. A slip rewinds you','bulb'],['combine','Mode combiner','Mix 2 or 3 of your modes into one match','next']];
 const QT=[['key','Letter to Morse','Tap the dots and dashes','type'],['read','Morse to Letter','Pick the matching letter','radio'],['listen','Listen','Hear it, pick the letter','volume'],['mixed','Mixed','A new type every round','shuffle']];
 {const t=document.createElement('div');t.id='tiles';$('#ddgm').before(t);['ddgm','ddqt','gsetbtn'].forEach(i=>t.appendChild(document.getElementById(i)));
   const w=document.createElement('div');w.id='allset';w.className='dright'+(window._allOpen?' open':'');
@@ -1878,7 +1896,7 @@ function cpuOne(p){
 }
 function cpuTick(){ps.forEach(p=>{if(isCpu(p))cpuOne(p)})}
 setup();
-const COST={survival:25,tug:40,rush:40,sudden:40,streak:50,blitz:65,golden:50,quick:50,steal:65,deuce:50,blackout:75,ladder:75,bomb:100,storm:125,potato:40,mword:50,combine:250};
+const COST={survival:25,tug:40,rush:40,sudden:40,streak:50,blitz:65,golden:50,quick:50,steal:65,deuce:50,blackout:75,ladder:75,bomb:100,storm:125,potato:40,nospam:25,mword:50,combine:250};
 const NAMES=Object.fromEntries(GM.map(g=>[g[0],g[1]]));
 let OWN=[];try{OWN=JSON.parse(localStorage.getItem('duelOwned'))||[]}catch(e){}
 let DEV=false;
@@ -5684,7 +5702,7 @@ function openBuy(){
 
 /* ---------- 4. Game mode categories ---------- */
 const MC=[['all','All'],['classic','Classic'],['survival','Survival'],['speed','Speed'],['coop','Co-op']];
-const MAPC={race:'classic',timed:'classic',streak:'classic',deuce:'classic',golden:'classic',steal:'classic',survival:'survival',sudden:'survival',blitz:'survival',tug:'survival',rush:'speed',quick:'speed',potato:'speed',mword:'classic',blackout:'speed',ladder:'speed',bomb:'coop',storm:'coop'};
+const MAPC={race:'classic',timed:'classic',streak:'classic',deuce:'classic',golden:'classic',steal:'classic',survival:'survival',sudden:'survival',blitz:'survival',tug:'survival',rush:'speed',quick:'speed',potato:'speed',nospam:'classic',mword:'classic',blackout:'speed',ladder:'speed',bomb:'coop',storm:'coop'};
 let mcat='all';
 function modeTabs(){
   const inn=$('#ddgm .ddin');if(!inn)return;
@@ -5953,3 +5971,11 @@ html body.cpuside .p.cpuhalf .tbar.keying{writing-mode:horizontal-tb;transform:n
   check();
 })();
 </script>
+
+<style id="v26css">
+/* Hot potato: the shared clock bar is always visible */
+body[data-mode=potato] .rb{display:block}
+/* Hot potato: shared seconds label above the bars */
+#pclock{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:700;background:var(--card);color:var(--ink);border:1px solid var(--line);pointer-events:none}
+#pclock[hidden]{display:none}
+</style>
