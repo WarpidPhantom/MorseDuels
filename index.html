@@ -672,6 +672,7 @@ body.cpu #p0 .spk{width:44px;height:44px}
 </div>
 <div class="screen" id="settings" hidden>
 <h2>Settings</h2>
+<button id="devopen" hidden>Developer Panel</button>
 <div id="vcset" hidden style="display:flex;flex-direction:column;gap:6px"><button id="vcbtn" style="--c:var(--acc)">Voice chat: Off</button><p id="vcnote" style="font-size:13px"></p></div>
 <div class="screen" id="list"></div>
 <button data-go="home"><span data-i="back"></span>Back</button>
@@ -1450,12 +1451,10 @@ function creditWin(w,ws){
   if(!bound.length){addStars(ws);return ws}
   const wl=PREF.links[w];
   if(!own(wl)){
-    /* the bound account wins: all of this player's current Stars go to it (queued in My Requests if it is offline) */
-    const amt=STARS|0;
-    if(amt<=0){G.sentNote='You had no Stars to send.';return 0}
-    addStars(-amt);AB.acctSave();
-    const nm=AB.giveStars(wl,amt);
-    G.sentNote=ic('star',1)+' '+amt+' sent to '+nm+' (all your Stars)';
+    /* the bound account wins: only the Stars earned in this match go to it (queued in My Requests if it is offline). Nothing is taken from the Stars you already have. */
+    if(ws<=0)return 0;
+    const nm=AB.giveStars(wl,ws);
+    G.sentNote=ic('star',1)+' '+ws+' sent to '+nm;
     return 0;
   }
   if(bound.some(k=>!sameTeam(k,w))){const half=Math.max(1,Math.floor(ws/2));addStars(half);return half}
@@ -4345,6 +4344,7 @@ const sig=()=>JSON.stringify([window.netPpl?netPpl().map(x=>[x.n,x.dev]):0,BANS,
 setInterval(()=>{const o=$('devp');if(o&&!o.hidden&&!(document.activeElement&&/INPUT/.test(document.activeElement.tagName))&&sig()!==DST.sig)drender()},3000);
 window.devHook=()=>{
   document.querySelectorAll('#devtag,.devchip,#devset').forEach(e=>e.remove());
+  {const ob=document.getElementById('devopen');if(ob){ob.hidden=!DEV;ob.onclick=()=>openDev()}}
   if(DEV){
     /* No visible buttons: the only marker is a faint tag at the bottom; tapping it 3 times opens the panel */
     const tag=document.createElement('div');tag.id='devtag';tag.textContent='DEV';tag.setAttribute('aria-hidden','true');document.body.appendChild(tag);
@@ -6209,4 +6209,20 @@ body[data-mode=potato] .rb{display:block}
 .selbar button[disabled]{opacity:.4}
 </style>
 
+<style id="v8labels">
+/* every label sits the same distance (--lx) from its container's left/right edge */
+:root{--lx:16px}
+#menu .srow,#settings .srow,.srow{padding-left:var(--lx)!important;padding-right:var(--lx)!important}
+.srow .shead,.shead{padding-left:0!important;padding-right:0!important}
+#setup .vslab,.vslab,#menu .lklab,.lklab,.frhead,#home .cathead,.flab{padding-left:0!important;margin-left:0!important}
+.flab{margin-right:0!important}
+/* labels that are not inside a boxed row get the same inset (+1px for the box border) */
+#setup .vsrow,#setup .lkrow,.frsec .frhead,.frsec .frs,#home .cathead,.flab{padding-left:calc(var(--lx) + 1px)!important;padding-right:calc(var(--lx) + 1px)!important}
+.srow .vsrow,.srow .lkrow{padding-left:0!important;padding-right:0!important}
+.frs{padding-left:0!important;padding-right:0!important}
+.frsec .frs{padding-left:calc(var(--lx) + 1px)!important}
+/* slider tick labels: first/last text flush with the same inset, middle ones stay centred on their stops */
+.ticks span:first-child{transform:translateX(-13px)!important;padding-left:0!important;text-align:left}
+.ticks span:last-child{transform:translateX(calc(-100% + 13px))!important;padding-right:0!important;text-align:right}
+</style>
 </body></html>
