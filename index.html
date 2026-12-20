@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#acname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;max-width:150px;vertical-align:middle}#hubside #acctbtn{display:flex!important;align-items:center;gap:6px}#hubside:not([hidden]){z-index:50}
+</style></head><body>
 <!doctype html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
 /* Compact layout for short or narrow screens (small tablets) so the playfield stays visible */
 @media(max-height:820px),(max-width:700px){
@@ -811,16 +812,16 @@ document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegi
 
 const M={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
 const ALL=Object.keys(M).filter(x=>isNaN(x)),SETS={'Beginner (ETIANM)':[...'ETIANM'],'All letters':ALL,'Letters and numbers':Object.keys(M)};
-const OPT={win:['Points to win',[5,10,15,20]],set:['Characters',Object.keys(SETS)],lock:['Lockout seconds',[0.5,1.2,2,3]],opts:['Answer choices',[2,4,6]],flip:['Flip top player',['On','Off']],sound:['Sound',['On','Off']],vol:['Volume',['Low','Medium','High']],pitch:['Tone pitch (Hz)',[450,600,750]],wpm:['Listen speed (WPM)',[8,12,18,25]],
+const OPT={fs:['Full screen',['Off','On']],win:['Points to win',[5,10,15,20]],set:['Characters',Object.keys(SETS)],lock:['Lockout seconds',[0.5,1.2,2,3]],opts:['Answer choices',[2,4,6]],flip:['Flip top player',['On','Off']],sound:['Sound',['On','Off']],vol:['Volume',['Low','Medium','High']],pitch:['Tone pitch (Hz)',[450,600,750]],wpm:['Listen speed (WPM)',[8,12,18,25]],
   time:['Match length (s)',[30,60,90,120]],rtime:['Round timer (s)',[3,5,8,12]],lives:['Lives (hearts)',[1,3,5]],tug:['Tug distance',[3,5,7]],count:['Start countdown',['Off','On']],ready:['Get ready panel',['Off','On']],combo:['Combo bonus',['Off','On']],cstyle:['CPU style',['Battle','Team']],teams:['Teams',[0,2,3]],power:['Jam power-up',['Off','On']],
   kb:['Key buttons',['Two','One']],khold:['One button hold delay (ms)',[150,220,300,400,500]],bmap:['Map',['Random','Dark room','Sonar','Frozen glass']],bdiff:['Bomb difficulty',['Easy','Medium','Hard']],bombs:['Bombs per run',[1,3,5]],bswap:['Swap roles each bomb',['Off','On']],bramp:['Ramp up difficulty',['Off','On']],bclue:['Clue type',['Morse','Letter']],
   dq:['Question per player',['Same','Different']],style:['Style',['Battle','Team']],diff:['Difficulty',['Easy','Medium','Hard']],waves:['Waves (team)',[3,5,8]],spd:['Drone speed',[0.5,0.75,1,1.25,1.5,2]],hint:['Code on drones',['Off','On']],tnext:['Auto-advance',['Off','Fast','Normal','Slow']],tmn:['Mnemonic on mistakes',['Off','On']],keytick:['Key tones',['Off','On']],theme:['Theme',['Auto','Light','Dark']],anim:['Animations',['Full','Reduced']],bg:['Background motion',['Off','On']],haptic:['Haptics',['Off','On']],show:['Code visible for',[250,500,750,1000,1500,2000,3000,4000,5000,7500,10000]],lstep:['New letter every (rounds)',[1,2,3,5]],mask:['Typing indicator',['Off','On','Side View']],confirm:['Confirm answer button',['Off','On']],zoom:['Screen zoom',[60,75,90,100,110,125,150,200]],uis:['Text and code size',[80,90,100,110,125,150]],btnh:['Button height',[70,85,100,115,130,150]],edge:['Edge space',[0,8,16,24,36]]};
 {const rng=(a,b,st)=>Array.from({length:(b-a)/st+1},(_,i)=>a+i*st);
   OPT.show=['Code visible for (ms)',rng(40,10000,5),{min:40,max:10000,step:5}];
   OPT.hdel=['Hold to pass delay (ms)',rng(500,5000,100),{min:500,max:5000,step:100}]}
-const S={win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',ready:'Off',combo:'On',cstyle:'Battle',teams:0,power:'On',tnext:'Normal',kb:'Two',khold:220,hdel:2000,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2000,lstep:2,mask:'Off',confirm:'Off',zoom:100,uis:100,btnh:100,edge:0};
+const S={fs:'Off',win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',ready:'Off',combo:'On',cstyle:'Battle',teams:0,power:'On',tnext:'Normal',kb:'Two',khold:220,hdel:2000,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2000,lstep:2,mask:'Off',confirm:'Off',zoom:100,uis:100,btnh:100,edge:0};
 try{const v=JSON.parse(localStorage.getItem('duel'))||{};for(const k in OPT)if(OPT[k][1].includes(v[k]))S[k]=v[k]}catch(e){}
-const UIK=['zoom','uis','btnh','edge'];
+const UIK=['zoom','uis','btnh','edge','fs'];
 try{const u=JSON.parse(localStorage.getItem('duelUI'))||{};for(const k of UIK)if(OPT[k][1].includes(u[k]))S[k]=u[k]}catch(e){}
 let L=ALL,timer,audio,master,mcur;
 /* Every mode keeps its own copy of its options. S holds the values in use. */
@@ -849,7 +850,7 @@ const useMode=m=>Object.assign(S,{dq:'Same',kb:'Two',mask:'Off',confirm:'Off'},C
 const VOL={Low:.45,Medium:1,High:1.7};
 const vib=x=>{if(S.haptic==='On')try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
 const saveS=()=>{try{localStorage.setItem('duel',JSON.stringify(S))}catch(e){}try{const u={};for(const k of UIK)u[k]=S[k];localStorage.setItem('duelUI',JSON.stringify(u))}catch(e){}};
-const TABS=[['Sound',[['Volume',['sound','vol','keytick']],['Tones',['pitch','wpm']]]],['Display',[['Look',['theme','anim','bg','flip']],['Feel',['haptic']],['Screen',['zoom','uis','btnh','edge']]]],['Chart',[['Codes','codes'],['Mnemonics','mn']]]];
+const TABS=[['Sound',[['Volume',['sound','vol','keytick']],['Tones',['pitch','wpm']]]],['Display',[['Look',['theme','anim','bg','flip']],['Feel',['haptic']],['Screen',['fs','zoom','uis','btnh','edge']]]],['Chart',[['Codes','codes'],['Mnemonics','mn']]]];
 const LBL={mask:{Off:'Show code',On:'Dots only','Side View':'Side view'},confirm:{Off:'Auto',On:'Confirm'},bmap:{Random:'Mixed'},spd:{0.5:'0.5×',0.75:'0.75×',1:'1×',1.25:'1.25×',1.5:'1.5×',2:'2×'},set:{'Beginner (ETIANM)':'Beginner','All letters':'Letters','Letters and numbers':'+ Numbers'}},SUF={khold:' ms',spd:'×',win:' pts',lock:' s',pitch:' Hz',wpm:' WPM',time:' s',rtime:' s',lstep:' rd',zoom:'%',uis:'%',btnh:'%',edge:' px'};
 const lab=(k,v)=>(LBL[k]&&LBL[k][v])||String(v);
 LBL.teams={0:'Off',2:'2 teams',3:'3 teams'};
@@ -971,8 +972,16 @@ setInterval(()=>{const de=document.documentElement,m=document.querySelector('met
   if(z===1){if(de.style.zoom||(m&&m.content!==VBASE))applyZoom(true);return}
   const want=Math.round(devW()/z),okMeta=!!(m&&m.content.indexOf('width='+want+',')===0),okCss=parseFloat(de.style.zoom)===z;
   if(!okMeta&&!okCss)applyZoom(true)},2000);
+/* Full screen: browsers only allow it from a tap, so the switch itself asks, and a first tap retries if the browser refused */
+const FSEL=()=>document.documentElement;
+function fsWant(){if(S.fs!=='On')return;if(!document.fullscreenElement){const q=FSEL().requestFullscreen&&FSEL().requestFullscreen();if(q&&q.catch)q.catch(()=>{});}}
+function fsSync(){
+  if(S.fs==='On'){fsWant();if(!document.fullscreenElement&&!fsSync.armed){fsSync.armed=true;addEventListener('pointerdown',()=>{fsSync.armed=false;fsWant()},{once:true,capture:true})}}
+  else if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}
+}
+document.addEventListener('fullscreenchange',()=>{if(S.fs==='On'&&!document.fullscreenElement&&!fsSync.armed){fsSync.armed=true;addEventListener('pointerdown',()=>{fsSync.armed=false;fsWant()},{once:true,capture:true})}});
 function apply(){
-  goalText();
+  goalText();fsSync();
   {const t=S.theme==='Auto'?HOST_THEME:S.theme.toLowerCase(),d=document.documentElement;t?d.setAttribute('data-theme',t):d.removeAttribute('data-theme')}
   document.documentElement.classList.toggle('calm',S.anim==='Reduced');
   {const r=document.documentElement.style;r.setProperty('--ui',S.uis/100);r.setProperty('--bh',S.btnh/100);r.setProperty('--edge',S.edge+'px')}
@@ -1687,7 +1696,7 @@ function devUI(){
   if(b)b.remove();
   b=document.createElement('div');b.id='devb';b.textContent='Developer mode on';document.body.appendChild(b);
   try{vib([60,40,120])}catch(e){}
-  setTimeout(()=>{b.style.transition='opacity .5s';b.style.opacity='0';setTimeout(()=>b.remove(),550)},2000);
+  setTimeout(()=>{b.style.transition='opacity .5s';b.style.opacity='0';setTimeout(()=>b.remove(),550)},1000);
   window.devHook&&devHook();
 }
 $('#fl').addEventListener('pointerdown',e=>{
@@ -3476,7 +3485,8 @@ const asave=()=>{try{localStorage.setItem('duelAccts',JSON.stringify(ACC));local
 const acctSave=()=>{const a=cur();if(!a)return;a.stars=STARS;a.owned=OWN.slice();if(a.rem){try{a.conn.send(JSON.stringify({upd:{stars:STARS,owned:OWN}}))}catch(e){}}else asave()};
 window.me=()=>{const a=cur(),dv=!!(DEV&&DSET.badge!==false);return a?{n:a.n,c:a.c,dev:dv}:{n:'Player',c:'#5b4bdb',dev:dv}};
 function aload(){const a=cur();if(a){STARS=a.stars|0;OWN=(a.owned||[]).slice();paintStars();decor()}acctUI()}
-function acctUI(){const a=cur();$('acname').textContent=a?a.n+(a.rem?' (remote)':''):'Create account';const v=$('acav');v.style.background=a?a.c:'#8794a8';v.textContent=a?a.n[0].toUpperCase():'+'}
+function acctUI(){const a=cur();if(!$('acname'))return;$('acname').textContent=a?a.n+(a.rem?' (remote)':''):'Create account';const v=$('acav');v.style.background=a?a.c:'#8794a8';v.textContent=a?a.n[0].toUpperCase():'+'}
+setInterval(()=>{try{acctUI()}catch(e){}},1000);
 {const _a=addStars;addStars=n=>{_a(n);acctSave()};const _b=buy;buy=id=>{const r=_b(id);acctSave();return r}}
 
 /* names, hashing */
@@ -3524,6 +3534,7 @@ function serve(id,c){
     if(m.cancel){frOnCancel(a,m.cancel,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.login&&!ok){
       if(!a.ph){bye({err:'This account has no password yet. Set one on its main device first.'});return}
+      if(a.locked){bye({err:"This account is locked by its owner. Only the owner's main device can log in."});return}
       if(Date.now()<(LK[id]||0)){bye({err:'Too many wrong passwords. Try again in a minute.'});return}
       if(!(await chk(a,String((m.login&&m.login.pw)||'').slice(0,40)))){FL[id]=(FL[id]||0)+1;if(FL[id]>=5){LK[id]=Date.now()+60000;FL[id]=0}bye({err:'Wrong password.'});return}
       FL[id]=0;
@@ -3772,7 +3783,7 @@ function arender(){
     const g=(GS[x.id]||[]).filter(c=>c.open),log=x.log||[],liveN=log.filter(e=>!e.rev).length;
     const ents=log.map((e,i)=>'<div class="lg'+(e.rev?' rv':'')+'"><span>'+esc(fmtT(e.t))+' · '+esc(e.dev||'Device')+'<br>'+(e.ds?(e.ds>0?'+':'')+e.ds+' Stars':'')+((e.add||[]).length?(e.ds?', ':'')+'unlocked '+e.add.map(k=>esc((typeof NAMES!=='undefined'&&NAMES[k])||k)).join(', '):'')+'</span>'+(e.rev?'<em>Reverted</em>':'<button class="rvb" data-i="'+i+'">Revert</button>')+'</div>').reverse().join('');
     return '<div class="sr acr" data-id="'+x.id+'"><div class="ar1"><div class="ar2"><i class="av" style="background:'+esc(x.c)+'">'+esc(x.n[0].toUpperCase())+'</i><div style="min-width:0"><b>'+esc(x.n)+'</b><small>'+(x.stars|0)+' Stars · '+st+'</small></div></div>'
-      +'<div class="ar3"><button class="use"'+(x.banned?' disabled>Banned':x.id===CUR&&!REM?' disabled>Active':'>Use')+'</button><button class="ed">'+(ST.edit===x.id?'Editing':'Edit')+'</button><button class="del">'+(x.delAt?'Cancel delete':ST.sure===x.id?'Sure?':'Delete')+'</button></div></div>'
+      +'<div class="ar3"><button class="use"'+(x.banned?' disabled>Banned':x.id===CUR&&!REM?' disabled>Active':'>Use')+'</button><button class="lk">'+(x.locked?'Unlock':'Lock')+'</button><button class="ed">'+(ST.edit===x.id?'Editing':'Edit')+'</button><button class="del">'+(x.delAt?'Cancel delete':ST.sure===x.id?'Sure?':'Delete')+'</button></div></div>'
       +(ST.edit===x.id?EDITHTML:'')+(g.length?'<small class="gst">'+esc(g[0].dev||'Another device')+' is using this account now.</small>':'')
       +(x.ph?'':'<div class="pwr"><input class="pwi" type="password" maxlength="40" placeholder="Set a password (4+ characters)" autocomplete="new-password"><button class="pws">Save</button></div>')
       +(log.length?'<details'+(ST.open[x.id]?' open':'')+'><summary>Changes from other devices ('+liveN+' active)</summary>'+(liveN>1?'<button class="rva">Revert all</button>':'')+ents+'</details>':'')
@@ -3792,6 +3803,7 @@ function arender(){
   ov.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{ST.tab=b.dataset.at;arender()});
   /* rows */
   ov.querySelectorAll('.acr').forEach(r=>{const id=r.dataset.id,a=ACC.find(x=>x.id===id);if(!a)return;
+    r.querySelector('.lk').onclick=()=>{a.locked=!a.locked;if(a.locked)kickGuests(a.id,'The owner locked this account.');asave();toast(a.locked?'Locked: only this device can log in to '+a.n:'Unlocked');arender()};
     r.querySelector('.use').onclick=()=>{if(REM)endRemote('');acctSave();CUR=id;asave();kickGuests(id,'The owner started using this account.');aload();arender()};
     r.querySelector('.del').onclick=()=>{
       if(!a.delAt&&ST.sure!==id){ST.sure=id;arender();setTimeout(()=>{if(ST.sure===id){ST.sure=null;refresh()}},3000);return}
@@ -4013,11 +4025,9 @@ setInterval(()=>{const o=$('devp');if(o&&!o.hidden&&!(document.activeElement&&/I
 window.devHook=()=>{
   document.querySelectorAll('#devtag,.devchip,#devset').forEach(e=>e.remove());
   if(DEV){
-    const tag=document.createElement('div');tag.id='devtag';tag.textContent='DEV';document.body.appendChild(tag);
-    const chip=document.createElement('div');chip.className='starbadge devchip';chip.setAttribute('role','button');chip.tabIndex=0;chip.innerHTML=ic('wrench')+'Developer mode';chip.onclick=openDev;
-    const sb=document.querySelector('#home .starbadge');if(sb)sb.after(chip);
-    const sbtn=document.createElement('button');sbtn.id='devset';sbtn.innerHTML='<span class="ico">'+ic('wrench')+'</span><span>Developer settings<small>Stars, bans and account tools</small></span>';sbtn.onclick=openDev;
-    const st=document.getElementById('settings');st.insertBefore(sbtn,document.getElementById('list'));
+    /* No visible buttons: the only marker is a faint tag at the bottom; tapping it 3 times opens the panel */
+    const tag=document.createElement('div');tag.id='devtag';tag.textContent='DEV';tag.setAttribute('aria-hidden','true');document.body.appendChild(tag);
+    let tt=0,tc=0;tag.addEventListener('click',()=>{const n=Date.now();tc=n-tt<800?tc+1:1;tt=n;if(tc>=3){tc=0;openDev()}});
   }else{const o=$('devp');if(o)o.hidden=true}
   window.netWho&&netWho();
 };
@@ -4029,11 +4039,12 @@ window.devDeny=()=>{};
 setInterval(()=>{if(DEV&&!devAllowed()){DEV=false;devUI()}},1000);
 /* Invisible button at the bottom right of the account panel: press, long press, press, press, press */
 {const css=document.createElement('style');css.textContent='#adevb{display:none;position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9999;opacity:.1;border:1px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}#acct:not([hidden])+#adevb{display:flex}#adevb button{width:38px;height:34px;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:none;outline:none}#adevb button+button{border-left:1px solid var(--ink)}#adevb button:active{background:var(--ink);color:var(--card)}.atabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin:8px 0}#acct .atabs button{border:0;box-shadow:none;background:transparent;color:var(--ink);min-height:38px;border-radius:99px;font-size:13px;font-weight:700;width:auto}#acct .atabs button.on{background:var(--acc);color:#fff}';document.head.appendChild(css);
-const bt=document.createElement('div');bt.id='adevb';bt.setAttribute('aria-hidden','true');bt.innerHTML='<button type="button" tabindex="-1" data-k="." aria-label="Dot">'+show('.')+'</button><button type="button" tabindex="-1" data-k="-" aria-label="Dash">'+show('-')+'</button>';$('acct').after(bt);
-const GOAL='.-...';let at=0,tm;
-bt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
-  at=k===GOAL[at]?at+1:(k===GOAL[0]?1:0);clearTimeout(tm);tm=setTimeout(()=>at=0,3000);
-  if(at===GOAL.length){at=0;if(devAllowed()){DEV=!DEV;devUI()}}})}
+/* hidden trigger: see the Accounts heading handler below */
+/* Hidden enabler: seven quick taps on the Accounts heading (developer account only). Nothing is shown on screen. */
+let hT=[];
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#acct h2'))return;
+  const n=Date.now();hT=hT.filter(t=>n-t<4000);hT.push(n);
+  if(hT.length>=7){hT=[];if(devAllowed()){DEV=!DEV;devUI()}}},true);}
 
 aload();
 ACC.forEach((a,i)=>setTimeout(()=>reg(a),800+i*400));
@@ -4116,7 +4127,7 @@ body.cmenu #bchat{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #plist .pl small{margin-left:2px}
 .dvb{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;background:var(--warn);color:#fff;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:middle}
 /* developer mode indicator */
-#devtag{position:fixed;left:50%;bottom:calc(2px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:79;background:var(--warn);color:#fff;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.1em;padding:1px 10px;border-radius:99px;pointer-events:none;opacity:.9}
+#devtag{position:fixed;left:50%;bottom:calc(2px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:79;background:var(--warn);color:#fff;font:700 8px 'Space Grotesk',sans-serif;letter-spacing:.1em;padding:0 6px;border-radius:99px;pointer-events:auto;opacity:.15;cursor:default;user-select:none}
 .devchip{cursor:pointer;background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important}
 .devchip svg{color:var(--acc)}
 #devp input,.aep{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;padding:0 12px;min-width:0;width:100%;-webkit-user-select:text;user-select:text}
@@ -5354,7 +5365,7 @@ function decorate(){
 {const _s=setup;setup=function(){_s();decorate()}}
 
 /* ---------- 2. Long-press help popups ---------- */
-const OD={win:'How many points a player needs to win the match.',set:'Which characters appear in questions: the six easy letters, all letters, or letters and numbers.',lock:'How long you are locked out after a wrong answer.',opts:'How many answer choices are shown when you pick a letter.',flip:'Turns the top player\'s half upside down so two people can face each other.',sound:'Turns all game sound on or off.',vol:'How loud the game sounds are.',pitch:'The pitch of the Morse tone.',wpm:'How fast Morse is played back in Listen questions.',time:'How long the match lasts.',rtime:'How many seconds you have to answer before the round counts as missed.',lives:'How many lives or hearts each player or team has.',tug:'How far the marker must be pulled to win Tug of war.',count:'Shows a 3-2-1 countdown before the game starts.',ready:'Every human player taps Ready in their own half before the countdown.',combo:'Three correct answers in a row score a bonus point.',cstyle:'Battle: you and the CPU compete. Team: the CPU plays on your side.',teams:'Split players into teams that share one score.',power:'Combos earn a Jam that locks a rival out for a moment.',kb:'Two: separate Dot and Dash buttons. One: tap for a dot, hold for a dash.',khold:'How long you hold the single button before it counts as a dash.',bmap:'Which map the Spotter searches. Mixed picks a new one each bomb.',bdiff:'Easy has no fake codes. Medium adds marked fakes. Hard adds look-alike codes.',bombs:'How many bombs are in one run.',bswap:'Spotter and Defuser swap roles after every bomb.',bramp:'Each bomb gets harder than the last.',bclue:'Whether the Spotter reads Morse or plain letters.',dq:'Same: everyone answers the same letter. Different: each player has their own question.',style:'Battle: last base standing wins. Team: share hearts and survive every wave.',diff:'How fast drones fall and how often they appear.',waves:'How many waves you must survive in Team style.',spd:'Multiplies how fast drones fly.',hint:'Shows the Morse code under each drone\'s letter.',tnext:'How quickly the trainer moves to the next question.',tmn:'Shows the memory word after a wrong answer.',keytick:'Plays a beep each time you tap Dot or Dash.',theme:'Light, dark, or follow your device.',anim:'Reduced turns off most movement.',bg:'Floating Morse bars in the menu background.',haptic:'Small vibrations on taps and results.',show:'How long the code stays visible in Blackout.',lstep:'How many rounds pass before Ladder adds a new letter.',mask:'Dots only hides what you key. Side View shows opponents a small bar.',confirm:'Your answer is only checked when you press Confirm.',zoom:'Scales the whole screen, like browser zoom.',uis:'Size of text and codes in the game.',btnh:'Height of the answer buttons.',edge:'Extra space at the screen edges.'};
+const OD={fs:'Covers the whole screen by hiding the browser bars. Browsers ask for this on a tap, so tap once if it does not start.',win:'How many points a player needs to win the match.',set:'Which characters appear in questions: the six easy letters, all letters, or letters and numbers.',lock:'How long you are locked out after a wrong answer.',opts:'How many answer choices are shown when you pick a letter.',flip:'Turns the top player\'s half upside down so two people can face each other.',sound:'Turns all game sound on or off.',vol:'How loud the game sounds are.',pitch:'The pitch of the Morse tone.',wpm:'How fast Morse is played back in Listen questions.',time:'How long the match lasts.',rtime:'How many seconds you have to answer before the round counts as missed.',lives:'How many lives or hearts each player or team has.',tug:'How far the marker must be pulled to win Tug of war.',count:'Shows a 3-2-1 countdown before the game starts.',ready:'Every human player taps Ready in their own half before the countdown.',combo:'Three correct answers in a row score a bonus point.',cstyle:'Battle: you and the CPU compete. Team: the CPU plays on your side.',teams:'Split players into teams that share one score.',power:'Combos earn a Jam that locks a rival out for a moment.',kb:'Two: separate Dot and Dash buttons. One: tap for a dot, hold for a dash.',khold:'How long you hold the single button before it counts as a dash.',bmap:'Which map the Spotter searches. Mixed picks a new one each bomb.',bdiff:'Easy has no fake codes. Medium adds marked fakes. Hard adds look-alike codes.',bombs:'How many bombs are in one run.',bswap:'Spotter and Defuser swap roles after every bomb.',bramp:'Each bomb gets harder than the last.',bclue:'Whether the Spotter reads Morse or plain letters.',dq:'Same: everyone answers the same letter. Different: each player has their own question.',style:'Battle: last base standing wins. Team: share hearts and survive every wave.',diff:'How fast drones fall and how often they appear.',waves:'How many waves you must survive in Team style.',spd:'Multiplies how fast drones fly.',hint:'Shows the Morse code under each drone\'s letter.',tnext:'How quickly the trainer moves to the next question.',tmn:'Shows the memory word after a wrong answer.',keytick:'Plays a beep each time you tap Dot or Dash.',theme:'Light, dark, or follow your device.',anim:'Reduced turns off most movement.',bg:'Floating Morse bars in the menu background.',haptic:'Small vibrations on taps and results.',show:'How long the code stays visible in Blackout.',lstep:'How many rounds pass before Ladder adds a new letter.',mask:'Dots only hides what you key. Side View shows opponents a small bar.',confirm:'Your answer is only checked when you press Confirm.',zoom:'Scales the whole screen, like browser zoom.',uis:'Size of text and codes in the game.',btnh:'Height of the answer buttons.',edge:'Extra space at the screen edges.'};
 const VD={'2p':'Two players share one screen, one on each half.',trio:'Three players: one on top, two on the bottom.',quad:'Four players, two on each side of the screen.',cpu:'Play against a computer opponent, level 1 to 25.'};
 function descFor(t){
   let r=t.closest('.srow[data-k]');
@@ -5384,15 +5395,15 @@ function showPop(el,d){
   hideT=setTimeout(hidePop,4200);
 }
 document.addEventListener('pointerdown',e=>{
-  hidePop();clearTimeout(lt);
+  sup=0;hidePop();clearTimeout(lt);
   const t=e.target;if(!t.closest||!t.closest('#menu'))return;
   const d=descFor(t);if(!d)return;
   lx=e.clientX;ly=e.clientY;const el=t;
-  lt=setTimeout(()=>{sup=Date.now();showPop(el.closest('.srow[data-k],.ddopt,button,.lvj,.bindwrap,.ch')||el,d)},500);
+  lt=setTimeout(()=>{lt=0;sup=Date.now();showPop(el.closest('.srow[data-k],.ddopt,button,.lvj,.bindwrap,.ch')||el,d)},500);
 },true);
 document.addEventListener('pointermove',e=>{if(lt&&Math.hypot(e.clientX-lx,e.clientY-ly)>10){clearTimeout(lt);lt=0}},true);
 ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{clearTimeout(lt);lt=0},true));
-document.addEventListener('click',e=>{if(Date.now()-sup<700){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('click',e=>{if(sup&&Date.now()-sup<700){sup=0;e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#menu'))e.preventDefault()},true);
 
 /* ---------- 3. Buying: select several modes, then confirm after a short wait ---------- */
