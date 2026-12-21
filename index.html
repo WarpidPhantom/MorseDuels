@@ -994,6 +994,32 @@ function catTabs(box,keys,mode,cb,skey){
   otabs(box,groups.map(g=>({n:g.n,build:b=>{const w=document.createElement('div');w.className='grpbody';addRows(w,g.k,mode,cb);b.appendChild(w)}})),
     ()=>Math.max(0,groups.findIndex(g=>g.n===OTS.cat[skey])),k=>{OTS.cat[skey]=groups[k].n},'sub');
 }
+/* Questions tab: "From [..] to [..]" pickers. Each list hides whatever the other one has selected. */
+const QL=['Morse','Sound','Letter'],QPAIR={'Letter>Morse':'key','Morse>Letter':'read','Sound>Letter':'listen'};
+const QIC={Morse:'radio',Sound:'volume',Letter:'type'};
+function qPair(){
+  const wrap=document.createElement('div');wrap.className='qpairbox';
+  let f=PREF.qf,t=PREF.qto;
+  const fromT=PREF.qt==='key'?['Letter','Morse']:PREF.qt==='read'?['Morse','Letter']:PREF.qt==='listen'?['Sound','Letter']:null;
+  const stOk=QL.includes(f)&&QL.includes(t)&&f!==t,stKey=QPAIR[f+'>'+t];
+  if(fromT&&!(stOk&&(!stKey||stKey===PREF.qt))){f=fromT[0];t=fromT[1]}
+  if(!QL.includes(f))f='Letter';if(!QL.includes(t)||t===f)t=QL.find(x=>x!==f&&x!=='Sound')||'Morse';
+  const mixed=PREF.qt==='mixed',ok=!!QPAIR[f+'>'+t];
+  const mk=(cls,mine,other)=>'<div class="srow qdd '+cls+'"><div class="dd sdd"><button type="button" class="ddbtn" aria-expanded="false"><span class="ico">'+ic(QIC[mine])+'</span><span class="ddt"><b>'+mine+'</b></span><span class="chev">'+ic('chev')+'</span></button><div class="ddwrap"><div class="ddin"><ul class="ddlist" role="listbox">'
+    +QL.filter(x=>x!==other).map(x=>'<li><button type="button" class="ddopt'+(x===mine?' sel':'')+'" role="option" data-v="'+x+'"><span class="ico">'+ic(QIC[x])+'</span><span class="ddt">'+x+'</span><span class="tick">'+ic('check')+'</span></button></li>').join('')
+    +'</ul></div></div></div></div>';
+  wrap.innerHTML='<div class="qpair">'+mk('qf',f,t)+'<span class="qto">to</span>'+mk('qt2',t,f)+'</div>'
+   +'<button type="button" class="qmix'+(mixed?' on':'')+'" aria-pressed="'+mixed+'"><span class="ico">'+ic('shuffle')+'</span>Mixed: a new type every round</button>'
+   +(!mixed&&!ok?'<p class="mhint">That pairing is not in the game yet, so the question type stays as it was.</p>':'');
+  const commit=()=>{PREF.qf=f;PREF.qto=t;const k=QPAIR[f+'>'+t];if(k&&PREF.qt!=='mixed')PREF.qt=k;savePref();setup()};
+  wrap.querySelectorAll('.qdd').forEach(row=>{
+    const dd=row.querySelector('.sdd'),btn=dd.querySelector('.ddbtn'),isF=row.classList.contains('qf');
+    btn.onclick=()=>{const was=dd.classList.contains('open');document.querySelectorAll('.sdd.open').forEach(x=>x.classList.remove('open'));dd.classList.toggle('open',!was);btn.setAttribute('aria-expanded',String(!was));sfx.tap()};
+    dd.querySelectorAll('.ddopt').forEach(o=>o.onclick=()=>{if(isF)f=o.dataset.v;else t=o.dataset.v;sfx.tap();commit()});
+  });
+  wrap.querySelector('.qmix').onclick=()=>{if(PREF.qt==='mixed')PREF.qt=QPAIR[f+'>'+t]||'key';else PREF.qt='mixed';PREF.qf=f;PREF.qto=t;savePref();sfx.tap();setup()};
+  return wrap;
+}
 function buildOpts(box,m,team,cb,qsep){
   box.innerHTML='';
   const keys=MODE_KEYS[m].filter(k=>(k!=='waves'||team)&&(!NS_K.includes(k)||m==='nospam'||mixList().includes('nospam')));
@@ -1012,7 +1038,7 @@ function buildOpts(box,m,team,cb,qsep){
     otabs(b,secs.map(sc=>({n:sc.n,build:bb=>catTabs(bb,sc.k,sc.mode,cb,m+':'+sc.mode)})),()=>OTS.gm,v=>{OTS.gm=v},'sub',null,true);
   }}];
   const hasQ=qsep&&(MODE_KEYS[m].some(k=>Q_K.includes(k))||(m==='combine'&&mixList().some(id=>(MODE_KEYS[id]||[]).some(k=>Q_K.includes(k)))));
-  if(hasQ)tabs.splice(1,0,{n:'Questions',build:b=>{const w=document.createElement('div');w.className='qset';b.appendChild(w);if(!buildQ(w,m,()=>sum()))w.remove()}});
+  if(hasQ)tabs.splice(1,0,{n:'Questions',build:b=>{b.appendChild(qPair());const w=document.createElement('div');w.className='qset';b.appendChild(w);if(!buildQ(w,m,()=>sum()))w.remove()}});
   if(ck.length)tabs.push({n:'Controls',build:row(ck,m)});
   if(pk.length)tabs.push({n:'Power Up',build:row(pk,m)});
   otabs(box,tabs,()=>OTS.top,v=>{OTS.top=v},'top',i=>{const o=box.closest('.opts'),tp=o&&o.querySelector('.tpanel');if(tp)tp.hidden=i!==0});
@@ -3857,6 +3883,8 @@ function serve(id,c){
     if(m.freq){frOnRequest(a,m.freq,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.accepted){frOnAccepted(a,m.accepted,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.gift){frOnGift(a,m.gift,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
+    if(m.gstat){frOnGStat(a,m.gstat,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
+    if(m.gcancel){frOnGCancel(a,m.gcancel,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.cancel){frOnCancel(a,m.cancel,out);setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(m.login&&!ok){
       if(!a.ph){bye({err:'This account has no password yet. Set one on its main device first.'});return}
@@ -3970,7 +3998,7 @@ function giveStars(link,amt){
   if(!l.startsWith('r:')){const a=ACC.find(x=>x.id===l);if(a){giveLocal(a,amt,me?me.n:'a friend');return a.n}addStars(amt);return 'you'}
   const name=l.slice(2);
   if(!me){addStars(amt);return 'you'}
-  me.sendq=me.sendq||[];me.sendq.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),to:name,amt,t:Date.now()});asave();
+  me.sendq=me.sendq||[];me.sendq.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),to:name,amt,t:Date.now(),kind:'win'});asave();
   setTimeout(frFlush,300);return name;
 }
 window.accBridge={own:l=>!l||l===CUR,giveStars,acctSave};
@@ -3978,17 +4006,59 @@ let FLB=0;
 setInterval(()=>{const m=frMe();if(m&&(m.sendq||[]).length)frFlush()},15000);
 async function frFlush(){
   const m=frMe();if(!m||FLB||!(m.sendq||[]).length)return;FLB=1;
+  const drop=(g,refund)=>{m.sendq=(m.sendq||[]).filter(x=>x.id!==g.id);if(refund&&g.kind==='gift')addStars(g.amt);asave();frRefresh()};
   try{for(const g of [...m.sendq]){
-    const r=await frSend(g.to,{gift:{id:g.id,from:m.n,amt:g.amt}});
-    if(r&&r.st==='ok'){m.sendq=(m.sendq||[]).filter(x=>x.id!==g.id);asave();frRefresh();toast('\u2605 '+g.amt+' delivered to '+g.to+'.')}
+    if(g.cx){
+      if(!g.dlv){drop(g,1);toast('\u2605 '+g.amt+' for '+g.to+' was cancelled and returned to you.');continue}
+      const r=await frSend(g.to,{gcancel:{id:g.id,from:m.n}});
+      if(r&&r.st==='ok'){drop(g,1);toast('\u2605 '+g.amt+' for '+g.to+' was cancelled and returned to you.')}
+      else if(r&&r.st==='claimed'){drop(g,0);toast(g.to+' had already claimed \u2605 '+g.amt+'.')}
+      continue}
+    if(!g.dlv){const r=await frSend(g.to,{gift:{id:g.id,from:m.n,amt:g.amt}});if(r&&r.st==='ok'){g.dlv=1;asave();frRefresh()}}
+    else{const r=await frSend(g.to,{gstat:{id:g.id}});
+      if(r&&r.st==='claimed'){drop(g,0);toast(g.to+' claimed your \u2605 '+g.amt+'.')}
+      else if(r&&(r.st==='declined'||r.st==='cancelled')){drop(g,1);toast(g.to+' declined \u2605 '+g.amt+'.'+(g.kind==='gift'?' It was returned to you.':''))}
+      else if(r&&r.st==='gone'){g.dlv=0;asave()}}
   }}finally{FLB=0}
 }
+/* Receiving side: gifts wait in Requests until the owner claims them. Nothing is added automatically. */
 function frOnGift(a,m,out){
-  const amt=Math.max(0,Math.min(50,m.amt|0)),id=String(m.id||'').slice(0,40),from=frClean(m.from);
-  a.gids=a.gids||[];
+  const amt=Math.max(0,Math.min(1000000,m.amt|0)),id=String(m.id||'').slice(0,40),from=frClean(m.from);
+  a.gids=a.gids||[];a.starin=a.starin||[];
   if(!id||!amt||a.gids.includes(id)){out({st:'ok'});return}
-  a.gids.push(id);if(a.gids.length>60)a.gids.shift();
-  giveLocal(a,amt,from||'a player');asave();toast((from||'A player')+' sent you \u2605 '+amt+'.');out({st:'ok'});
+  a.gids.push(id);if(a.gids.length>200)a.gids.shift();
+  a.starin.push({id,from:from||'a player',amt,t:Date.now()});asave();frRefresh();
+  toast((from||'A player')+' sent you \u2605 '+amt+'. Claim it in Requests.');out({st:'ok'});
+}
+function frOnGStat(a,m,out){const id=String(m.id||'').slice(0,40);out({st:(a.starin||[]).some(x=>x.id===id)?'pending':((a.sres||{})[id]||'gone')})}
+function frOnGCancel(a,m,out){
+  const id=String(m.id||'').slice(0,40);a.starin=a.starin||[];a.sres=a.sres||{};
+  const i=a.starin.findIndex(x=>x.id===id);
+  if(i>=0){a.starin.splice(i,1);a.sres[id]='cancelled';asave();frRefresh();out({st:'ok'});return}
+  out({st:a.sres[id]==='claimed'?'claimed':'ok'});
+}
+function frClaim(id){
+  const m=frMe();if(!m)return;const i=(m.starin||[]).findIndex(x=>x.id===id);if(i<0)return;
+  const g=m.starin.splice(i,1)[0];m.sres=m.sres||{};m.sres[id]='claimed';
+  addStars(g.amt);asave();frRender('You claimed \u2605 '+g.amt+' from '+g.from+'.');
+}
+function frStarDecline(id){
+  const m=frMe();if(!m)return;const i=(m.starin||[]).findIndex(x=>x.id===id);if(i<0)return;
+  m.starin.splice(i,1);m.sres=m.sres||{};m.sres[id]='declined';asave();frRender();
+}
+function frGiftSend(name,amtRaw){
+  const m=frMe();if(!m)return;name=frClean(name);const amt=parseInt(String(amtRaw).replace(/\D/g,''),10)||0;
+  if(!name)return frRender('Type an account name first.');
+  if(name.toLowerCase()===m.n.toLowerCase())return frRender("That's your own account name.");
+  if(amt<1)return frRender('Type how many Stars to send.');
+  if(amt>STARS)return frRender('You only have \u2605 '+STARS+'.');
+  addStars(-amt);
+  m.sendq=m.sendq||[];m.sendq.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),to:name,amt,t:Date.now(),kind:'gift'});asave();
+  frRender('\u2605 '+amt+' is waiting for '+name+'. You can cancel it until they claim it.');setTimeout(frFlush,300);
+}
+function frGiftCancel(id){
+  const m=frMe();if(!m)return;const g=(m.sendq||[]).find(x=>x.id===id);if(!g||g.kind!=='gift')return;
+  g.cx=1;asave();frRender('Cancelling…');frFlush();
 }
 setInterval(frFlush,10000);setTimeout(frFlush,4000);
 async function frAccept(i){
@@ -4000,7 +4070,7 @@ async function frAccept(i){
 function frDecline(i){const m=frMe();if(!m||!(m.inbox||[])[i])return;m.inbox.splice(i,1);asave();frRender()}
 function frRemove(i){const m=frMe();if(!m||!(m.fr||[])[i])return;m.fr.splice(i,1);asave();frRender()}
 function frRefresh(){const o=$('friends');if(o&&!o.hidden)frRender()}
-window.frTab=window.frTab||'friends';window.frSub=window.frSub||'in';window.frQ=window.frQ||'';
+window.frTab=window.frTab||'friends';window.frSub=window.frSub||'in';window.frKind=window.frKind||'fr';window.frQ=window.frQ||'';
 function frRender(msg){
   const o=$('friends');if(!o)return;const b=o.querySelector('.frbody'),hd=o.querySelector('.frsub');
   const m=frMe();
@@ -4017,18 +4087,32 @@ function frRender(msg){
     body='<div class="frsearchrow"><input id="frq" class="frin" placeholder="Search friends" value="'+frClean(window.frQ,24)+'" autocomplete="off" spellcheck="false"></div>'+
       (fr.length?fr.map((x,i)=>'<div class="frcard" data-name="'+frClean(x.n).toLowerCase()+'">'+av(x,true)+'<div class="frmeta"><b>'+frClean(x.n)+'</b><small>Friend</small></div><span class="frspace"></span><button class="frmini ghost" data-rm="'+i+'">Remove</button></div>').join(''):empty('No friends yet','Send a friend request from My Requests. Once they accept, they show up here.'));
   }else{
-    const sub=tabs([['in','Requests'+(inbox.length?' · '+inbox.length:'')],['out','My Requests'+(out.length+(m.sendq||[]).length?' · '+(out.length+(m.sendq||[]).length):'')]],frSub,'data-sub');
-    if(frSub==='in'){
+    const starin=m.starin||[],sq=m.sendq||[];
+    const sub=tabs([['in','Requests'+(inbox.length+starin.length?' · '+(inbox.length+starin.length):'')],['out','My Requests'+(out.length+sq.length?' · '+(out.length+sq.length):'')]],frSub,'data-sub');
+    const kind=tabs([['fr','Friend Request'+((frSub==='in'?inbox.length:out.length)?' · '+(frSub==='in'?inbox.length:out.length):'')],['star','Star Transaction'+((frSub==='in'?starin.length:sq.length)?' · '+(frSub==='in'?starin.length:sq.length):'')]],frKind,'data-kind');
+    if(frSub==='in'&&frKind==='fr'){
       desc='Players who want to be your friend. Accept to add them, or decline to ignore the request.';
-      body=sub+(inbox.length?inbox.map((x,i)=>'<div class="frcard">'+av(x,true)+'<div class="frmeta"><b>'+frClean(x.n)+'</b><small>Wants to be friends</small></div><span class="frspace"></span><div class="frbtns"><button class="frmini acc" data-acc="'+i+'">Accept</button><button class="frmini ghost" data-dec="'+i+'">Decline</button></div></div>').join(''):empty('No requests','When someone sends you a friend request, it appears here.'));
+      body=sub+kind+(inbox.length?inbox.map((x,i)=>'<div class="frcard">'+av(x,true)+'<div class="frmeta"><b>'+frClean(x.n)+'</b><small>Wants to be friends</small></div><span class="frspace"></span><div class="frbtns"><button class="frmini acc" data-acc="'+i+'">Accept</button><button class="frmini ghost" data-dec="'+i+'">Decline</button></div></div>').join(''):empty('No requests','When someone sends you a friend request, it appears here.'));
+    }else if(frSub==='in'){
+      desc='Stars other players sent you. Nothing is added until you claim it.';
+      body=sub+kind+note+(starin.length?starin.map(g=>'<div class="frcard">'+av({n:g.from,c:'#d99a1c'},true)+'<div class="frmeta"><b>\u2605 '+(g.amt|0)+' from '+frClean(g.from)+'</b><small>Waiting for you to claim</small></div><span class="frspace"></span><div class="frbtns"><button class="frmini acc" data-claim="'+g.id+'">Claim</button><button class="frmini ghost" data-sdec="'+g.id+'">Decline</button></div></div>').join(''):empty('No Star transactions','When someone sends you Stars, they wait here until you claim them.'));
+    }else if(frKind==='fr'){
+      desc='Send a request by account name. It waits here until they accept, or until you cancel it.';
+      body=sub+kind+'<div class="fradd"><input id="frnm" class="frin" placeholder="Their account name" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="frbtn frplus" id="frsend" aria-label="Send friend request">+</button></div>'+note+(out.length?out.map((n,i)=>'<div class="frcard">'+av({n,c:'#8794a8'},true)+'<div class="frmeta"><b>'+frClean(n)+'</b><small>Waiting for them to accept</small></div><span class="frspace"></span><button class="frmini ghost" data-cancel="'+i+'">Cancel</button></div>').join(''):empty('No waiting requests','Type an account name above and tap + to send one.'));
     }else{
-      desc='Send a request by account name. It waits here until they accept, or until you cancel it. Stars owed to bound accounts wait here too and cannot be cancelled.';
-      body=sub+'<div class="fradd"><input id="frnm" class="frin" placeholder="Their account name" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="frbtn frplus" id="frsend" aria-label="Send friend request">+</button></div>'+note+(out.length?out.map((n,i)=>'<div class="frcard">'+av({n,c:'#8794a8'},true)+'<div class="frmeta"><b>'+frClean(n)+'</b><small>Waiting for them to accept</small></div><span class="frspace"></span><button class="frmini ghost" data-cancel="'+i+'">Cancel</button></div>').join(''):'')+(m.sendq||[]).map(g=>'<div class="frcard">'+av({n:g.to,c:'#d99a1c'},true)+'<div class="frmeta"><b>\u2605 '+(g.amt|0)+' for '+frClean(g.to)+'</b><small>Sending when they are online. Cannot be cancelled</small></div></div>').join('')+(out.length||(m.sendq||[]).length?'':empty('No waiting requests','Type an account name above and tap + to send one.'));
+      desc='Send Stars by account name. They wait here until the other player claims them, and you can cancel until then. You have \u2605 '+STARS+'.';
+      body=sub+kind+'<div class="fradd stadd"><input id="stn" class="frin" placeholder="Their account name" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"><input id="sta" class="frin stamt" placeholder="Stars" inputmode="numeric" maxlength="7" autocomplete="off" aria-label="Stars to send"><button class="frbtn frplus" id="stsend" aria-label="Send Stars">+</button></div>'+note+(sq.length?sq.map(g=>'<div class="frcard">'+av({n:g.to,c:'#d99a1c'},true)+'<div class="frmeta"><b>\u2605 '+(g.amt|0)+' for '+frClean(g.to)+'</b><small>'+(g.kind!=='gift'?'Match reward. Cannot be cancelled':g.cx?'Cancelling\u2026':g.dlv?'Delivered. Waiting for them to claim':'Waiting for them to be online')+'</small></div><span class="frspace"></span>'+(g.kind==='gift'?'<button class="frmini ghost" data-scancel="'+g.id+'">Cancel</button>':'')+'</div>').join(''):empty('No Star transactions','Type a name and an amount above and tap + to send Stars.'));
     }
   }
-  b.innerHTML=tabs([['friends','Friends'+(fr.length?' · '+fr.length:'')],['requests','Requests'+(inbox.length?' · '+inbox.length:'')]],frTab,'data-tab')+'<p class="frdesc">'+desc+'</p><div class="frlist">'+body+'</div>';
+  b.innerHTML=tabs([['friends','Friends'+(fr.length?' · '+fr.length:'')],['requests','Requests'+(inbox.length+(m.starin||[]).length?' · '+(inbox.length+(m.starin||[]).length):'')]],frTab,'data-tab')+'<p class="frdesc">'+desc+'</p><div class="frlist">'+body+'</div>';
   b.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{frTab=x.dataset.tab;frRender()});
   b.querySelectorAll('[data-sub]').forEach(x=>x.onclick=()=>{frSub=x.dataset.sub;frRender()});
+  b.querySelectorAll('[data-kind]').forEach(x=>x.onclick=()=>{frKind=x.dataset.kind;frRender()});
+  b.querySelectorAll('[data-claim]').forEach(x=>x.onclick=()=>frClaim(x.dataset.claim));
+  b.querySelectorAll('[data-sdec]').forEach(x=>x.onclick=()=>frStarDecline(x.dataset.sdec));
+  b.querySelectorAll('[data-scancel]').forEach(x=>x.onclick=()=>frGiftCancel(x.dataset.scancel));
+  {const sn=b.querySelector('#stn'),sa=b.querySelector('#sta'),sb=b.querySelector('#stsend');
+   if(sn&&sa&&sb){const go=()=>frGiftSend(sn.value,sa.value);sb.onclick=go;[sn,sa].forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}});sa.oninput=()=>{sa.value=sa.value.replace(/\D/g,'')}}}
   const q=b.querySelector('#frq');
   if(q)q.oninput=()=>{window.frQ=q.value;const t=q.value.trim().toLowerCase();b.querySelectorAll('.frcard[data-name]').forEach(c=>{c.hidden=!!t&&!c.dataset.name.includes(t)})};
   const inp=b.querySelector('#frnm');
@@ -5672,7 +5756,7 @@ const say=t=>{let e=document.getElementById('atoast');if(!e){e=document.createEl
 /* ---------- 1. Player settings tabs: VS and Teams ---------- */
 let ptab='vs';
 function decorate(){
-  const box=$('#setup');if(!box||box.querySelector(':scope>.ptabs'))return;
+  const box=$('#setup');if(!box||box.querySelector(':scope>.pvs'))return;
   const can=TEAM_OK.includes(PREF.gm)&&!netCount()&&partList().length>0;
   if(!can)ptab='vs';
   const kids=[...box.children],vs=document.createElement('div');vs.className='pvs';kids.forEach(k=>vs.appendChild(k));
@@ -5687,11 +5771,10 @@ function decorate(){
     tm.querySelectorAll('.tpr').forEach(row=>{const i=+row.dataset.i,inp=row.querySelector('input'),em=row.querySelector('em');
       inp.oninput=()=>{const t=+inp.value-1;if(!trySetTeam(i,t)){const c=teamOfIdx(i,T);inp.value=c+1;inp.style.setProperty('--p',T>1?c/(T-1):0);em.textContent='Team '+(c+1);em.style.color=TC[c];return}inp.style.setProperty('--p',T>1?t/(T-1):0);em.textContent='Team '+(t+1);em.style.color=TC[t];sfx.tap()}});
   }else tm.innerHTML='<p class="tnone">Teams are not available for this mode.</p>';
-  const tabs=document.createElement('div');tabs.className='stabs ptabs';tabs.style.setProperty('--n',2);
-  tabs.innerHTML='<i class="ind" style="transform:translateX('+(ptab==='teams'?100:0)+'%)"></i><button data-p="vs" class="'+(ptab==='vs'?'on':'')+'">VS</button><button data-p="teams" class="'+(ptab==='teams'?'on':'')+'"'+(can?'':' disabled')+'>Teams</button>';
-  const show=()=>{vs.hidden=ptab!=='vs';tm.hidden=ptab!=='teams';tabs.querySelector('.ind').style.transform='translateX('+(ptab==='teams'?100:0)+'%)';tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===ptab))};
-  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.disabled)return;ptab=b.dataset.p;show()});
-  box.append(tabs,vs,tm);show();
+  /* no VS / Teams tabs: Teams sit inside the VS section */
+  tm.hidden=!can;const bw=vs.querySelector('.bindwrap');
+  if(bw)vs.insertBefore(tm,bw);else vs.appendChild(tm);
+  box.append(vs);
 }
 {const _s=setup;setup=function(){_s();decorate()}}
 
@@ -6393,4 +6476,36 @@ const hooked=new WeakSet();
 setInterval(()=>{panels().forEach(p=>{if(!hooked.has(p)){hooked.add(p);p.addEventListener('scroll',()=>shade(p),{passive:true})}shade(p)})},500);
 })();
 </script>
+<style id="starTxCss">#friends .frbody>*{flex:none}#friends .frlist,#friends .frcard{flex:none;overflow:visible}.stadd{display:flex;gap:8px}.stadd .frin{min-width:0;flex:1 1 auto}.stadd .stamt{flex:0 0 88px;width:88px}</style>
+<style id="qpairCss">
+.qpairbox{margin:0 0 12px}
+.qpair{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px}
+.qpair .qdd{flex:1 1 0;min-width:0;margin:0}
+.qpair .qto{flex:none;align-self:flex-start;line-height:46px;font-weight:700;color:var(--mute);font-size:14px}
+.qpair .ddbtn .ico svg,.qpair .ddopt .ico svg,.qmix .ico svg{width:18px;height:18px}
+.qpair .ddbtn .ico,.qpair .ddopt .ico{margin-right:8px}
+.qpair .sdd .ddin{clip-path:none!important;transition:none!important}
+.qpair .sdd .ddopt{animation:none!important;width:100%;transform:none!important}
+.qpair .sdd .ddlist{display:flex;flex-direction:column;gap:4px;overflow:visible!important;max-height:none!important}
+.qpair .sdd .ddwrap{width:100%}
+.qmix{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px 'Space Grotesk',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.qmix.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+</style>
+<style id="layoutFix">
+/* Question settings now live in the Questions tab, so the old Question block is gone and Players takes its space */
+#home>#setup{align-self:stretch}
+#home .otabs{box-sizing:border-box;max-width:100%}
+#home .otabs.top button{flex:1 1 0!important;min-width:0;padding:0 6px!important;font-size:clamp(11px,1.15vw,14px)!important;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:700px) and (max-width:999px){#menu #home:not([hidden]):not([data-tab=players]){grid-template-areas:"head head" "sum sum" "note note" "mode setup" "mode rules" "mode gset" "go go" "drop drop"}}
+@media(min-width:1000px){#menu #home:not([hidden]):not([data-tab=players]){grid-template-areas:"head head head" "sum sum sum" "note note note" "mode setup rules" "mode setup rules" "mode setup gset" "go go go" "drop drop drop"}}
+@media(min-width:1000px) and (max-height:560px){#menu #home:not([hidden]):not([data-tab=players]){grid-template-areas:"head head go" "note note note" "mode setup rules" "mode setup rules" "mode setup gset" "drop drop drop"}}
+@media(min-width:700px) and (max-width:999px) and (max-height:560px){#menu #home:not([hidden]):not([data-tab=players]){grid-template-areas:"head go" "note note" "mode setup" "mode rules" "mode gset" "drop drop"}}
+</style>
+<style id="playersFull">
+/* Players tab: the player settings take the whole middle of the screen */
+#menu #home[data-tab=players]:not([hidden]){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;grid-template-areas:"head" "sum" "setup" "go"!important;max-width:none!important;align-items:stretch!important}
+@media (min-width:860px){#menu #home[data-tab=players]:not([hidden]){grid-template-areas:"head" "sum" "setup" "go"!important}}
+#home[data-tab=players] #setup{grid-area:setup!important;width:100%!important;min-height:0!important;height:100%!important;max-height:none!important;align-self:stretch!important;overflow:auto!important}
+#home[data-tab=players]>*:not(#lhead):not(#lsum):not(#setup):not(#go):not(#ltabs):not(#tiles){display:none!important}
+</style>
 </body></html>
