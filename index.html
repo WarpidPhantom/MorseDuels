@@ -1201,6 +1201,23 @@ const MIXABLE=['race','timed','rush','survival','tug','sudden','streak','blitz',
 /* Defuse the bomb, Signal Storm and Morse word run their own game flow, so they cannot be mixed */
 const gm_=id=>G.mode===id||!!(G.mix&&G.mix.includes(id));
 const mixList=()=>(PREF.mix||[]).filter(id=>MIXABLE.includes(id)).slice(0,5);
+/* Which modes really work together. A pair listed here is blocked because one mode replaces, repeats or breaks the other when both run in one match. Every pair that is not listed was checked against the game loop and works. */
+const NOMIX=(()=>{
+  const m={},add=(a,b,why)=>{(m[a]=m[a]||{})[b]=why;(m[b]=m[b]||{})[a]=why};
+  MIXABLE.filter(x=>!['potato','blackout','nospam'].includes(x)).forEach(x=>add('potato',x,'Hot potato runs its own round loop'));
+  ['survival','sudden','blitz'].forEach(x=>add('tug',x,'a slip would not pull the marker back'));
+  add('tug','streak','a slip would not pull the marker back');
+  add('tug','timed','they decide the winner in two different ways');
+  ['survival','blitz','sudden'].forEach(x=>add('streak',x,'a slip would not reset the streak'));
+  ['golden','quick','steal','deuce'].forEach(x=>add('streak',x,'Streak sets the score itself, so bonus points are ignored'));
+  add('streak','timed','they decide the winner in two different ways');
+  add('survival','blitz','both take lives');add('survival','sudden','both knock players out on slips');add('blitz','sudden','both knock players out on slips');
+  add('rush','blitz','both run the round timer');
+  add('golden','quick','the speed bonus replaces golden points');
+  return m;
+})();
+const mixPair=(a,b)=>(NOMIX[a]&&NOMIX[a][b])||'';
+function mixBad(list){for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const w=mixPair(list[i],list[j]);if(w)return[list[i],list[j],w]}return null}
 let STARS=0;try{STARS=Math.max(0,parseInt(localStorage.getItem('duelStars'),10)||0)}catch(e){}
 let PAINTED=null;
 function paintStars(){const ch=PAINTED!==null&&PAINTED!==STARS;PAINTED=STARS;document.querySelectorAll('.starbal').forEach(e=>{e.textContent=STARS;if(ch){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}})}
@@ -2058,6 +2075,7 @@ function gateGo(j,x){
   if(teamsBad())why='Invalid teams: each team needs 1 to '+teamMax(teamCount(PREF.gm),partList().length)+' players';
   else if(id==='combine'&&has(id)&&mixList().length<2)why='Pick 2 to 5 modes to combine';
   else if(id==='combine'&&has(id)&&mixList().some(x=>!has(x)))why='Locked: '+mixList().filter(x=>!has(x)).map(x=>NAMES[x]).join(', ');
+  else if(id==='combine'&&has(id)&&mixBad(mixList()))why='These modes do not work together: '+mixBad(mixList()).slice(0,2).map(x=>NAMES[x]).join(' + ');
   else if(!has(id))why=STARS>=COST[id]?'Locked. Long press '+NAMES[id]+' to buy it':'Need '+(COST[id]-STARS)+' more stars';
   b.disabled=!!why;b.innerHTML=why||GOH}
 let GLOCK=false,BACK=null;
@@ -2092,7 +2110,7 @@ $('#fl').addEventListener('pointerdown',e=>{
 {const _su=setup;setup=function(){_su();gateGo()};const _ps=paintStars;paintStars=function(){_ps();decor()}}
 function buy(id){if(has(id))return true;if(STARS<COST[id])return false;OWN.push(id);try{localStorage.setItem('duelOwned',JSON.stringify(OWN))}catch(e){}addStars(-COST[id]);return true}
 decor();
-$('#go').onclick=()=>{if(!has(PREF.gm)||teamsBad())return;PREF.gm==='storm'?startStorm():PREF.gm==='bomb'?startBomb():start()};
+$('#go').onclick=()=>{if(!has(PREF.gm)||teamsBad()||(PREF.gm==='combine'&&mixBad(mixList())))return;PREF.gm==='storm'?startStorm():PREF.gm==='bomb'?startBomb():start()};
 (function(){const f=$('#fl'),c=['var(--a)','var(--b)','var(--acc)'];for(let n=0;n<18;n++){const e=document.createElement('i');e.style.cssText='left:'+Math.random()*100+'%;width:'+(Math.random()<.5?12:34)+'px;--fc:'+c[n%3]+';--d:'+(9+Math.random()*10)+'s;--dl:-'+Math.random()*14+'s;--r:'+(Math.random()*60-30)+'deg;--x:'+(Math.random()*120-60)+'px';f.appendChild(e)}})();
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
 $('#back').onclick=()=>{setPlayers(2);stormStop();$('#storm').hidden=true;cpuStop();document.body.classList.remove('cpu');clearTimeout(timer);clearTimeout(G.qt);clearTimeout(G.cd);clearInterval(tick);$('#cd').hidden=true;open=false;round++;$('#over').hidden=true;setup();page('home');$('#menu').hidden=false};
@@ -5910,9 +5928,58 @@ function openBuy(){
 }
 
 /* ---------- 4. Game mode categories ---------- */
-const MC=[['all','All'],['classic','Classic'],['survival','Survival'],['speed','Speed'],['coop','Co-op']];
+const MC=[['all','All'],['classic','Classic'],['survival','Survival'],['speed','Speed'],['coop','Co-op'],['combo','Combined']];
 const MAPC={race:'classic',timed:'classic',streak:'classic',deuce:'classic',golden:'classic',steal:'classic',survival:'survival',sudden:'survival',blitz:'survival',tug:'survival',rush:'speed',quick:'speed',potato:'speed',nospam:'classic',mword:'classic',blackout:'speed',ladder:'speed',bomb:'coop',storm:'coop'};
 let mcat='all';
+/* Combined tab: ready-made combos that were checked to work, plus the ones you made */
+const PRESETS=[
+ ['Blind Dash','Race the round timer while the code vanishes',['rush','blackout']],
+ ['Heist','Golden rounds that also steal points from your rival',['golden','steal']],
+ ['Comeback King','Golden, steal and adrenaline together',['golden','steal','deuce']],
+ ['Quick Peek','Fast answers pay more, but the code vanishes',['quick','blackout']],
+ ['Ladder Dash','A new letter every few rounds, against the clock',['ladder','rush']],
+ ['Beat the Bell','Most points when the clock ends, one slip and you are out',['timed','sudden']],
+ ['Blitz Clock','A shrinking round timer inside a match clock',['timed','blitz']],
+ ['Calm Rush','Round timer, and spamming locks you out',['rush','nospam']],
+ ['Blind Streak','Keep a streak, beat the timer, code vanishes',['streak','rush','blackout']],
+ ['Tug Dash','Tug of war with a round timer',['tug','rush']],
+ ['Hot Peek','Hot potato where the code vanishes',['potato','blackout']],
+ ['Climb to Survive','Survival that starts easy and adds a letter',['survival','ladder']]
+];
+const comboSame=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function savedCombos(){return Array.isArray(PREF.combos)?PREF.combos.filter(a=>Array.isArray(a)&&a.length>=2&&a.every(i=>MIXABLE.includes(i))&&!mixBad(a)):[]}
+function saveCombo(ids){const l=savedCombos().filter(a=>!comboSame(a,ids));l.unshift(ids.slice());PREF.combos=l.slice(0,12);savePref()}
+function pickCombo(ids){
+  const miss=ids.filter(i=>!has(i));
+  if(miss.length){sfx.bad();try{say('Buy '+miss.map(i=>NAMES[i]).join(', ')+' first: long press it in its tab')}catch(e){}return}
+  const bad=mixBad(ids);
+  if(bad){sfx.bad();try{say(NAMES[bad[0]]+' and '+NAMES[bad[1]]+' do not work together: '+bad[2])}catch(e){}return}
+  PREF.mix=ids.slice();PREF.gm='combine';savePref();exitSel();
+  dd('ddgm',GM,'gm','Game mode');decor();modeTabs();setup();paintMix();gateGo();sfx.tap();
+}
+let cpSig='';
+function comboPane(inn,tabs){
+  let pn=inn.querySelector(':scope>.combopane');
+  if(mcat!=='combo'){if(pn)pn.remove();cpSig='';return}
+  const mine=savedCombos(),cur=PREF.gm==='combine'?mixList():[];
+  const sig=[PREF.gm,cur.join(),JSON.stringify(mine),MIXABLE.map(i=>has(i)?1:0).join('')].join('|');
+  if(!pn){
+    pn=document.createElement('div');pn.className='combopane';tabs.after(pn);cpSig='';
+    pn.addEventListener('click',e=>{
+      const x=e.target.closest('.cpx');
+      if(x){e.stopPropagation();const l=savedCombos();l.splice(+x.dataset.del,1);PREF.combos=l;savePref();sfx.tap();return}
+      const c=e.target.closest('.cpcard');if(c)pickCombo(c.dataset.ids.split(','));
+    });
+  }
+  if(cpSig===sig)return;cpSig=sig;
+  const card=(name,desc,ids,del)=>{
+    const owned=ids.every(i=>has(i)),on=PREF.gm==='combine'&&comboSame(ids,cur),need=ids.filter(i=>!has(i)).map(i=>NAMES[i]).join(', ');
+    return '<div class="cpcard'+(on?' sel':'')+(owned?'':' lock')+'" data-ids="'+ids.join(',')+'" role="button" tabindex="0"><div class="cpt"><b>'+esc(name)+'</b>'+(del!==undefined?'<i class="cpx" data-del="'+del+'" aria-label="Remove this combo">\u00d7</i>':'')+'</div><div class="cpm">'+ids.map(i=>'<span>'+esc(NAMES[i])+'</span>').join('')+'</div>'+(desc?'<small>'+esc(desc)+'</small>':'')+'<em>'+(on?'Selected':owned?'Tap to use':'Locked \u00b7 needs '+esc(need))+'</em></div>';
+  };
+  pn.innerHTML='<p class="cphint">Ready-made combos use modes you own. To make your own, long press a mode in any other tab: modes that clash with it grey out.</p>'
+    +(mine.length?'<div class="cph">Yours</div>'+mine.map((ids,i)=>card(ids.map(x=>NAMES[x]).join(' + '),'',ids,i)).join(''):'')
+    +'<div class="cph">Ready-made</div>'+PRESETS.map(q=>card(q[0],q[1],q[2])).join('');
+}
 function modeTabs(){
   const inn=$('#ddgm .ddin');if(!inn)return;
   let b=inn.querySelector(':scope>.mctabs');
@@ -5923,6 +5990,7 @@ function modeTabs(){
     inn.prepend(b);
   }
   b.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.m===mcat));
+  comboPane(inn,b);
   $$('#ddgm .ddlist li').forEach(li=>{const o=li.querySelector('.ddopt');const id=o&&o.dataset.id;const h=id==='combine'||(mcat!=='all'&&MAPC[id]!==mcat);if(li.hidden!==h)li.hidden=h});
 }
 setInterval(()=>{
@@ -5936,7 +6004,7 @@ let selMode=null;const selSet=new Set();let lp=0,lpx=0,lpy=0,lpFired=0;
 const SELMAX=5;
 function paintMix(){
   const l=selMode==='combine'?[...selSet]:(PREF.gm==='combine'?mixList():[]);
-  $$('#ddgm .ddopt[data-id]').forEach(o=>{const k=l.indexOf(o.dataset.id);o.classList.toggle('mixsel',k>=0);o.classList.toggle('nomix',selMode==='combine'&&o.dataset.id!=='combine'&&!MIXABLE.includes(o.dataset.id));if(k>=0){if(o.dataset.mixn!=k+1)o.dataset.mixn=k+1}else if('mixn' in o.dataset)delete o.dataset.mixn});
+  $$('#ddgm .ddopt[data-id]').forEach(o=>{const k=l.indexOf(o.dataset.id);o.classList.toggle('mixsel',k>=0);o.classList.toggle('nomix',selMode==='combine'&&o.dataset.id!=='combine'&&(!MIXABLE.includes(o.dataset.id)||(!selSet.has(o.dataset.id)&&[...selSet].some(x=>mixPair(x,o.dataset.id)))));if(k>=0){if(o.dataset.mixn!=k+1)o.dataset.mixn=k+1}else if('mixn' in o.dataset)delete o.dataset.mixn});
 }
 function exitSel(){selMode=null;selSet.clear();cart.clear();const b=$('#ddgm .ddin>.selbar');if(b)b.remove();rewire();paintMix()}
 const FEE=30;
@@ -5952,16 +6020,16 @@ function selUI(){
   b.innerHTML='<span>'+n+' selected<small>'+hint+'</small></span><button class="cclr">Cancel</button><button class="cgo"'+(n<2||n>SELMAX||poor?' disabled':'')+'>Combine'+(fr?'':' \u00b7 \u2605\u00a0'+FEE)+'</button>';
   b.querySelector('.cclr').onclick=exitSel;
   b.querySelector('.cgo').onclick=()=>{
-    if(selSet.size<2||selSet.size>SELMAX)return;
+    if(selSet.size<2||selSet.size>SELMAX||mixBad([...selSet]))return;
     if(!comboFree()){if(STARS<FEE){sfx.bad();return}addStars(-FEE)}
-    PREF.mix=[...selSet];PREF.gm='combine';savePref();exitSel();
+    PREF.mix=[...selSet];PREF.gm='combine';saveCombo(PREF.mix);mcat='combo';savePref();exitSel();
     dd('ddgm',GM,'gm','Game mode');decor();modeTabs();setup();paintMix();gateGo();sfx.win();
   };
 }
 function enterSel(id){
   if(id==='combine')return;
   selSet.clear();cart.clear();
-  if(has(id)){if(!MIXABLE.includes(id)){sfx.bad();try{toast(NAMES[id]+' cannot be combined')}catch(err){}return}selMode='combine';selSet.add(id)}
+  if(has(id)){if(!MIXABLE.includes(id)){sfx.bad();try{say(NAMES[id]+' cannot be combined')}catch(err){}return}selMode='combine';selSet.add(id)}
   else if(COST[id]){selMode='buy';cart.add(id)}
   else return;
   sfx.tap();rewire();paintMix();selUI();
@@ -5996,7 +6064,8 @@ document.addEventListener('click',e=>{
   e.stopImmediatePropagation();e.preventDefault();
   const id=o.dataset.id;
   if(selMode==='combine'){
-    if(id==='combine'||!MIXABLE.includes(id)||!has(id)){sfx.bad();if(id!=='combine'&&!MIXABLE.includes(id)){try{toast(NAMES[id]+' cannot be combined')}catch(err){}}return}
+    if(id==='combine'||!MIXABLE.includes(id)||!has(id)){sfx.bad();if(id!=='combine'&&!MIXABLE.includes(id)){try{say(NAMES[id]+' cannot be combined')}catch(err){}}return}
+    if(!selSet.has(id)){const bad=[...selSet].map(x=>[x,mixPair(x,id)]).find(x=>x[1]);if(bad){sfx.bad();try{say(NAMES[id]+' does not work with '+NAMES[bad[0]]+': '+bad[1])}catch(err){}return}}
     if(selSet.has(id))selSet.delete(id);else if(selSet.size<SELMAX)selSet.add(id);else{sfx.bad();return}
     sfx.tap();if(!selSet.size){exitSel();return}paintMix();selUI();
   }else{
@@ -6331,6 +6400,18 @@ body[data-mode=potato] .rb{display:block}
 .cartbar{animation:none!important}
 #ddgm .ddlist li{animation:none!important}
 .selbar button[disabled]{opacity:.4}
+.combopane{display:flex;flex-direction:column;gap:8px;padding:2px 0 8px}
+.combopane .cphint{font-size:12px;color:var(--mute);margin:0 2px 2px;line-height:1.35}
+.combopane .cph{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:6px 2px 0}
+.cpcard{position:relative;display:flex;flex-direction:column;gap:5px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.cpcard.sel{outline:2px solid var(--acc);outline-offset:-2px;background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.cpcard.lock{opacity:.55}
+.cpcard .cpt{display:flex;align-items:center;justify-content:space-between;gap:8px}.cpcard .cpt b{font-size:15px}
+.cpcard .cpx{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:16px;flex:none}
+.cpcard .cpm{display:flex;flex-wrap:wrap;gap:5px}.cpcard .cpm span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--acc);color:#fff}
+.cpcard small{font-size:12px;color:var(--mute)}
+.cpcard em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc)}
+.cpcard.lock em{color:var(--warn)}
 </style>
 
 <style id="v8labels">
