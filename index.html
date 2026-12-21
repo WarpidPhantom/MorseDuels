@@ -1011,6 +1011,8 @@ function buildOpts(box,m,team,cb,qsep){
     }
     otabs(b,secs.map(sc=>({n:sc.n,build:bb=>catTabs(bb,sc.k,sc.mode,cb,m+':'+sc.mode)})),()=>OTS.gm,v=>{OTS.gm=v},'sub',null,true);
   }}];
+  const hasQ=qsep&&(MODE_KEYS[m].some(k=>Q_K.includes(k))||(m==='combine'&&mixList().some(id=>(MODE_KEYS[id]||[]).some(k=>Q_K.includes(k)))));
+  if(hasQ)tabs.splice(1,0,{n:'Questions',build:b=>{const w=document.createElement('div');w.className='qset';b.appendChild(w);if(!buildQ(w,m,()=>sum()))w.remove()}});
   if(ck.length)tabs.push({n:'Controls',build:row(ck,m)});
   if(pk.length)tabs.push({n:'Power Up',build:row(pk,m)});
   otabs(box,tabs,()=>OTS.top,v=>{OTS.top=v},'top',i=>{const o=box.closest('.opts'),tp=o&&o.querySelector('.tpanel');if(tp)tp.hidden=i!==0});
@@ -1468,7 +1470,7 @@ function linkRows(){
   const me=accs.find(x=>x.id===localStorage.getItem('duelAcct'));
   const lname=l=>!l?'':String(l).startsWith('r:')?String(l).slice(2):((accs.find(a=>a.id===l)||{}).n||'');
   const rows=idx.map(i=>{
-    const who=PREF.vs==='cpu'?'You':'Player '+(i+1);
+    const bn=clean(lname(PREF.links[i])),who=PREF.vs==='cpu'?'You':(bn||'Player '+(i+1));
     return '<div class="lkrow"><span class="lklab">'+who+'</span><input class="lkin" data-i="'+i+'" value="'+clean(PREF.lkd[i]||lname(PREF.links[i]))+'" placeholder="Type account name, press Enter" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Account name for '+who+'"></div>'}).join('');
   const sum=idx.map(i=>clean(lname(PREF.links[i]))).filter(Boolean).join(', ')||'Not bound';
   let friends='';
@@ -1891,7 +1893,7 @@ function perCpuRow(){
 function setup(){{const ni=netCount();if(ni&&((PREF.vs==='trio'&&ni<3)||(PREF.vs==='quad'&&ni<4)))PREF.vs='2p';if(!ni&&(PREF.vs==='trio'||PREF.vs==='quad')&&PREF.gm==='bomb')PREF.vs='2p'}
   const box=$('#setup'),m=PREF.gm,storm=m==='storm',bomb=m==='bomb',team=storm&&CFG.storm.style==='Team',cpu=PREF.vs==='cpu',nc=cpuN(),lvlShow=cpu||nc>0,cmax=cpuMaxFor(PREF.vs),special=bomb||(storm&&netCount()>0),wasOpen=!!document.querySelector('#tiles>.opts.open');document.querySelectorAll('#tiles>.opts').forEach(e=>e.remove());
   const meta=GM.find(x=>x[0]===m)||GM[0];
-  $('#ddqt').hidden=storm||bomb;const sliderShow=lvlShow&&botN()<=1;
+  $('#ddqt').hidden=true;const sliderShow=lvlShow&&botN()<=1;
   box.innerHTML=(function(){const ks=['2p','trio','quad','cpu'],ni=netCount(),nm=PREF.gm==='bomb',ix=Math.max(0,ks.indexOf(PREF.vs));return '<div class="vsrow"><span class="vslab">VS</span><div class="stabs" id="vs" style="--n:4"><i class="ind" style="transform:translateX('+ix*100+'%)"></i><button data-vs="2p" class="'+(ix===0?'on':'')+'">Duo</button><button data-vs="trio" class="'+(ix===1?'on':'')+'"'+(ni>=3||(!ni&&!nm)?'':' disabled title="'+(ni?'Needs 3 players in the lobby':'Not available in this mode')+'"')+'>Trio</button><button data-vs="quad" class="'+(ix===2?'on':'')+'"'+(ni>=4||(!ni&&!nm)?'':' disabled title="'+(ni?'Needs 4 players in the lobby':'Not available in this mode')+'"')+'>Quad</button><button data-vs="cpu" class="'+(ix===3?'on':'')+'">CPU</button></div></div>'})()
    +cpuRow(nc,cmax,special)+(sliderShow?'<div class="grpbody"><div class="srow"><div class="shead"><span>CPU level</span><em id="lvtxt"></em></div><div class="lvrow"><button id="lvdn" aria-label="Lower level">−</button><input type="range" id="lv" min="1" max="25" step="1" aria-label="CPU level from 1 to 25"><button id="lvup" aria-label="Higher level">+</button></div></div></div>':'')
    +perCpuRow()+linkRows()+'<div class="dd opts open"><button class="ddbtn" aria-expanded="true"><span class="ico">'+ic('sliders')+'</span><span class="ddt"><b>'+meta[1]+' options</b><small id="sum"></small></span><span class="chev">'+ic('chev')+'</span></button><div class="ddwrap"><div class="ddin"><div class="cats"></div></div></div></div>';
@@ -1902,15 +1904,16 @@ function setup(){{const ni=netCount();if(ni&&((PREF.vs==='trio'&&ni<3)||(PREF.vs
   {const tp=teamPanel();if(tp){d.querySelector('.ddin').insertAdjacentHTML('beforeend',tp);teamBind(d)}}
   {const tp2=d.querySelector('.tpanel');if(tp2)tp2.hidden=OTS.top!==0}
   document.querySelectorAll('#ddqt .qset').forEach(e=>e.remove());
-  if(qsep){const qs=document.createElement('div');qs.className='qset';$('#ddqt').appendChild(qs);if(!buildQ(qs,m,()=>sum()))qs.remove()}
+  $('#ddqt').hidden=true;
   sum();syncSet();
   box.querySelectorAll('[data-vs]').forEach(x=>x.onclick=()=>{if(PREF.vs===x.dataset.vs)return;PREF.vs=x.dataset.vs;savePref();setup()});
   box.querySelectorAll('[data-cn]').forEach(x=>x.onclick=()=>{PREF.cpus=+x.dataset.cn;savePref();setup()});
   box.querySelectorAll('[data-cs]').forEach(x=>x.onclick=()=>{PREF.cstyle=x.dataset.cs;savePref();setup()});
-  const bw=box.querySelector('.bindwrap');if(bw){const bb=bw.firstElementChild;bb.onclick=()=>{const o=!bw.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>{if(x!==bw)x.classList.remove('open')});bw.classList.toggle('open',o);bb.setAttribute('aria-expanded',String(o));sfx.tap()}}
+  /* Bind-to-account toggle is handled once in bindToggleInit() */
   box.querySelectorAll('.lkin').forEach(inp=>{const i=+inp.dataset.i;
     const sumEl=()=>box.querySelector('.bindwrap .ddbtn small');
     const refreshSum=()=>{const el=sumEl();if(!el)return;const accs=linkAccts(),ln=l=>!l?'':String(l).startsWith('r:')?String(l).slice(2):((accs.find(a=>a.id===l)||{}).n||'');
+      if(PREF.vs!=='cpu')box.querySelectorAll('.lkin').forEach(x=>{const lb=x.closest('.lkrow')&&x.closest('.lkrow').querySelector('.lklab');if(lb){const k=+x.dataset.i;lb.textContent=String(ln(PREF.links[k])||'').replace(/[<>"]/g,'')||'Player '+(k+1)}});
       const idx=[...box.querySelectorAll('.lkin')].map(x=>+x.dataset.i);el.textContent=idx.map(k=>ln(PREF.links[k])).filter(Boolean).join(', ')||'Not bound'};
     const apply=()=>{const raw=frClean(inp.value).trim(),t=raw.toLowerCase();
       if(!t){PREF.links[i]='';PREF.lkd[i]='';savePref();inp.value='';inp.classList.remove('bad');refreshSum();return}
@@ -3972,6 +3975,7 @@ function giveStars(link,amt){
 }
 window.accBridge={own:l=>!l||l===CUR,giveStars,acctSave};
 let FLB=0;
+setInterval(()=>{const m=frMe();if(m&&(m.sendq||[]).length)frFlush()},15000);
 async function frFlush(){
   const m=frMe();if(!m||FLB||!(m.sendq||[]).length)return;FLB=1;
   try{for(const g of [...m.sendq]){
@@ -6281,6 +6285,17 @@ button:disabled,[aria-disabled=true]{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <script>
+function bindToggleInit(){
+  if(window._bindInit)return;window._bindInit=true;
+  document.addEventListener('click',e=>{
+    const bb=e.target.closest&&e.target.closest('.bindwrap>.ddbtn');if(!bb)return;
+    e.stopImmediatePropagation();e.preventDefault();
+    const bw=bb.parentElement,o=!bw.classList.contains('open');
+    document.querySelectorAll('.dd.open').forEach(x=>{if(x!==bw)x.classList.remove('open')});
+    bw.classList.toggle('open',o);bb.setAttribute('aria-expanded',String(o));sfx.tap();
+  },true);
+}
+bindToggleInit();
 (()=>{
 /* Escape or a tap outside closes open setting dropdowns */
 const open=()=>[...document.querySelectorAll('.sdd.open,.bindwrap.open')].filter(x=>!x.matches('#ddgm,#ddqt'));
