@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Morse Duel</title>
 <meta name="claude:search" content="A Morse code duel game on one touchscreen, for two players facing each other or one player against a CPU with levels 1 to 25. Modes include race, timed, survival, tug of war, quick draw, steal, adrenaline, blackout, ladder, time attack and a Signal Storm drone-shooting mode, each with its own options. Has a two-phone duel over Wi-Fi or hotspot, a solo Morse trainer and an ultrasonic radio that sends and receives Morse as a 17,000 Hz tone. Modern, split-screen look. Every mode is free, you earn Stars to show off, and there is a three-player Defuse Trio mode with Blind, Deaf and Mute roles.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=block" rel="stylesheet">
 </head><body>
 
 
@@ -56,7 +56,7 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;overflow:hidden}
-body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--ink);font-family:'DotGothic16',system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;flex-direction:column}
 svg.ic{width:1.1em;height:1.1em;flex:none;display:block}
 
 /* Morse glyphs */
@@ -89,7 +89,7 @@ svg.ic{width:1.1em;height:1.1em;flex:none;display:block}
 .p.locked .keys{opacity:.35}
 .p.cooling .keys{opacity:.4}
 
-button{font:700 22px 'Space Grotesk',system-ui,sans-serif;height:min(10vh,76px);display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);touch-action:none;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,transparent);transition:transform .08s,box-shadow .08s}
+button{font:700 22px 'DotGothic16',system-ui,sans-serif;height:min(10vh,76px);display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);touch-action:none;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,transparent);transition:transform .08s,box-shadow .08s}
 button .m{font-size:22px;color:var(--c)}
 button.down{transform:translateY(4px);box-shadow:0 0 0 transparent}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -163,7 +163,7 @@ button.good .m,button.bad .m{color:#fff}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes slide{from{opacity:0;transform:translateX(var(--dir,24px))}}
 @keyframes pulse{50%{transform:scale(1.03)}}
-#fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}#fl i{pointer-events:auto}#fl i::before{content:'';position:absolute;inset:-16px}#home{pointer-events:none}#home>*:not(#fl){pointer-events:auto}#devb{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;z-index:80;background:#12a150;color:#fff;font:700 13px 'Space Grotesk',sans-serif;padding:6px 14px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:scin .4s both;pointer-events:none;white-space:nowrap}
+#fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}#fl i{pointer-events:auto}#fl i::before{content:'';position:absolute;inset:-16px}#home{pointer-events:none}#home>*:not(#fl){pointer-events:auto}#devb{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;z-index:80;background:#12a150;color:#fff;font:700 13px 'DotGothic16',sans-serif;padding:6px 14px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:scin .4s both;pointer-events:none;white-space:nowrap}
 #fl i{position:absolute;bottom:-40px;height:12px;border-radius:99px;background:var(--fc);opacity:0;animation:drift var(--d) linear infinite;animation-delay:var(--dl)}
 @keyframes drift{0%{transform:translate(0,0) rotate(var(--r));opacity:0}10%{opacity:.4}90%{opacity:.25}100%{transform:translate(var(--x),-115vh) rotate(calc(var(--r)*3));opacity:0}}
 .logo{position:relative}
@@ -252,7 +252,7 @@ body[data-mode=rush] .rb,body[data-mode=blitz] .rb,body[data-tm] .rb{display:blo
 .field .rp{position:absolute;top:10px;right:10px;z-index:7;font-size:13px;pointer-events:none}
 .field .rp span{font-size:14px;padding:1px 10px}
 .solved{position:absolute;top:10px;left:10px;z-index:7;display:flex;gap:4px;pointer-events:none}
-.solved i{width:26px;height:26px;border-radius:9px;font:700 13px 'Space Grotesk',sans-serif;font-style:normal;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#0e1a2b;border:2px solid #22304a;transition:.3s}
+.solved i{width:26px;height:26px;border-radius:9px;font:700 13px 'DotGothic16',sans-serif;font-style:normal;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#0e1a2b;border:2px solid #22304a;transition:.3s}
 .solved i svg{width:15px;height:15px}
 .solved i.ok{background:var(--ok);color:#fff;border-color:var(--ok);animation:pop .4s}
 .tag.done{border-color:var(--ok);box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 60%,#000)}
@@ -300,7 +300,7 @@ body[data-mode=rush] .rb,body[data-mode=blitz] .rb,body[data-tm] .rb{display:blo
 .brow{display:flex;gap:10px}
 .bfront{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding:18px 10px 10px;border-radius:16px;border:2px solid #0b0f19;background:linear-gradient(160deg,#3b4252,#1b2130);box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}
 .bfront::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(45deg,#f5c542 0 8px,#111 8px 16px)}
-.lcd{font:700 30px 'Space Grotesk',monospace;font-variant-numeric:tabular-nums;text-align:center;background:#102014;color:#6dff8a;text-shadow:0 0 8px #3f3;border-radius:8px;padding:2px 8px;letter-spacing:2px}
+.lcd{font:700 30px 'DotGothic16',monospace;font-variant-numeric:tabular-nums;text-align:center;background:#102014;color:#6dff8a;text-shadow:0 0 8px #3f3;border-radius:8px;padding:2px 8px;letter-spacing:2px}
 .lcd.low{color:#ff6b6b;text-shadow:0 0 8px #f33}
 .led{position:absolute;top:14px;right:10px;width:12px;height:12px;border-radius:50%;background:var(--bad);box-shadow:0 0 12px var(--bad);animation:led 1s steps(1) infinite}
 .led.fast{animation-duration:.25s}
@@ -526,7 +526,7 @@ body.cpu #p0 .spk{width:44px;height:44px}
 #bomb.boom .bp2{filter:none;opacity:.4}
 #boomtxt{text-shadow:none}
 #bomb,#bomb *,#brole *{touch-action:none}
-#train .tabs button[data-t=wood]{grid-column:1/-1}
+#train .tabs button[data-t=wood],#train .tabs button[data-t=level]{grid-column:span 2}
 #train .tabs.wt{grid-template-columns:repeat(3,1fr)}
 .wmeta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--mute)}
 .wmeta b{font-size:30px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -574,7 +574,7 @@ body.cpu #p0 .spk{width:44px;height:44px}
 #lhead .lsp{width:84px}
 #menu .stabs button:disabled{opacity:.38}
 .screen>h2{margin-bottom:2px}
-.fld{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 17px 'Space Grotesk',sans-serif;padding:0 14px;width:100%;-webkit-user-select:text;user-select:text;min-width:0}
+.fld{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 17px 'DotGothic16',sans-serif;padding:0 14px;width:100%;-webkit-user-select:text;user-select:text;min-width:0}
 .fld:disabled{opacity:.55}
 .flab{text-align:left;font-size:13px;font-weight:700;color:var(--mute);margin:4px 4px -6px}
 .codebox{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 18px}
@@ -614,8 +614,22 @@ body.cpu #p0 .spk{width:44px;height:44px}
 .hrow{display:flex;gap:8px}
 #menu .hrow button{min-height:40px;height:40px;font-size:14px;justify-content:center;box-shadow:none;border-radius:99px}
 </style>
+<style id="pixel">*,*::before,*::after{font-family:'DotGothic16',monospace!important;border-radius:0!important;letter-spacing:.02em!important}
+/* easier reading: heavier strokes, darker grey text, bigger small print */
+body,button,input,textarea,small,span,p,li,dd{font-weight:600}
+:root:not(#_),body:not(#_){--mute:color-mix(in srgb,var(--ink) 82%,var(--bg))!important}
+small,.tleg{font-size:14px!important}
+.gmr:not(#_#_#_#_#_#_#_#_#_#_#_#_),.gms b:not(#_#_#_#_#_#_#_#_#_#_#_#_){font-size:15px!important}
+.gmx .cathead:not(#_#_#_#_#_#_#_#_#_#_#_#_){display:block!important}
+.cathead{font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;padding:6px 4px 0}
+#lpop{pointer-events:auto!important}#lpop button{display:block;width:100%;height:36px;margin-top:8px;font-size:14px}
+:not(#_#_#_#_#_#_#_#_#_#_#_#_),:not(#_#_#_#_#_#_#_#_#_#_#_#_)::before,:not(#_#_#_#_#_#_#_#_#_#_#_#_)::after{border-radius:0!important}
+.in-load,.in-tag,.il{animation:none!important;opacity:1!important;transform:none!important}
+svg.px{shape-rendering:crispEdges;fill:currentColor!important;stroke:none!important}
+button,.tcard,.in-logo{box-shadow:4px 4px 0 rgba(0,0,0,.25)!important}
+button:active{box-shadow:none!important;translate:4px 4px}</style>
 <div id="intro" aria-label="Loading">
-<div class="in-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></div>
+<div class="in-logo"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1z"/></svg></div>
 <div class="in-title" id="intitle" aria-label="Morse Duel"></div>
 <div class="in-tag">Key it. Read it. Win it.</div>
 <div class="in-load"><div class="in-bar"><i id="inbar"></i></div><div class="in-row"><span id="inmsg">Tuning the radio…</span><b id="inpct">0%</b></div></div>
@@ -642,7 +656,7 @@ body.cpu #p0 .spk{width:44px;height:44px}
 <div id="cd" hidden><b><span></span></b><b><span></span></b></div>
 <div id="train" hidden><div class="tin">
 <div class="tbar"><button class="sm" id="tback"><span data-i="back"></span>Menu</button><div class="tstats"><span class="stat" id="tstreak"></span><span class="stat" id="tacc"></span></div></div>
-<div class="tabs" id="tabs" role="tablist"><button data-t="learn" role="tab">Learn</button><button data-t="key" role="tab">Key it</button><button data-t="read" role="tab">Read</button><button data-t="listen" role="tab">Listen</button><button data-t="wood" role="tab">Woodpecker</button></div>
+<div class="tabs" id="tabs" role="tablist"><button data-t="learn" role="tab">Learn</button><button data-t="key" role="tab">Key it</button><button data-t="read" role="tab">Read</button><button data-t="listen" role="tab">Listen</button><button data-t="wood" role="tab">Woodpecker</button><button data-t="level" role="tab">Level test</button></div>
 <div class="trow"><button class="sm" id="tset" aria-expanded="false"></button></div>
 <div class="grpbody" id="topts" hidden></div>
 <div id="tbody"></div>
@@ -693,7 +707,7 @@ body.cpu #p0 .spk{width:44px;height:44px}
 #menu .rbtn.stop{background:var(--bad);color:#fff;border-color:var(--bad)}
 #radio .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--ink)}
 #radio .lbl span{color:var(--mute);font-weight:500}
-#radio textarea{font:600 18px 'Space Grotesk',system-ui,sans-serif;width:100%;min-height:84px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:none;-webkit-user-select:text;user-select:text;text-transform:uppercase}
+#radio textarea{font:600 18px 'DotGothic16',system-ui,sans-serif;width:100%;min-height:84px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:none;-webkit-user-select:text;user-select:text;text-transform:uppercase}
 #radio input[type=range]{width:100%;accent-color:var(--acc);touch-action:pan-y}
 #radio .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px;font-size:20px;font-weight:700;letter-spacing:.04em;word-break:break-word;-webkit-user-select:text;user-select:text}
 #radio .box i{font-style:normal;color:var(--mute)}
@@ -825,7 +839,7 @@ const ALL=Object.keys(M).filter(x=>isNaN(x)),SETS={'Beginner (ETIANM)':[...'ETIA
 const OPT={fs:['Full screen',['Off','On']],win:['Points to win',[5,10,15,20]],set:['Characters',Object.keys(SETS)],lock:['Lockout seconds',[0.5,1.2,2,3]],opts:['Answer choices',[2,4,6]],flip:['Flip top player',['On','Off']],sound:['Sound',['On','Off']],vol:['Volume',['Low','Medium','High']],pitch:['Tone pitch (Hz)',[450,600,750]],wpm:['Listen speed (WPM)',[8,12,18,25]],
   time:['Match length (s)',[30,60,90,120]],rtime:['Round timer (s)',[3,5,8,12]],lives:['Lives (hearts)',[1,3,5]],tug:['Tug distance',[3,5,7]],count:['Start countdown',['Off','On']],ready:['Get ready panel',['Off','On']],combo:['Combo bonus',['Off','On']],cstyle:['CPU style',['Battle','Team']],teams:['Teams',[0,2,3]],power:['Power-ups',['Off','On']],
   aslash:['Waiting adds / (one button)',['Off','On']],kb:['Key buttons',['Two','One']],khold:['One button hold delay (ms)',[150,220,300,400,500]],bmap:['Map',['Random','Dark room','Sonar','Frozen glass']],bdiff:['Bomb difficulty',['Easy','Medium','Hard']],bombs:['Bombs per run',[1,3,5]],bswap:['Swap roles each bomb',['Off','On']],bramp:['Ramp up difficulty',['Off','On']],bclue:['Clue type',['Morse','Letter']],
-  dq:['Question per player',['Same','Different']],hall:['Replay needs everyone holding',['Off','On']],mwguide:['Underline guide',['Show','Hide']],mwrev:['Reveal solved letters',['On','Off']],mwprog:['Word progress',['Show','Hide']],mwgap:['Slow after / penalty (s)',['Off',1,2,3,5]],mwback:['Slow penalty: letters back',[0,1,2,3,4,5]],brev:['Reveal answer on skip',['Off','On']],style:['Style',['Battle','Team']],diff:['Difficulty',['Easy','Medium','Hard']],waves:['Waves (team)',[3,5,8]],spd:['Drone speed',[0.5,0.75,1,1.25,1.5,2]],hint:['Code on drones',['Off','On']],tnext:['Auto-advance',['Off','Fast','Normal','Slow']],tmn:['Mnemonic on mistakes',['Off','On']],keytick:['Key tones',['Off','On']],theme:['Theme',['Auto','Light','Dark']],anim:['Animations',['Full','Reduced']],bg:['Background motion',['Off','On']],haptic:['Haptics',['Off','On']],show:['Question reveal time',[250,500,750,1000,1500,2000,3000,4000,5000,7500,10000]],lstep:['New letter every (rounds)',[1,2,3,5]],mask:['Typing indicator',['Off','On','Side View']],confirm:['Confirm answer button',['Off','On']],zoom:['Screen zoom',['Auto',60,75,90,100,110,125,150,200]],uis:['Text and code size',[80,90,100,110,125,150]],btnh:['Button height',[70,85,100,115,130,150]],edge:['Edge space',[0,8,16,24,36]]};
+  dq:['Question per player',['Same','Different']],hall:['Replay needs everyone holding',['Off','On']],mwguide:['Underline guide',['Show','Hide']],mwrev:['Reveal solved letters',['On','Off']],mwprog:['Word progress',['Show','Hide']],mwkeep:['Keys after each word',['Clear','Keep']],mwslash:['Auto / after words',['Off','On']],mwgap:['Slow after / penalty (s)',['Off',1,2,3,5]],mwback:['Slow penalty: letters back',[0,1,2,3,4,5]],brev:['Reveal answer on skip',['Off','On']],style:['Style',['Battle','Team']],diff:['Difficulty',['Easy','Medium','Hard']],waves:['Waves (team)',[3,5,8]],spd:['Drone speed',[0.5,0.75,1,1.25,1.5,2]],hint:['Code on drones',['Off','On']],tnext:['Auto-advance',['Off','Fast','Normal','Slow']],tmn:['Mnemonic on mistakes',['Off','On']],keytick:['Key tones',['Off','On']],theme:['Theme',['Auto','Light','Dark']],anim:['Animations',['Full','Reduced']],bg:['Background motion',['Off','On']],haptic:['Haptics',['Off','On']],show:['Question reveal time',[250,500,750,1000,1500,2000,3000,4000,5000,7500,10000]],lstep:['New letter every (rounds)',[1,2,3,5]],mask:['Typing indicator',['Off','On','Side View']],confirm:['Confirm answer button',['Off','On']],zoom:['Screen zoom',['Auto',60,75,90,100,110,125,150,200]],uis:['Text and code size',[80,90,100,110,125,150]],btnh:['Button height',[70,85,100,115,130,150]],edge:['Edge space',[0,8,16,24,36]]};
 {const rng=(a,b,st)=>Array.from({length:(b-a)/st+1},(_,i)=>a+i*st);
   OPT.show=['Question reveal time (ms)',rng(40,10000,5),{min:40,max:10000,step:5}];
   OPT.hdel=['Hold to pass delay (ms)',rng(500,5000,100),{min:500,max:5000,step:100}];
@@ -859,7 +873,7 @@ OPT.sstyle=['Sentence style',['Unscramble','Copy']];OPT.slen=['Words per sentenc
   OPT.pchill=['Chill Times rarity',['Off','Common','Rare','Epic']];
   OPT.pload=['Loading rarity',['Off','Common','Rare','Epic']];
   OPT.pill=['Illusion rarity',['Off','Common','Rare','Epic']]}
-const S={aslash:'Off',fs:'Off',win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',ready:'Off',combo:'On',cstyle:'Battle',teams:0,power:'On',tnext:'Normal',pwin:0,pshrink:'Off',pevery:3,pdrop:1,ncool:2000,nmode:'Cooldown',nspd:300,nlock:2000,wpen:1,rpen:1,lheal:'Off',strikes:1,tpull:1,sgoal:'Auto',gevery:5,gmult:3,samt:1,kb:'Two',khold:220,hdel:2000,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',hall:'Off',mwguide:'Show',mwrev:'On',mwprog:'Show',mwgap:'Off',mwback:1,brev:'Off',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2000,lstep:2,mask:'Off',confirm:'Off',zoom:'Auto',uis:100,btnh:100,edge:0,ptime:10,pbonus:5,plives:3,wmin:3,wmax:5,wretry:1,sstyle:'Unscramble',slen:4,sback:'Word start',pdur:5,pjam:'Common',pinv:'Common',pchill:'Rare',pload:'Common',pill:'Rare'};
+const S={mwslash:'On',mwkeep:'Clear',aslash:'Off',fs:'Off',win:10,set:'All letters',lock:1.2,opts:4,flip:'On',sound:'On',vol:'Medium',pitch:600,wpm:12,time:60,rtime:5,lives:3,tug:5,count:'On',ready:'Off',combo:'On',cstyle:'Battle',teams:0,power:'On',tnext:'Normal',pwin:0,pshrink:'Off',pevery:3,pdrop:1,ncool:2000,nmode:'Cooldown',nspd:300,nlock:2000,wpen:1,rpen:1,lheal:'Off',strikes:1,tpull:1,sgoal:'Auto',gevery:5,gmult:3,samt:1,kb:'Two',khold:220,hdel:2000,bdiff:'Medium',bmap:'Random',bombs:3,bswap:'On',bramp:'On',bclue:'Morse',hall:'Off',mwguide:'Show',mwrev:'On',mwprog:'Show',mwgap:'Off',mwback:1,brev:'Off',dq:'Same',style:'Battle',diff:'Medium',waves:5,hint:'On',spd:1,tmn:'On',keytick:'On',theme:'Auto',anim:'Full',bg:'On',haptic:'On',show:2000,lstep:2,mask:'Off',confirm:'Off',zoom:'Auto',uis:100,btnh:100,edge:0,ptime:10,pbonus:5,plives:3,wmin:3,wmax:5,wretry:1,sstyle:'Unscramble',slen:4,sback:'Word start',pdur:5,pjam:'Common',pinv:'Common',pchill:'Rare',pload:'Common',pill:'Rare'};
 try{const v=JSON.parse(localStorage.getItem('duel'))||{};for(const k in OPT)if(OPT[k][1].includes(v[k]))S[k]=v[k]}catch(e){}
 try{if(!localStorage.getItem('duelZoomAuto')){localStorage.setItem('duelZoomAuto','1');for(const n of ['duel','duelUI']){const v=JSON.parse(localStorage.getItem(n));if(v&&v.zoom===100){v.zoom='Auto';localStorage.setItem(n,JSON.stringify(v))}}if(S.zoom===100)S.zoom='Auto'}}catch(e){}
 const UIK=['zoom','uis','btnh','edge','fs'];
@@ -882,7 +896,7 @@ const MODE_KEYS={
   blitz:['lives','rtime',...BASE],
   potato:['ptime','pbonus','plives','pwin','pshrink','pevery','pdrop',...BASE],
   nospam:['win','nmode','ncool','nspd','nlock',...BASE],mword:['win','wmin','wmax','wretry','mwguide','mwrev','mwprog','mwgap','mwback','aslash',...BASE],
-  sent:['win','sstyle','slen','sback','mwguide','mwrev','mwprog','mwgap','mwback','aslash',...BASE.filter(k=>k!=='set'&&k!=='opts')],
+  sent:['win','sstyle','slen','sback','mwguide','mwrev','mwprog','mwkeep','mwslash','mwgap','mwback','aslash',...BASE.filter(k=>k!=='set'&&k!=='opts')],
   bomb:['bmap','bdiff','bclue','bombs','bswap','bramp','lives','kb','khold','count'],
   storm:['style','diff','spd','lives','waves','set','hint','mask','count'],
   trainer:['set','opts','kb','khold','tnext','tmn']
@@ -977,12 +991,12 @@ function addRows(body,keys,mode,onSet){
   });
 }
 LBL.pwin={0:'Lives decide'};
-const CATS=[['Goal',[]],['Questions',['sstyle','slen','sback','set','opts','dq','bclue','hint','wmin','wmax','wretry','hall','mwguide','mwrev','mwprog','mwgap','mwback','brev','aslash']],['No Spam',['nmode','nspd','ncool','nlock']],['Extras',['lock','combo','power','pdur','pjam','pinv','pchill','pload','pill','count','ready','diff','spd','bdiff','bmap','bramp','bswap']]];
+const CATS=[['Goal',[]],['Questions',['sstyle','slen','sback','set','opts','dq','bclue','hint','wmin','wmax','wretry','hall','mwguide','mwrev','mwprog','mwkeep','mwgap','mwback','brev','aslash']],['No Spam',['nmode','nspd','ncool','nlock']],['Extras',['lock','combo','power','pdur','pjam','pinv','pchill','pload','pill','count','ready','diff','spd','bdiff','bmap','bramp','bswap']]];
 let catTab=0;
 /* mode options: one tab per category (Goal, Questions, ...), showing only the chosen category's rows */
 /* ---- Game mode settings: Gamemodes | Controls | Power Up, with a tab per picked mode and per category ---- */
 const OTS={top:0,gm:0,cat:{}};
-const CTRL_K=['kb','khold','hdel','confirm','mask'],NS_K=['ncool','nmode','nspd','nlock'],PW_K=['power','pdur','pjam','pinv','pchill','pload','pill'],Q_K=['sstyle','slen','sback','set','opts','dq','bclue','hint','wmin','wmax','wretry','hall','mwguide','mwrev','mwprog','mwgap','mwback','brev'];
+const CTRL_K=['kb','khold','hdel','confirm','mask'],NS_K=['ncool','nmode','nspd','nlock'],PW_K=['power','pdur','pjam','pinv','pchill','pload','pill'],Q_K=['sstyle','slen','sback','mwslash','set','opts','dq','bclue','hint','wmin','wmax','wretry','hall','mwkeep','mwguide','mwrev','mwprog','mwgap','mwback','brev'];
 function otabs(box,tabs,get,set,cls,on,force){
   if(tabs.length<2&&!force){if(tabs[0])tabs[0].build(box);on&&on(0);return}
   let i=Math.min(Math.max(get(),0),tabs.length-1);
@@ -1809,7 +1823,7 @@ function confirmAns(p){
   if(!p.typed)return;
   p.typed===M[p.L]?win(p):miss(p,'Wrong, try again');
 }
-function backspace(p){if(!open||p.lock)return;if(isW()){clearTimeout(p.sl);p.typed=p.typed.slice(0,-1);mwDraw(p);mwGap(p);return}if(!isKey(p.rt))return;p.typed=p.typed.slice(0,-1);q(p,'typed').innerHTML=p.typed?typedHTML(p):''}
+function backspace(p){if(!open||p.lock)return;if(isW()){clearTimeout(p.sl);p.typed=p.typed.slice(0,gm_('sent')&&p.typed===p.aw?-2:-1);p.aw='';mwDraw(p);mwGap(p);return}if(!isKey(p.rt))return;p.typed=p.typed.slice(0,-1);q(p,'typed').innerHTML=p.typed?typedHTML(p):''}
 function win(p){
   if(gm_('potato')){potatoWin(p);return}
   if(isW()){mwWin(p);return}
@@ -2069,11 +2083,18 @@ function mwLine(p){
 }
 function mwDraw(p){
   const l=q(p,'target').querySelector('.mwword');if(l)l.outerHTML=mwLine(p);
-  q(p,'typed').innerHTML=isKey(p.rt)&&p.typed?(isCpu(p)&&!CPU.show?tbarHTML(p.typed,true):typedHTML(gm_('sent')?sentTail(p):p)):'';
+  q(p,'typed').innerHTML=isKey(p.rt)&&p.typed?(isCpu(p)&&!CPU.show?tbarHTML(p.typed,true):typedHTML(gm_('sent')&&S.mwkeep!=='Keep'?sentTail(p):p)):'';
 }
 /* same player, but only the code of the word being keyed */
 function sentTail(p){const n=sentStart(p.L,mwDoneN(p)),t=p.typed.split('/').slice(n).join('/');return Object.assign(Object.create(p),{typed:t})}
 const mwGoal=p=>isKey(p.rt)?CODE(p.L):p.L;
+/* sentence builder: the / between two words adds itself */
+function sentGap(p){
+  if(!gm_('sent')||!isKey(p.rt)||S.mwslash==='Off')return false;
+  let n=0;const w=sentOf(p.L).words;
+  for(let i=0;i<w.length-1;i++){n+=w[i].length;if(p.typed===CODE(p.L.slice(0,n))){p.typed+='/';p.aw=p.typed;mwDraw(p);return true}}
+  return false;
+}
 /* penalty for stalling after a / (only the next letter's first tap stops the clock) */
 function mwGap(p){
   clearTimeout(p.gap);
@@ -2086,13 +2107,14 @@ function mwGap(p){
   },S.mwgap*1000);
 }
 function mwPress(p,v,b){
+  if(v==='/'&&gm_('sent')&&p.typed&&p.typed===p.aw)return; /* a / pressed out of habit after a word is ignored */
   clearTimeout(p.sl);clearTimeout(p.gap);
   const cf=S.confirm==='On'&&!isCpu(p),goal=mwGoal(p);
   if(!isCpu(p))v==='.'?sfx.dot():v==='-'?sfx.dash():sfx.tap();
-  if(cf){if(p.typed.length<(isKey(p.rt)?Math.max(80,goal.length+10):p.L.length)){p.typed+=v;mwDraw(p);mwAuto(p,v);mwGap(p)}return}
+  if(cf){if(p.typed.length<(isKey(p.rt)?Math.max(80,goal.length+10):p.L.length)){p.typed+=v;mwDraw(p);if(!sentGap(p)){mwAuto(p,v);mwGap(p)}}return}
   if(!goal.startsWith(p.typed+v)){mwMiss(p,isKey(p.rt)?'Wrong code':'Wrong letter',b);return}
   p.typed+=v;mwDraw(p);
-  if(p.typed===goal)mwWin(p);else{mwAuto(p,v);mwGap(p)}
+  if(p.typed===goal)mwWin(p);else if(!sentGap(p)){mwAuto(p,v);mwGap(p)}
 }
 /* one-button keyer: a pause ends the letter */
 function mwAuto(p,v){
@@ -2292,6 +2314,25 @@ function cpuStats(l){const t=(l-1)/24;return{think:4500*Math.pow(350/4500,t),sym
 const jit=()=>.8+Math.random()*.4;
 function cpuStop(){clearInterval(CPU.iv);CPU.iv=0;CPU.plan=null;CPU.jam=0;ALLP.forEach(p=>p.cp=null)}
 function cpuStart(){cpuStop();if(CPU.on){CPU.seen=0;CPU.iv=setInterval(cpuTick,40)}}
+/* No Spam: higher levels respect the limit, lower levels often mash */
+function cpuNoSpam(p,C,now){
+  if(!gm_('nospam'))return false;
+  const t=((p.lv||CPU.lvl)-1)/24,mash=()=>Math.random()<.7*Math.pow(1-t,1.5),slack=30+Math.random()*(1-t)*300;
+  if(S.nmode==='Detect'){
+    const min=S.nspd||300;
+    if(p.cdUntil>now)return true;
+    if(!p.lastPress)return false;
+    if(C.press!==p.lastPress){C.press=p.lastPress;C.spam=mash();C.go=p.lastPress+(C.spam?min*.6:min+slack)}
+    if(C.spam&&p.typed)C.plan.at=Math.min(C.plan.at,C.go); /* rushes the next tap and gets locked out */
+    return now<C.go;
+  }
+  if(!(p.cdUntil>now))return false;
+  if(C.cd!==p.cdUntil){C.cd=p.cdUntil;C.spam=mash();C.plan.at=Math.max(C.plan.at,p.cdUntil+slack);C.tap=now+120}
+  if(C.spam&&now>=C.tap){ /* visible mashing on a cooling keypad */
+    C.tap=now+180;const b=p.el.querySelector('.keys button');if(b){b.classList.add('down');setTimeout(()=>b.classList.remove('down'),80)}
+  }
+  return true;
+}
 function cpuOne(p){
   const C=p.cp||(p.cp={plan:null,jam:0,seen:0}),now=Date.now(),st=cpuStats(p.lv||CPU.lvl);
   if(open&&p.pw&&!p.lock){
@@ -2307,7 +2348,7 @@ function cpuOne(p){
     C.seen=p.qid;C.plan={q:p.qid,at:now+wait,wrong:Math.random()<st.err,slip:Math.random()*(isW()?mwGoal(p):M[p.L]).length|0};
   }
   const plan=C.plan;
-  if(now<plan.at)return;
+  if(cpuNoSpam(p,C,now)||now<plan.at)return;
   if(isW()){
     const goal=mwGoal(p),i=p.typed.length;let v=goal[i];
     if(plan.wrong&&i===plan.slip){plan.wrong=false;v=isKey(p.rt)?(v==='.'?'-':'.'):(v==='E'?'T':'E')}
@@ -2392,8 +2433,8 @@ function trender(){
   clearTimeout(T.tm);
   $('#tset').innerHTML=ic('sliders')+'Trainer options · '+lab('set',S.set);
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===T.tab));
-  $('.tstats').hidden=T.tab==='wood';clearInterval(WP.iv);WP.run=null;
-  tstats();T.tab==='learn'?learn():T.tab==='wood'?wood():newQ();
+  $('.tstats').hidden=T.tab==='wood'||T.tab==='level';clearInterval(WP.iv);WP.run=null;
+  tstats();T.tab==='learn'?learn():T.tab==='wood'?wood():T.tab==='level'?levelIntro():newQ();
 }
 function learn(){
   const list=pool();if(!list.includes(T.ch))T.ch=list[0];
@@ -2478,6 +2519,49 @@ function trainerOpts(){
 $('#tback').onclick=()=>{clearTimeout(T.tm);clearInterval(WP.iv);WP.run=null;TR.hidden=true;$('#menu').hidden=false;page('home')};
 TB.style.minHeight='0';
 document.querySelector('[data-trainer]').onclick=()=>{$('#menu').hidden=true;TR.hidden=false;useMode('trainer');T.streak=0;T.right=0;T.total=0;T.q=null;trainerOpts();trender()};
+
+/* ---- Level analysis: time 10 characters and compare with the CPU levels ---- */
+const LV={n:10};
+/* expected ms a CPU of level l needs for one code, mistakes included */
+const lvCpuTime=(l,len)=>{const st=cpuStats(l);return(st.think+len*st.sym)/(1-st.err)};
+function levelIntro(){
+  let last=0;try{last=+localStorage.getItem('duelLevel')||0}catch(e){}
+  TB.innerHTML='<div class="tcard"><div class="tsay">What CPU level are you?</div><div class="tleg">Key '+LV.n+' characters as fast and as accurately as you can. The timer runs while each one is on screen.</div>'+(last?'<div class="tmn">Last result: level '+last+'</div>':'')+'</div><div class="tact" style="margin-top:12px"><button class="sm" id="lvgo">'+ic('next')+'Start test</button></div>';
+  $('#lvgo').onclick=()=>{const list=pool();let bag=[];while(bag.length<LV.n)bag=bag.concat(shuffle([...list]));Object.assign(LV,{list:bag.slice(0,LV.n),i:0,time:0,len:0,bad:0,first:0});levelQ()};
+}
+function levelQ(){
+  const c=LV.list[LV.i];let typed='',missed=false,done=false;
+  TB.innerHTML='<div class="tcard" id="tcard"><div class="tleg">'+(LV.i+1)+' of '+LV.n+'</div><div class="tch">'+c+'</div><div class="typed" id="ttyped"></div></div><div class="tfb" id="tfb">Tap the dots and dashes</div>'
+    +(S.kb==='One'?'<div class="tans"><button class="one" data-q data-one>'+ONE+'</button></div>':'<div class="tans"><button data-q data-v=".">'+show('.')+'Dot</button><button data-q data-v="-">'+show('-')+'Dash</button></div>');
+  const t0=performance.now();
+  const press=v=>{
+    if(done||!$('#ttyped'))return;
+    v==='.'?sfx.dot():sfx.dash();typed+=v;$('#ttyped').innerHTML=show(typed);
+    if(typed===M[c]){
+      done=true;LV.time+=performance.now()-t0;LV.len+=M[c].length;if(!missed)LV.first++;
+      sfx.ok();LV.i++;T.tm=setTimeout(LV.i<LV.n?levelQ:levelResult,350);
+    }else if(!M[c].startsWith(typed)){
+      missed=true;LV.bad++;typed='';sfx.bad();vib([50,30,50]);fx($('#tcard'),'shake');$('#ttyped').innerHTML='';
+      fb('no','<span>'+ic('x')+'Not quite. Try again.</span>'+(S.tmn==='On'?'<span>Hint: <b>'+mnem(c)+'</b></span>':''));
+    }
+  };
+  TB.querySelectorAll('.tans button').forEach(b=>{
+    if(b.hasAttribute('data-one')){oneKey(b,press);return}
+    b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('down');press(b.dataset.v)});
+    ['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,()=>b.classList.remove('down')));
+  });
+}
+function levelResult(){
+  const avg=LV.time/LV.n,len=LV.len/LV.n;let lv=0;
+  for(let l=1;l<=25;l++)if(avg<=lvCpuTime(l,len))lv=l;
+  if(lv)try{localStorage.setItem('duelLevel',lv)}catch(e){}
+  const tip=!lv?'Practise in the Learn and Key tabs, then try again.':LV.first<8?'Fewer mistakes will raise your level fastest.':lv<25?'For level '+(lv+1)+', average under '+(lvCpuTime(lv+1,len)/1000).toFixed(1)+'s per character.':'You matched the top CPU.';
+  TB.innerHTML='<div class="tcard" id="tcard"><div class="tleg">Your CPU level</div><div class="tch">'+(lv||'&lt;1')+'</div><div class="tsay">'+(lv?BAND(lv):'Not at level 1 yet')+'</div><div class="tmn">'+(avg/1000).toFixed(1)+'s per character · '+LV.first+'/'+LV.n+' first try · '+LV.bad+' mistake'+(LV.bad===1?'':'s')+'</div><div class="tleg">'+tip+'</div></div>'
+   +'<div class="tact" style="margin-top:12px"><button class="sm" id="lvagain">Test again</button>'+(lv?'<button class="sm" id="lvuse">Set CPU to level '+lv+'</button>':'')+'</div>';
+  $('#lvagain').onclick=levelIntro;
+  if(lv)$('#lvuse').onclick=e=>{PREF.lvl=lv;savePref();e.currentTarget.textContent='CPU set to level '+lv};
+  fx($('#tcard'),'pop');
+}
 
 /* ---- Woodpecker cycles: same set, same order, faster each time ---- */
 const WP={type:'read',run:null,iv:0};
@@ -2724,7 +2808,7 @@ function mkField(){
   let fx0=W/2,fy0=H/2,lit=null,litAt=0,held=null,drag=null,sweep=0,prev=performance.now(),froze=0,queued=false;
 
   const disc=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,R2);g.fill()};
-  const text=(s,x,y,size,c)=>{g.fillStyle=c;g.font='700 '+size+"px 'Space Grotesk',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)};
+  const text=(s,x,y,size,c)=>{g.fillStyle=c;g.font='700 '+size+"px 'DotGothic16',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)};
   const star=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,d=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}g.closePath();g.fill()};
   const badge=(t,x,y)=>{disc(x,y,10,B.got[t.n-1]&&t.real?'#16a34a':t.n==='?'?'#c2410c':'#22304a');text(t.n,x,y+1,12,'#fff')};
   /* Morse drawn as shapes */
@@ -3445,7 +3529,7 @@ body.nj #bomb .bp2{--c:var(--a)}
 body #bchat{top:calc(52px + env(safe-area-inset-top,0px));bottom:auto;right:8px;width:min(340px,88vw);align-items:flex-end;z-index:70}
 #bchat .tg{display:flex;align-items:center;gap:6px;position:relative;height:40px;padding:0 14px;border-radius:99px;background:var(--acc);color:#fff;border:0;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #bchat .tg svg{width:18px;height:18px}
-#bchat .bd{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--bad);color:#fff;font:700 12px 'Space Grotesk',sans-serif;text-decoration:none;display:grid;place-items:center;padding:0 5px;animation:pulse .8s infinite}
+#bchat .bd{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--bad);color:#fff;font:700 12px 'DotGothic16',sans-serif;text-decoration:none;display:grid;place-items:center;padding:0 5px;animation:pulse .8s infinite}
 #bchat .cp{width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;max-height:62vh;animation:scin .25s both}
 #bchat .cp[hidden]{display:none}
 #bchat .ch{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 14px;background:color-mix(in srgb,var(--acc) 14%,var(--card));font-size:14px;color:var(--ink)}
@@ -3965,7 +4049,7 @@ el('nexit').onclick=()=>{if(!on())reset();el('net').hidden=true;el('menu').hidde
 #tbox svg{width:100%;display:block}
 .pnl{fill:var(--card);stroke:var(--line);stroke-width:3}
 .w .wa,.w .wb{fill:var(--c);transform-box:fill-box;transform-origin:center}.w .tm{fill:#8794a8}
-.w text{fill:var(--ink);font:700 16px 'Space Grotesk',sans-serif;text-anchor:middle}
+.w text{fill:var(--ink);font:700 16px 'DotGothic16',sans-serif;text-anchor:middle}
 .w:not(.cut) .wa{animation:wavy 2.6s ease-in-out infinite}
 .w.cut .wa{animation:cutL .55s forwards}.w.cut .wb{animation:cutR .55s forwards}
 .blind .pnl,.blind .w .wa,.blind .w .wb,.blind .w .tm{fill:none;stroke:#cfe3ff;stroke-width:2}
@@ -4014,7 +4098,7 @@ button{transition:transform .12s,box-shadow .12s,filter .2s}@media(hover:hover){
 .starbadge{animation:bob 2.4s ease-in-out infinite}
 .ddlist li{animation:scin .25s both}
 #vc{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:75;display:flex;flex-direction:column;gap:5px;pointer-events:none;align-items:flex-end}#vc[hidden]{display:none}
-.vcc{display:flex;align-items:center;gap:6px;background:rgba(15,22,36,.82);color:#fff;border-radius:99px;padding:3px 10px 3px 3px;font:700 12px 'Space Grotesk',sans-serif;animation:scin .3s both}
+.vcc{display:flex;align-items:center;gap:6px;background:rgba(15,22,36,.82);color:#fff;border-radius:99px;padding:3px 10px 3px 3px;font:700 12px 'DotGothic16',sans-serif;animation:scin .3s both}
 .vcc i,.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:700;font-size:13px;flex:none;transition:box-shadow .15s}
 .vcc.sp i{box-shadow:0 0 0 3px #23d160;animation:pulse .5s infinite}.vcc.mt span{text-decoration:line-through;opacity:.6}
 #menu #acctbtn{min-height:38px;align-self:center;padding:5px 16px 5px 6px;font-size:14px;justify-content:center;gap:8px}
@@ -4919,7 +5003,7 @@ body.cmenu #bchat{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #plist .pl small{margin-left:2px}
 .dvb{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;background:var(--warn);color:#fff;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:middle}
 /* developer mode indicator */
-#devtag{position:fixed;left:50%;bottom:calc(2px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:79;background:var(--warn);color:#fff;font:700 8px 'Space Grotesk',sans-serif;letter-spacing:.1em;padding:0 6px;border-radius:99px;pointer-events:auto;opacity:.15;cursor:default;user-select:none}
+#devtag{position:fixed;left:50%;bottom:calc(2px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:79;background:var(--warn);color:#fff;font:700 8px 'DotGothic16',sans-serif;letter-spacing:.1em;padding:0 6px;border-radius:99px;pointer-events:auto;opacity:.15;cursor:default;user-select:none}
 .devchip{cursor:pointer;background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important}
 .devchip svg{color:var(--acc)}
 #devp input,.aep{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;padding:0 12px;min-width:0;width:100%;-webkit-user-select:text;user-select:text}
@@ -4958,19 +5042,19 @@ const toast=t=>{if(document.getElementById('intro')){(window.IQ=window.IQ||[]).p
 (function(){
   const el=$('intro');if(!el)return;
   $('intitle').innerHTML='MORSE DUEL'.split('').map((ch,i)=>ch===' '?'<span class="isp"></span>':'<span class="il" style="--i:'+i+'"><b>'+ch+'</b>'+show(M[ch])+'</span>').join('');
-  let skip=false;el.addEventListener('pointerdown',()=>{skip=true});
-  const t0=performance.now(),MIN=3000;let pct=0,fin=false,fontsOk=false;
-  (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3500))]):Promise.resolve()).then(()=>{fontsOk=true});
-  const MS=[[0,'Tuning the radio…'],[28,'Loading fonts…'],[55,'Warming up the keys…'],[80,'Almost there…'],[100,'Ready!']];
-  (function loop(){
-    const ready=document.readyState==='complete'&&fontsOk;
-    let target=Math.min(100,(performance.now()-t0)/(skip?1:MIN)*100);
-    if(!ready)target=Math.min(target,88);
-    pct+=(target-pct)*.12+.05;if(pct>target)pct=target;
-    $('inbar').style.width=pct+'%';$('inpct').textContent=Math.floor(pct)+'%';
-    $('inmsg').textContent=MS.filter(m=>pct>=m[0]).pop()[1];
-    if(pct>=99.6&&!fin){fin=true;setTimeout(()=>{window.page('hub');el.classList.add('out');setTimeout(()=>{el.remove();const q=window.IQ||[];window.IQ=[];q.forEach(f=>{try{f()}catch(e){}})},1000)},450);return}
-    requestAnimationFrame(loop);
+  /* real loading: the bar moves only when a task has finished */
+  const limit=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]),frame=()=>new Promise(r=>requestAnimationFrame(r));
+  const set=(n,msg)=>{$('inbar').style.width=n+'%';$('inpct').textContent=Math.floor(n)+'%';$('inmsg').textContent=msg};
+  const tasks=[
+    ['Reading game files…',()=>new Promise(r=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',r,{once:true}):r())],
+    ['Loading fonts…',()=>document.fonts?limit(Promise.all([500,700].map(w=>document.fonts.load(w+' 16px "DotGothic16"'))),4000):0],
+    ['Drawing pixel icons…',async()=>{window.pixelate&&window.pixelate(document.body);await frame()}],
+    ['Loading online tools…',()=>new Promise(r=>{if(document.readyState==='complete')return r();addEventListener('load',r,{once:true});setTimeout(r,6000)})],
+  ];
+  (async()=>{
+    for(let i=0;i<tasks.length;i++){set(i/tasks.length*100,tasks[i][0]);await frame();try{await tasks[i][1]()}catch(e){}}
+    set(100,'Ready!');
+    setTimeout(()=>{window.page('hub');el.classList.add('out');setTimeout(()=>{el.remove();const q=window.IQ||[];window.IQ=[];q.forEach(f=>{try{f()}catch(e){}})},1000)},300);
   })();
 })();
 
@@ -5211,7 +5295,7 @@ segDraw();cUI();drawLobs();
 .tgl2 i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .2s}
 :is(#menu,#train) .srow button.tgl2.on{background:var(--acc)}
 .tgl2.on i{transform:translateX(22px)}
-.dsel{max-width:58%;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px 'Space Grotesk',sans-serif;padding:0 10px}
+.dsel{max-width:58%;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px 'DotGothic16',sans-serif;padding:0 10px}
 .srow[data-t=sw] .shead,.srow[data-t=dd] .shead{margin-bottom:2px}
 #menu .gdi{display:grid;place-items:center;color:#fff;border-radius:24px;aspect-ratio:1;box-shadow:0 7px 0 rgba(0,0,0,.22);transition:transform .1s,box-shadow .1s;flex:none}
 #menu .gdi svg{width:50%;height:50%}
@@ -5297,10 +5381,10 @@ body.npm #over button{width:min(210px,92%);height:38px;font-size:14px}
 #bchat .vnone{font-size:12px;color:var(--mute)}
 /* settings dropdown in the game's own style (replaces the native select) */
 .srow .sdd{margin-top:6px;width:100%}
-.srow .sdd .ddbtn{width:100%;height:44px;min-height:0;font:600 15px 'Space Grotesk',sans-serif;box-shadow:none;border-radius:14px;padding:0 14px;justify-content:space-between;background:var(--card);color:var(--ink);touch-action:manipulation}
+.srow .sdd .ddbtn{width:100%;height:44px;min-height:0;font:600 15px 'DotGothic16',sans-serif;box-shadow:none;border-radius:14px;padding:0 14px;justify-content:space-between;background:var(--card);color:var(--ink);touch-action:manipulation}
 .srow .sdd .ddbtn b{font-weight:700}
 .srow .sdd .ddlist{margin:6px 0 0;padding:6px;border-radius:16px}
-.srow .sdd .ddopt{width:100%;height:auto;min-height:44px;border:0;box-shadow:none;background:transparent;border-radius:12px;justify-content:space-between;font:600 15px 'Space Grotesk',sans-serif;color:var(--ink);padding:8px 12px;touch-action:manipulation}
+.srow .sdd .ddopt{width:100%;height:auto;min-height:44px;border:0;box-shadow:none;background:transparent;border-radius:12px;justify-content:space-between;font:600 15px 'DotGothic16',sans-serif;color:var(--ink);padding:8px 12px;touch-action:manipulation}
 .srow .sdd .ddopt .tick{opacity:0;color:var(--acc)}
 .srow .sdd .ddopt.sel{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .srow .sdd .ddopt.sel .tick{opacity:1}
@@ -5356,7 +5440,7 @@ body.npm .p{padding-left:calc(6px + var(--edge));padding-right:calc(6px + var(--
 #menu #tiles>#gsetbtn{width:var(--tile)}
 #menu #tiles>#gsetbtn>span:last-child{display:block;width:100%}
 #setup>.dd.opts:not(.open){width:var(--tile);align-self:flex-start}
-#ddgm .ddlist{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px}
+#ddgm .ddlist{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}
 #ddgm .ddlist li{display:block}
 #menu #ddgm .ddopt{flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:8px 1px 6px;gap:4px;min-height:78px;font-size:10.5px;line-height:1.15;position:relative}
 #menu #ddgm .ddopt .ico{width:32px;height:32px;border-radius:10px}
@@ -5476,7 +5560,7 @@ body.cpuside .p.cpuhalf .rb{display:none!important}
 .jpick{position:absolute;inset:0;margin:auto;width:min(86%,320px);height:max-content;z-index:30;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
 .jpick b{font-size:15px;color:var(--mute);text-align:center}
 .jpick button{height:auto;min-height:48px;padding:10px 14px;font-size:17px;box-shadow:none;color:#fff;background:var(--c);border:none}
-.lvsel{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;font:600 15px 'Space Grotesk',sans-serif}
+.lvsel{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;font:600 15px 'DotGothic16',sans-serif}
 .lvsel select{font:inherit;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 body.allcpu .keys,body.allcpu .pass,body.allcpu .pw{pointer-events:none;opacity:.85}
 body.allcpu .p{justify-content:center}
@@ -5497,7 +5581,7 @@ body.allcpu .p .target{order:0}body.allcpu .p .typed{order:1}body.allcpu .p .key
 .lkdd .chev{flex:none}
 .lkrow{display:grid;grid-template-columns:minmax(78px,36%) minmax(0,1fr);align-items:center;gap:10px;width:100%;min-width:0;padding:4px 0}
 .lklab{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;min-width:0}
-.lkin{width:100%;min-width:0;font:600 15px 'Space Grotesk',system-ui,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);-webkit-user-select:text;user-select:text;box-shadow:none;outline:none}
+.lkin{width:100%;min-width:0;font:600 15px 'DotGothic16',system-ui,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);-webkit-user-select:text;user-select:text;box-shadow:none;outline:none}
 .lkin:focus{border-color:var(--acc)}
 .lkin.bad{border-color:var(--bad);color:var(--bad)}
 .lkin::placeholder{color:var(--mute);opacity:.8}
@@ -5509,7 +5593,7 @@ body.allcpu .p .target{order:0}body.allcpu .p .typed{order:1}body.allcpu .p .key
 .frb{height:34px;border:0;box-shadow:none;background:transparent;padding:0 6px 0 12px;font-size:14px;border-radius:0;color:var(--ink);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frx{height:34px;width:34px;border:0;box-shadow:none;background:transparent;padding:0;font-size:18px;border-radius:0;color:var(--mute)}
 .fradd{display:flex;gap:8px;padding:0 12px}
-.frin{flex:1;min-width:0;font:600 14px 'Space Grotesk',system-ui,sans-serif;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);-webkit-user-select:text;user-select:text;outline:none}
+.frin{flex:1;min-width:0;font:600 14px 'DotGothic16',system-ui,sans-serif;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);-webkit-user-select:text;user-select:text;outline:none}
 .frin.bad{border-color:var(--bad)}
 .frbtn{height:38px;padding:0 14px;font-size:14px;border-radius:12px;box-shadow:none}
 .frsec .mhint{padding:0 12px;margin:0}
@@ -6160,8 +6244,9 @@ function decorate(){
 /* ---------- 2. Long-press help popups ---------- */
 const OD={wpen:'Points lost for a wrong answer.',rpen:'Points lost when the round timer runs out.',lheal:'Gain a life back every 3 correct answers in a row, up to your starting lives.',strikes:'How many slips before you are out.',tpull:'How far each right or wrong answer moves the marker.',sgoal:'Rounds to win in a row. Auto uses half of the points to win.',gevery:'Every this many questions is a golden one.',gmult:'Points a golden question is worth.',samt:'Points a right answer takes from your rival.',fs:'Covers the whole screen by hiding the browser bars. Browsers ask for this on a tap, so tap once if it does not start.',win:'How many points a player needs to win the match.',set:'Which characters appear in questions: the six easy letters, all letters, or letters and numbers.',lock:'How long you are locked out after a wrong answer.',opts:'How many answer choices are shown when you pick a letter.',flip:'Turns the top player\'s half upside down so two people can face each other.',sound:'Turns all game sound on or off.',vol:'How loud the game sounds are.',pitch:'The pitch of the Morse tone.',wpm:'How fast Morse is played back in Listen questions.',time:'How long the match lasts.',rtime:'How many seconds you have to answer before the round counts as missed.',lives:'How many lives or hearts each player or team has.',tug:'How far the marker must be pulled to win Tug of war.',count:'Shows a 3-2-1 countdown before the game starts.',ready:'Every human player taps Ready in their own half before the countdown.',combo:'Three correct answers in a row score a bonus point.',cstyle:'Battle: you and the CPU compete. Team: the CPU plays on your side.',teams:'Split players into teams that share one score.',power:'Combos earn one random power-up, held one at a time. Each rarity is set below.',ptime:'Seconds on the shared clock. Right answers keep the time left and add Bonus time.',pbonus:'Seconds added to the shared clock on every right answer.',plives:'Lives each player starts with. A potato that blows up costs one.',wmin:'Shortest word length, in letters.',wmax:'Longest word length, in letters.',sstyle:'Unscramble: the words are shuffled, key them in the right order. Copy: the sentence is given, key it as it is.',slen:'How many words each sentence has.',sback:'Where a slip sends you: the start of the current word, or of the whole sentence.',wretry:'How many letters a slip rewinds you.',pdur:'How long an active power-up lasts, in seconds.',pjam:'How often Jam is picked after a combo. Off removes it.',pinv:'How often Invert is picked after a combo. Off removes it.',pchill:'How often Chill Times is picked after a combo. Off removes it.',pload:'How often Loading is picked after a combo. Off removes it.',pill:'How often Illusion is picked after a combo. Off removes it.',kb:'Two: separate Dot and Dash buttons. One: tap for a dot, hold for a dash.',khold:'How long you hold the single button before it counts as a dash.',bmap:'Which map the Spotter searches. Mixed picks a new one each bomb.',bdiff:'Easy has no fake codes. Medium adds marked fakes. Hard adds look-alike codes.',bombs:'How many bombs are in one run.',bswap:'Spotter and Defuser swap roles after every bomb.',bramp:'Each bomb gets harder than the last.',bclue:'Whether the Spotter reads Morse or plain letters.',hall:'Listen questions: the sound replays only when every player holds their listen button.',mwguide:'Underline and highlight the letter you are on.',mwrev:'Show each letter once you have solved it.',mwprog:'Hide: no underline or highlight showing which letter you are on. Your typed code stays visible.',mwgap:'Waiting this long after a / costs a point.',mwback:'Letters you go back after waiting too long (you also lose 1 point).',brev:'Blackout: show the hidden answer when a question is skipped.',dq:'Same: everyone answers the same letter. Different: each player has their own question.',style:'Battle: last base standing wins. Team: share hearts and survive every wave.',diff:'How fast drones fall and how often they appear.',waves:'How many waves you must survive in Team style.',spd:'Multiplies how fast drones fly.',hint:'Shows the Morse code under each drone\'s letter.',tnext:'How quickly the trainer moves to the next question.',tmn:'Shows the memory word after a wrong answer.',keytick:'Plays a beep each time you tap Dot or Dash.',theme:'Light, dark, or follow your device.',anim:'Reduced turns off most movement.',bg:'Floating Morse bars in the menu background.',haptic:'Small vibrations on taps and results.',show:'How long the question is revealed before it hides in Blackout.',lstep:'How many rounds pass before Ladder adds a new letter.',mask:'Dots only hides what you key. Side View shows opponents a small bar.',confirm:'Your answer is only checked when you press Confirm.',zoom:'Scales the whole screen, like browser zoom.',uis:'Size of text and codes in the game.',btnh:'Height of the answer buttons.',edge:'Extra space at the screen edges.'};
 const VD={'2p':'Two players share one screen, one on each half.',trio:'Three players: one on top, two on the bottom.',quad:'Four players, two on each side of the screen.',cpu:'Play against a computer opponent, level 1 to 25.'};
+Object.entries({"mwkeep": "Keep leaves your dots and dashes on screen after each word.", "mwslash": "Adds the / between words for you in Sentence builder.", "hdel": "How long you hold before a pass counts.", "nmode": "Cooldown pauses keys after each press. Detect locks you out for tapping too fast.", "ncool": "How long keys pause after each press.", "nspd": "Taps closer together than this count as spam.", "nlock": "How long spamming locks you out.", "pjamr": "Whether Jam lasts for every round.", "pst_shield": "How many attacks a Shield blocks.", "pilsty": "What the Illusion looks like.", "pilstr": "How strong the Illusion is.", "pjam": "How often Jam is earned.", "pd_jam": "How long Jam lasts.", "pst_jam": "How strong Jam is.", "pinvert": "How often Invert is earned.", "pd_invert": "How long Invert lasts.", "pst_invert": "How strong Invert is.", "pchill": "How often Chill Times is earned.", "pd_chill": "How long Chill Times lasts.", "pst_chill": "How strong Chill Times is.", "pload": "How often Loading is earned.", "pd_load": "How long Loading lasts.", "pst_load": "How strong Loading is.", "pillu": "How often Illusion is earned.", "pd_illu": "How long Illusion lasts.", "pst_illu": "How strong Illusion is.", "pblur": "How often Blur is earned.", "pd_blur": "How long Blur lasts.", "pst_blur": "How strong Blur is.", "pmirror": "How often Mirror is earned.", "pd_mirror": "How long Mirror lasts.", "pst_mirror": "How strong Mirror is.", "ptiny": "How often Tiny is earned.", "pd_tiny": "How long Tiny lasts.", "pst_tiny": "How strong Tiny is.", "ptilt": "How often Tilt is earned.", "pd_tilt": "How long Tilt lasts.", "pst_tilt": "How strong Tilt is.", "pshield": "How often Shield is earned.", "pd_shield": "How long Shield lasts."}).forEach(([k,v])=>{OD[k]=OD[k]||v});
 function descFor(t){
-  let r=t.closest('.srow[data-k]');
+  let r=t.closest('.srow[data-k],.gmr[data-k]');
   if(r&&OPT[r.dataset.k])return[OPT[r.dataset.k][0],OD[r.dataset.k]||''];
   r=t.closest('#ddgm .ddopt[data-id]');if(r){const g=GM.find(x=>x[0]===r.dataset.id);if(g)return[g[1],g[2]+(COST[g[0]]&&!has(g[0])?' Costs '+COST[g[0]]+' Stars.':'')]}
   r=t.closest('#ddqt .ddopt[data-id]');if(r){const g=QT.find(x=>x[0]===r.dataset.id);if(g)return[g[1],g[2]]}
@@ -6180,19 +6265,21 @@ let pop=null,lt=0,lx=0,ly=0,sup=0,hideT=0;
 function hidePop(){clearTimeout(hideT);if(pop){pop.remove();pop=null}}
 function showPop(el,d){
   hidePop();pop=document.createElement('div');pop.id='lpop';pop.innerHTML='<b>'+esc(d[0])+'</b>'+esc(d[1]||'No extra details.');document.body.appendChild(pop);
-  const r=el.getBoundingClientRect(),pr=pop.getBoundingClientRect();
+  const id=el.matches('#ddgm .ddopt[data-id]')&&el.dataset.id;
+  if(id&&id!=='combine'&&has(id)&&MIXABLE.includes(id)){const c=document.createElement('button');c.type='button';c.textContent='Combine with others';c.onclick=()=>{hidePop();enterSel(id);selUI()};pop.appendChild(c)}
+  const r=el.getBoundingClientRect(),pr={width:pop.offsetWidth,height:pop.offsetHeight};
   let y=r.top-pr.height-8;if(y<8)y=Math.min(innerHeight-pr.height-8,r.bottom+8);
   const x=Math.max(8,Math.min(innerWidth-pr.width-8,r.left+r.width/2-pr.width/2));
   pop.style.left=x+'px';pop.style.top=y+'px';
   try{vib(25)}catch(e){}
-  hideT=setTimeout(hidePop,4200);
+  hideT=setTimeout(hidePop,6000);
 }
 document.addEventListener('pointerdown',e=>{
-  sup=0;hidePop();clearTimeout(lt);
+  sup=0;if(e.target.closest&&e.target.closest('#lpop'))return;hidePop();clearTimeout(lt);
   const t=e.target;if(!t.closest||!t.closest('#menu'))return;
   const d=descFor(t);if(!d)return;
   lx=e.clientX;ly=e.clientY;const el=t;
-  lt=setTimeout(()=>{lt=0;sup=Date.now();showPop(el.closest('.srow[data-k],.ddopt,button,.lvj,.bindwrap,.ch')||el,d)},500);
+  lt=setTimeout(()=>{lt=0;sup=Date.now();showPop(el.closest('.srow[data-k],.gmr,.ddopt,button,.lvj,.bindwrap,.ch')||el,d)},500);
 },true);
 document.addEventListener('pointermove',e=>{if(lt&&Math.hypot(e.clientX-lx,e.clientY-ly)>10){clearTimeout(lt);lt=0}},true);
 ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{clearTimeout(lt);lt=0},true));
@@ -6310,7 +6397,7 @@ function comboPane(inn,tabs){
     const owned=ids.every(i=>has(i)),on=PREF.gm==='combine'&&comboSame(ids,cur),need=ids.filter(i=>!has(i)).map(i=>NAMES[i]).join(', ');
     return '<div class="cpcard'+(on?' sel':'')+(owned?'':' lock')+'" data-ids="'+ids.join(',')+'" role="button" tabindex="0"><div class="cpt"><b>'+esc(name)+'</b>'+(del!==undefined?'<i class="cpx" data-del="'+del+'" aria-label="Remove this combo">\u00d7</i>':'')+'</div><div class="cpm">'+ids.map(i=>'<span>'+esc(NAMES[i])+'</span>').join('')+'</div>'+(desc?'<small>'+esc(desc)+'</small>':'')+'<em>'+(on?'Selected':owned?'Tap to use':'Locked \u00b7 needs '+esc(need))+'</em></div>';
   };
-  pn.innerHTML='<p class="cphint">Ready-made combos use modes you own. To make your own, long press a mode in any other tab: modes that clash with it grey out.</p>'
+  pn.innerHTML='<p class="cphint">Ready-made combos use modes you own. To make your own, long press a mode in any other tab and tap Combine: modes that clash with it grey out.</p>'
     +(mine.length?'<div class="cph">Yours</div>'+mine.map((ids,i)=>card(ids.map(x=>NAMES[x]).join(' + '),'',ids,i)).join(''):'')
     +'<div class="cph">Ready-made</div>'+PRESETS.map(q=>card(q[0],q[1],q[2])).join('');
 }
@@ -6384,7 +6471,7 @@ document.addEventListener('pointerdown',e=>{
   lp=setTimeout(()=>{
     lp=0;lpFired=Date.now();
     try{clearTimeout(lt);lt=0;hidePop()}catch(err){}
-    if(selMode){return}
+    if(selMode||has(id)){lt&&clearTimeout(lt);const d=!selMode&&descFor(o);if(d){sup=Date.now();showPop(o,d)}return}
     enterSel(id);
   },450);
 },true);
@@ -6843,7 +6930,7 @@ document.addEventListener('contextmenu',e=>{if(!/INPUT|TEXTAREA/.test(e.target.t
 <style id="v10local">
 /* ===== v10: Local panel mechanics ===== */
 #gsearch{position:sticky;top:-10px;z-index:4;display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:4px 0;background:var(--card)}
-#gsearch input{flex:1;min-width:0;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 40px 0 38px;font:600 15px 'Space Grotesk',system-ui,sans-serif}
+#gsearch input{flex:1;min-width:0;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 40px 0 38px;font:600 15px 'DotGothic16',system-ui,sans-serif}
 #gsearch .gs-w{position:relative;flex:1;display:flex;align-items:center}
 #gsearch .gs-i{position:absolute;left:12px;width:16px;height:16px;color:var(--mute);pointer-events:none}
 #gsearch .gs-x{position:absolute;right:4px;width:34px;height:34px;min-width:0;min-height:0;border-radius:50%;border:0;background:transparent;color:var(--mute);font-size:20px;line-height:1;display:none;padding:0;box-shadow:none}
@@ -6935,7 +7022,7 @@ setInterval(()=>{panels().forEach(p=>{if(!hooked.has(p)){hooked.add(p);p.addEven
 .qpair .sdd .ddopt{animation:none!important;width:100%;transform:none!important}
 .qpair .sdd .ddlist{display:flex;flex-direction:column;gap:4px;overflow:visible!important;max-height:none!important}
 .qpair .sdd .ddwrap{width:100%}
-.qmix{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px 'Space Grotesk',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.qmix{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px 'DotGothic16',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .qmix.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 </style>
 <style id="layoutFix">
@@ -6984,7 +7071,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #menu #nsq button,#menu #nsnav button{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;padding:6px 2px;box-shadow:none;font-size:12px;min-height:60px}
 #menu #nsq button small{margin:0;font-size:11px}
 #menu #nsq button.on{background:var(--acc);color:#fff}#menu #nsq button.on small{color:#fff}
-#nsnav{position:sticky;top:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:20px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#nsnav{position:sticky;top:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:20px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 #menu #nsnav button{border:0;min-height:48px;background:transparent}
 #menu #nsnav button.on{background:var(--acc);color:#fff}
 .nsh{font-size:13px;color:var(--mute);margin:6px 6px -4px}
@@ -7173,7 +7260,7 @@ buildOpts=function(box,m,team,cb,qsep){
   if(!names.includes(sec))sec=names[0];
   const put=(k,id,v)=>{if(CFG[id][k]===v)return;CFG[id][k]=v;saveM();sfx.tap();vib(6);cb&&cb(k);if(box.isConnected)draw()};
   function row([k,id]){
-    const [label,vals]=OPT[k],cur=CFG[id][k],r=el('gmr'),s=el('gms');r.appendChild(el('',label.replace(/ \((s|ms)\)$/,''),'span'));
+    const [label,vals]=OPT[k],cur=CFG[id][k],r=el('gmr'),s=el('gms');r.dataset.k=k;r.appendChild(el('',label.replace(/ \((s|ms)\)$/,''),'span'));
     const btn=(t,f,c,a)=>{const b=el(c,t,'button');b.type='button';if(a)b.setAttribute('aria-label',a);b.onclick=f;s.appendChild(b);return b};
     const name=v=>lab(k,v)+(typeof v==='number'&&!LBL[k]?(SUF[k]||''):'');
     if(vals.length===2&&vals.includes('On')){const on=cur==='On';btn(name(cur),()=>put(k,id,on?'Off':'On'),'gmsw'+(on?' on':''),label)}
@@ -7188,8 +7275,15 @@ buildOpts=function(box,m,team,cb,qsep){
     const list=all.filter(([k])=>which(k)===sec);
     if(sec==='Match'){const main=list.find(([k])=>PRE[k]);if(main){const [k,id]=main,p=el('gmpre');['Short','Normal','Long'].forEach((n,i)=>{const b=el(CFG[id][k]===PRE[k][i]?'on':'',n,'button');b.type='button';b.onclick=()=>put(k,id,PRE[k][i]);p.appendChild(b)});g.appendChild(p)}}
     if(sec==='Questions')g.appendChild(qPair());
+    const CAT=[['Goal and rounds',['win','time','rtime','lives','tug','sgoal','gevery','gmult','strikes','plives','pwin','ptime','pbonus','pshrink','pevery','pdrop','lstep','bombs','teams','style','waves']],
+      ['Difficulty',['diff','spd','bdiff','bmap','bramp','bswap','lock','hint']],['Scoring',['wpen','rpen','lheal','tpull','samt','combo']],
+      ['Questions',['set','opts','dq','show','brev','bclue','tnext','tmn']],['Words',['wmin','wmax','sstyle','slen','wretry','sback']],
+      ['Display',['mwguide','mwrev','mwprog','mwkeep','mask']],['Slash (/)',['mwslash','aslash','mwgap','mwback']],['No Spam',['nmode','nspd','ncool','nlock']],
+      ['Match start',['count','ready','hall']],['Buttons',['kb','khold','hdel','confirm']],['Power-up basics',['power','pdur']]];
+    const catOf=k=>{const i=CAT.findIndex(c=>c[1].includes(k));return i<0?CAT.length:i};
     const grouped=k=>sec==='Power-ups'&&PG.some(([,ks])=>ks.includes(k));
-    list.filter(([k])=>!grouped(k)).forEach(x=>g.appendChild(row(x)));
+    let lastCat=-1;
+    list.filter(([k])=>!grouped(k)).sort((a,b)=>catOf(a[0])-catOf(b[0])).forEach(x=>{const c=catOf(x[0]);if(c!==lastCat){lastCat=c;g.appendChild(el('cathead',CAT[c]?CAT[c][0]:'Other'))}g.appendChild(row(x))});
     if(sec==='Power-ups')PG.forEach(([n,ks])=>{
       const inner=list.filter(([k])=>ks.includes(k));if(!inner.length)return;
       const open=pgOpen.has(n),h=el('gmfold','<span>'+n+'</span><i>'+(open?'▾':'▸')+'</i>','button');h.type='button';h.setAttribute('aria-expanded',String(open));
@@ -7287,10 +7381,12 @@ for(const id in NEW){const [n,i,d]=NEW[id],k='p'+id;
  add('pst_invert','Invert strength',['Swap','+Move','+Flip'],'Swap');
  add('pst_chill','Chill Times strength',['Freeze','+Streak','+-1 pt'],'Freeze');
  add('pst_load','Loading strength',PT,'None');
- add('pst_blur','Blur strength',V,'Normal');
- add('pst_mirror','Mirror strength',['Question','+Keys','+Screen'],'Question');
- add('pst_tiny','Tiny strength',V,'Normal');
- add('pst_tilt','Tilt strength',V,'Normal');
+ add('pst_blur','Blur strength',V,'Strong');
+ add('pst_mirror','Mirror strength',['Question','+Keys','+Screen'],'+Keys');
+ add('pst_tiny','Tiny strength',V,'Strong');
+ add('pst_tilt','Tilt strength',V,'Strong');
+  /* one time: move saved strengths to the new Strong defaults */
+ try{if(!localStorage.getItem('duelStrong1')){for(const m in CFG){const c=CFG[m];for(const k of ['pst_blur','pst_tiny','pst_tilt'])if(c[k]==='Normal')c[k]='Strong';if(c.pst_mirror==='Question')c.pst_mirror='+Keys'}saveM();localStorage.setItem('duelStrong1','1')}}catch(e){}
  add('pst_shield','Shield blocks',[1,2,3],1);
  add('pilsty','Illusion style',['Score drop','Score zero','Scramble','Fake disconnect','Fake jam','Win screen','Both'],'Score drop');
  add('pilstr','Illusion strength',[1,2,3,5,10],1);
@@ -7537,4 +7633,37 @@ setup();gateGo();
 #storm.arena.duo #sbar{bottom:auto;top:calc(50% - 16px)}
 #storm.arena:not(.duo) #sinfo{max-width:calc(50vw - var(--R) - 12px);overflow:hidden;max-height:3.6em}
 </style>
+<script>
+/* redraw every 24x24 line icon on a 16x16 pixel grid */
+(function(){
+  const N=16,cache=new Map(),c=document.createElement('canvas');c.width=c.height=N;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  function draw(svg,fill){
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,N,N);g.setTransform(N/24,0,0,N/24,0,0);g.lineWidth=2;g.lineCap=g.lineJoin='round';
+    svg.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse').forEach(e=>{
+      const a=k=>+e.getAttribute(k)||0,t=e.tagName;let P=new Path2D();
+      if(t==='path')P=new Path2D(e.getAttribute('d'));
+      else if(t==='circle')P.arc(a('cx'),a('cy'),a('r'),0,7);
+      else if(t==='ellipse')P.ellipse(a('cx'),a('cy'),a('rx'),a('ry'),0,0,7);
+      else if(t==='rect')P.rect(a('x'),a('y'),a('width'),a('height'));
+      else if(t==='line'){P.moveTo(a('x1'),a('y1'));P.lineTo(a('x2'),a('y2'))}
+      else{P=new Path2D('M'+e.getAttribute('points')+(t==='polygon'?'Z':''))}
+      if(fill||e.getAttribute('fill')==='currentColor')g.fill(P);
+      g.stroke(P);
+    });
+    const d=g.getImageData(0,0,N,N).data;let out='';
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>100)out+='M'+x+' '+y+'h1v1h-1z';
+    return out;
+  }
+  function pix(svg){
+    if(svg.getAttribute('viewBox')!=='0 0 24 24')return;
+    const fill=svg.getAttribute('fill')==='currentColor',key=fill+svg.innerHTML;
+    let d=cache.get(key);if(d===undefined){d=draw(svg,fill);cache.set(key,d)}
+    svg.setAttribute('viewBox','0 0 16 16');svg.classList.add('px');svg.innerHTML='<path d="'+d+'"/>';
+  }
+  const scan=n=>{if(n.nodeType!==1)return;if(n.tagName==='svg')pix(n);else n.querySelectorAll('svg').forEach(pix)};
+  window.pixelate=scan;
+  new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(scan))).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
