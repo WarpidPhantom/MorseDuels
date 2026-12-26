@@ -2318,7 +2318,7 @@ function setup(){{const ni=netCount();if(ni&&((PREF.vs==='trio'&&ni<3)||(PREF.vs
     const sumEl=()=>box.querySelector('.bindwrap .ddbtn small');
     const refreshSum=()=>{const el=sumEl();if(!el)return;const accs=linkAccts(),ln=l=>!l?'':String(l).startsWith('r:')?String(l).slice(2):((accs.find(a=>a.id===l)||{}).n||'');
       if(PREF.vs!=='cpu')box.querySelectorAll('.lkin').forEach(x=>{const lb=x.closest('.lkrow')&&x.closest('.lkrow').querySelector('.lklab');if(lb){const k=+x.dataset.i;lb.textContent=String(ln(PREF.links[k])||'').replace(/[<>"]/g,'')||'Player '+(k+1)}});
-      const idx=[...box.querySelectorAll('.lkin')].map(x=>+x.dataset.i);el.textContent=idx.map(k=>ln(PREF.links[k])).filter(Boolean).join(', ')||'Not bound'};
+      const idx=[...box.querySelectorAll('.lkin')].map(x=>+x.dataset.i);el.textContent=idx.map(k=>ln(PREF.links[k])).filter(Boolean).join(', ')||'Not bound';paintNames()};
     const apply=()=>{const raw=frClean(inp.value).trim(),t=raw.toLowerCase();
       if(!t){PREF.links[i]='';PREF.lkd[i]='';savePref();inp.value='';inp.classList.remove('bad');refreshSum();return}
       const a=linkAccts().find(x=>String(x.n).toLowerCase()===t);
@@ -7045,16 +7045,18 @@ function bindToggleInit(){
     e.stopImmediatePropagation();e.preventDefault();
     const bw=bb.parentElement,o=!bw.classList.contains('open');
     document.querySelectorAll('.dd.open').forEach(x=>{if(x!==bw)x.classList.remove('open')});
-    bw.classList.toggle('open',o);bb.setAttribute('aria-expanded',String(o));sfx.tap();
+    bw.classList.toggle('open',o);bb.setAttribute('aria-expanded',String(o));window._bindOpen=o;sfx.tap();
+    if(o)setTimeout(()=>{if(bw.isConnected&&bw.classList.contains('open'))bw.scrollIntoView({block:'nearest',behavior:'smooth'})},450);
   },true);
 }
 bindToggleInit();
 (()=>{
 /* Escape or a tap outside closes open setting dropdowns */
 const open=()=>[...document.querySelectorAll('.sdd.open,.bindwrap.open')].filter(x=>!x.matches('#ddgm,#ddqt'));
-const close=(keep)=>open().forEach(x=>{if(keep&&x.contains(keep))return;x.classList.remove('open');const b=x.querySelector('.ddbtn');if(b)b.setAttribute('aria-expanded','false')});
+const close=(keep)=>open().forEach(x=>{if(keep&&x.contains(keep))return;x.classList.remove('open');if(x.matches('.bindwrap'))window._bindOpen=false;const b=x.querySelector('.ddbtn');if(b)b.setAttribute('aria-expanded','false')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open().length){const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur();close()}},true);
-document.addEventListener('pointerdown',e=>{const t=e.target;if(!open().length||!t.closest||t.closest('.sdd,.bindwrap'))return;close(t)},true);
+/* 'click', not 'pointerdown': a finger swipe to scroll must not close the dropdown */
+document.addEventListener('click',e=>{const t=e.target;if(!open().length||!t.closest||t.closest('.sdd,.bindwrap'))return;close(t)},true);
 /* Enter/Space on focused custom controls acts like a tap */
 document.addEventListener('keydown',e=>{const t=e.target;if(!t||t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='BUTTON')return;
   if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('[role=button],[role=switch],[role=option],.ticks span,summary')){e.preventDefault();t.click()}},true);
@@ -7623,6 +7625,10 @@ scores=function(){
 #menu .pslot:last-child{border-bottom:0}
 #menu .psrow{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;align-items:center}
 #menu .psrow>b{grid-column:1/3;font-size:13px}
+#menu .psstep>span{min-width:0;overflow:hidden}
+#menu .pwho{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;max-width:100%}
+#menu .pwho em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#menu .ppf{flex:none;width:20px;height:20px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff}
 #menu .psstep{display:flex;align-items:center;justify-content:space-between;min-width:0}
 #menu .psstep span{flex:1;min-width:0;text-align:center;font-weight:600;font-size:13px;white-space:nowrap}
 #menu .psstep button{flex:none;width:32px;min-width:0;height:32px;min-height:32px;padding:0;justify-content:center;border-radius:9px;box-shadow:none;font-size:17px}
@@ -7692,6 +7698,22 @@ function netSlots(){
   return PREF.nslots.map((v,i)=>i<netCount()?'conn':free&&['player','cpu'].includes(v)?v:'none');
 }
 const netLocals=()=>netCount()?netSlots().filter(v=>v==='player').length:0;
+/* player name with its picture (colour + initial) in the Players table */
+function paintNames(){
+  const t=document.querySelector('#setup .pstable');if(!t)return;
+  const esc=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+  const who=(n,c)=>'<span class="pwho" title="'+esc(n)+'">'+(c?'<i class="ppf" style="background:'+esc(c)+'">'+esc([...String(n)][0]||'?').toUpperCase()+'</i>':'')+'<em>'+esc(n)+'</em></span>';
+  const bound=seat=>{const l=String(PREF.links[seat]||'');if(!l)return null;const accs=linkAccts(),r=l.startsWith('r:'),n=r?l.slice(2):'';
+    const a=r?accs.find(v=>String(v.n).toLowerCase()===n.toLowerCase()):accs.find(v=>v.id===l);return a?who(a.n,a.c||'#8794a8'):r?who(n):null};
+  const net=netCount(),info=net&&window.netInfo&&netInfo(),k=net?netSlots():PREF.slots;
+  const me=info?(info.me>=0?info.me:info.host?0:1):-1,ppl=net&&window.netPpl?netPpl():[];
+  const binds=net||(PREF.gm!=='bomb'&&PREF.gm!=='storm'),map=net?[]:slotOrder().map;
+  t.querySelectorAll('.pslot').forEach(r=>{const i=+r.dataset.s,el=r.querySelector('.stype>span');if(!el)return;let h=null;
+    if(k[i]==='conn'){const p=i===me&&window.me?window.me():ppl[i];h=p?who(p.n,p.c||'#8794a8'):esc(i===me?'You':'Connected')}
+    else if(k[i]==='player'){const seat=net?2+[2,3].filter(j=>k[j]==='player').indexOf(i):map.indexOf(i);
+      h=(binds&&(!net||(info.host&&i>=2))&&bound(seat))||(net?'Local':'Player')}
+    if(h!==null)el.innerHTML=h});
+}
 function netTable(){
   const box=$('#setup'),info=window.netInfo&&netInfo();if(!box||!netCount())return;
   /* guests see the host's table, read-only; your own connected slot reads You */
@@ -7705,6 +7727,7 @@ function netTable(){
   const t=document.createElement('div');t.className='pstable';
   t.innerHTML=k.map((v,i)=>{const lv=PREF.nlv[i],c=v==='conn';return '<div class="pslot" data-s="'+i+'"><div class="psrow"><b>Player '+(i+1)+'</b>'+(c?'<div class="psstep stype" style="justify-content:center"><span>'+(i===me?'You':'Connected')+'</span></div>':step('stype',TN[v],!open||v==='none',!open||v==='cpu','type for player '+(i+1)))+step('steam','Team '+(PREF.slotTeam[i]+1),!teams||v==='none'||PREF.slotTeam[i]<=0,!teams||v==='none'||PREF.slotTeam[i]>=3,'team for player '+(i+1))+'</div>'+(v==='cpu'?'<div class="pslv"><button class="dn" aria-label="Lower CPU level"'+(!host||lv<=1?' disabled':'')+'>−</button><span>Level '+lv+' · '+BAND(lv)+'</span><button class="up" aria-label="Higher CPU level"'+(!host||lv>=25?' disabled':'')+'>+</button></div>':'')+'</div>'}).join('');
   root.prepend(t);
+  paintNames();
   if(host)netBind(box,root,k);
   const redo=()=>{savePref();sfx.tap();setup();gateGo()};
   t.querySelectorAll('.pslot').forEach(r=>{const i=+r.dataset.s,on=(q,f)=>{const b=r.querySelector(q);if(b)b.onclick=()=>{f();redo()}};
@@ -7715,7 +7738,7 @@ function netTable(){
 }
 /* Bind to account for Local players in an online lobby */
 function netBind(box,root,k){
-  const old=box.querySelector('.bindwrap'),open=old&&old.classList.contains('open');if(old)old.remove();
+  const old=box.querySelector('.bindwrap'),open=!!window._bindOpen;if(old)old.remove();
   const rows=[2,3].filter(i=>k[i]==='player');if(!rows.length)return;
   const clean=t=>String(t||'').replace(/[<>"&]/g,''),accs=linkAccts();
   const name=l=>!l?'':String(l).startsWith('r:')?String(l).slice(2):((accs.find(a=>a.id===l)||{}).n||'');
@@ -7727,7 +7750,7 @@ function netBind(box,root,k){
   root.appendChild(d);
   d.querySelectorAll('.lkin').forEach(x=>{x.onkeyup=e=>e.stopPropagation();x.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')x.blur()};
     x.onchange=()=>{const n=+x.dataset.i,raw=clean(x.value).trim(),a=accs.find(v=>String(v.n).toLowerCase()===raw.toLowerCase());
-      PREF.links[n]=!raw?'':a?a.id:'r:'+raw;PREF.lkd[n]=raw;savePref();d.querySelector('.ddbtn small').textContent=sum()}});
+      PREF.links[n]=!raw?'':a?a.id:'r:'+raw;PREF.lkd[n]=raw;savePref();d.querySelector('.ddbtn small').textContent=sum();paintNames()}});
 }
 window.netRedraw=()=>{try{setup()}catch(e){}};
 function slotTable(){
@@ -7739,6 +7762,7 @@ function slotTable(){
   const t=document.createElement('div');t.className='pstable';
   t.innerHTML=PREF.slots.map((k,i)=>{const lv=PREF.slotLv[i];return '<div class="pslot" data-s="'+i+'"><div class="psrow"><b>Player '+(i+1)+'</b>'+step('stype',TN[TY.indexOf(k)],k==='none',k==='cpu','type for player '+(i+1))+step('steam','Team '+(PREF.slotTeam[i]+1),!teams||k==='none'||PREF.slotTeam[i]<=0,!teams||k==='none'||PREF.slotTeam[i]>=3,'team for player '+(i+1))+'</div>'+(k==='cpu'?'<div class="pslv"><button class="dn" aria-label="Lower CPU level"'+(lv<=1?' disabled':'')+'>−</button><span>Level '+lv+' · '+BAND(lv)+'</span><button class="up" aria-label="Higher CPU level"'+(lv>=25?' disabled':'')+'>+</button></div>':'')+'</div>'}).join('');
   root.prepend(t);
+  paintNames();
   const redo=()=>{savePref();sfx.tap();setup();gateGo()};
   t.querySelectorAll('.pslot').forEach(r=>{const i=+r.dataset.s;
     [['.stype',d=>{PREF.slots[i]=TY[TY.indexOf(PREF.slots[i])+d]}],['.steam',d=>{PREF.slotTeam[i]+=d}]].forEach(([c,f])=>{r.querySelector(c+' .dn').onclick=()=>{f(-1);redo()};r.querySelector(c+' .up').onclick=()=>{f(1);redo()}});
