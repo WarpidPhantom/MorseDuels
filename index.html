@@ -1698,9 +1698,10 @@ function creditWin(w,ws){
   /* account state lives in the accounts script, so it is reached through window.accBridge */
   const AB=window.accBridge||{own:l=>!l,giveStars:()=>'you',acctSave:()=>{}};
   const own=l=>AB.own(l);
-  const bound=!netCount()?[0,1,2,3].filter(k=>k<ps.length&&!isCpu(ps[k])&&!own(PREF.links[k])):[];
+  /* online, only the Local players sharing the host's phone (seats 3 and 4) can be bound */
+  const bound=[0,1,2,3].filter(k=>(!netCount()||k>=2)&&k<ps.length&&!isCpu(ps[k])&&!own(PREF.links[k]));
   if(!bound.length){addStars(ws);return ws}
-  const wl=PREF.links[w];
+  const wl=netCount()&&w<2?'':PREF.links[w];
   if(!own(wl)){
     /* the bound account wins: only the Stars earned in this match go to it (queued in My Requests if it is offline). Nothing is taken from the Stars you already have. */
     if(ws<=0)return 0;
@@ -2479,9 +2480,9 @@ function gateGo(j,x){
   b.disabled=!!why;b.innerHTML=why||GOH}
 let GLOCK=false,BACK=null;
 const PERS=['sound','vol','pitch','flip','theme','anim','bg','haptic','keytick','kb','khold','tnext','tmn','show','lstep','wpm','zoom','uis','btnh','edge'];
-window.snapSync=()=>{const o={};for(const k in S)if(!PERS.includes(k))o[k]=S[k];return{gm:PREF.gm,qt:PREF.qt,cp:PREF.cpus,cs:PREF.cstyle,lv:PREF.lvl,S:o,C:CFG}};
+window.snapSync=()=>{const o={};for(const k in S)if(!PERS.includes(k))o[k]=S[k];return{gm:PREF.gm,qt:PREF.qt,cp:PREF.cpus,cs:PREF.cstyle,lv:PREF.lvl,lb:{ns:PREF.nslots,tm:PREF.slotTeam,lv:PREF.nlv},S:o,C:CFG}};
 function applySync(m){
-  Object.assign(S,m.S);for(const k in m.C)Object.assign(CFG[k]||(CFG[k]={}),m.C[k]);PREF.gm=m.gm;PREF.qt=m.qt;if('cp' in m){PREF.cpus=m.cp|0;PREF.cstyle=m.cs;PREF.lvl=m.lv|0||PREF.lvl}
+  Object.assign(S,m.S);for(const k in m.C)Object.assign(CFG[k]||(CFG[k]={}),m.C[k]);PREF.gm=m.gm;PREF.qt=m.qt;if(m.lb){if(m.lb.ns)PREF.nslots=[...m.lb.ns];if(m.lb.tm)PREF.slotTeam=[...m.lb.tm];if(m.lb.lv)PREF.nlv=[...m.lb.lv]}if('cp' in m){PREF.cpus=m.cp|0;PREF.cstyle=m.cs;PREF.lvl=m.lv|0||PREF.lvl}
   dd('ddgm',GM,'gm','Game mode');dd('ddqt',QT,'qt','Question type');decor();setup();apply();
 }
 function glock(on){
@@ -3987,7 +3988,7 @@ setInterval(()=>{
   const spot=bombLive&&B&&B.spot===(N.host?1:0);mp.hidden=!spot;
   if(!spot&&mk){mk='';mdraw()}
 },300);
-window.netInfo=()=>({on:on(),host:!!(N&&N.host),n:on()?((N.ppl&&N.ppl.length)||2):0});window.netBroadcast=m=>{send(m);sendX(m)};
+window.netInfo=()=>({on:on(),host:!!(N&&N.host),me:N&&N.ppl&&N.peer?N.ppl.findIndex(x=>x.id===N.peer.id):-1,n:on()?((N.ppl&&N.ppl.length)||2):0});window.netBroadcast=m=>{send(m);sendX(m)};
 window.netPpl=()=>on()&&N.ppl?N.ppl.slice():[];window.netKick=id=>kick(id);
 window.netWho=()=>{if(!on())return;const w=window.me();send({own:ownList(),who:w});sendX({own:ownList(),who:w});if(N.host&&!N.gm)lobby()};
 setInterval(()=>{if(!on()||!N.host)return;const j=JSON.stringify(snapSync());if(j===N.sj)return;N.sj=j;const m={sync:JSON.parse(j)};send(m);sendX(m)},500);
@@ -4000,7 +4001,7 @@ function got(m,src){
   if(m.lob){note.textContent='Players connected: '+m.lob+'/3. Waiting for the host.';return}
   if(m.sync){applySync(m.sync);return}
   if(m.hb)return;
-  if(m.ppl){ppls(m.ppl);plist();applyCols();vcPeers(m.ppl,N.peer);return}
+  if(m.ppl){ppls(m.ppl);plist();applyCols();vcPeers(m.ppl,N.peer);window.netRedraw&&netRedraw();return}
   if('mic' in m){const id=m.id||(src&&src.peer)||(N.ch&&N.ch.peer);if(src&&!m.id)src.vc=!!m.mic;if(N.host&&src&&!m.id)[N.ch,N.extra].forEach(c=>{if(c&&c!==src&&c.open)c.send(JSON.stringify({mic:!!m.mic,id:src.peer}))});window.vcRemote&&vcRemote(id,!!m.mic);return}
   if(m.own){const t=src||N.ch;t.who=m.who;t.own=m.own;if(t===N.ch)N.rown=m.own;if(N.host&&m.who&&window.isBanned&&isBanned(String(m.who.n||'').toLowerCase())){t.why='kick';try{t.send(JSON.stringify({kick:1,ban:1}))}catch(e){}setTimeout(()=>{try{t.close()}catch(e){}},150);return}if(N.host)lobby();return}
   if(m.need){note.textContent='Host picked '+NAMES[m.need]+'. Buy it in the game mode list (\u2605 '+COST[m.need]+').';return}
@@ -7692,16 +7693,19 @@ function netSlots(){
 }
 const netLocals=()=>netCount()?netSlots().filter(v=>v==='player').length:0;
 function netTable(){
-  const box=$('#setup'),info=window.netInfo&&netInfo();if(!box||!netCount()||!info.host)return;
-  slotInit();const k=netSlots(),teams=TEAM_OK.includes(PREF.gm),open=netCount()===2&&PREF.gm!=='bomb'&&PREF.gm!=='storm';
+  const box=$('#setup'),info=window.netInfo&&netInfo();if(!box||!netCount())return;
+  /* guests see the host's table, read-only; your own connected slot reads You */
+  const host=!!info.host,me=info.me>=0?info.me:host?0:1;
+  slotInit();const k=netSlots(),teams=host&&TEAM_OK.includes(PREF.gm),open=host&&netCount()===2&&PREF.gm!=='bomb'&&PREF.gm!=='storm';
   if(!Array.isArray(PREF.nlv)||PREF.nlv.length!==4)PREF.nlv=[5,5,5,5];
   const root=box.querySelector(':scope>.pvs')||box;
   [...root.children].forEach(e=>{if(!e.classList.contains('bindwrap'))e.remove()});
-  const TY=['none','player','cpu'],TN={none:'None',player:'Player',cpu:'CPU',conn:'Connected'};
+  const TY=['none','player','cpu'],TN={none:'None',player:'Local',cpu:'CPU',conn:'Connected'};
   const step=(cls,text,lo,hi,aria)=>'<div class="psstep '+cls+'"><button class="dn" aria-label="Previous '+aria+'"'+(lo?' disabled':'')+'>−</button><span>'+text+'</span><button class="up" aria-label="Next '+aria+'"'+(hi?' disabled':'')+'>+</button></div>';
   const t=document.createElement('div');t.className='pstable';
-  t.innerHTML=k.map((v,i)=>{const lv=PREF.nlv[i],c=v==='conn';return '<div class="pslot" data-s="'+i+'"><div class="psrow"><b>Player '+(i+1)+'</b>'+(c?'<div class="psstep stype" style="justify-content:center"><span>Connected</span></div>':step('stype',TN[v],!open||v==='none',!open||v==='cpu','type for player '+(i+1)))+step('steam','Team '+(PREF.slotTeam[i]+1),!teams||v==='none'||PREF.slotTeam[i]<=0,!teams||v==='none'||PREF.slotTeam[i]>=3,'team for player '+(i+1))+'</div>'+(v==='cpu'?'<div class="pslv"><button class="dn" aria-label="Lower CPU level"'+(lv<=1?' disabled':'')+'>−</button><span>Level '+lv+' · '+BAND(lv)+'</span><button class="up" aria-label="Higher CPU level"'+(lv>=25?' disabled':'')+'>+</button></div>':'')+'</div>'}).join('');
+  t.innerHTML=k.map((v,i)=>{const lv=PREF.nlv[i],c=v==='conn';return '<div class="pslot" data-s="'+i+'"><div class="psrow"><b>Player '+(i+1)+'</b>'+(c?'<div class="psstep stype" style="justify-content:center"><span>'+(i===me?'You':'Connected')+'</span></div>':step('stype',TN[v],!open||v==='none',!open||v==='cpu','type for player '+(i+1)))+step('steam','Team '+(PREF.slotTeam[i]+1),!teams||v==='none'||PREF.slotTeam[i]<=0,!teams||v==='none'||PREF.slotTeam[i]>=3,'team for player '+(i+1))+'</div>'+(v==='cpu'?'<div class="pslv"><button class="dn" aria-label="Lower CPU level"'+(!host||lv<=1?' disabled':'')+'>−</button><span>Level '+lv+' · '+BAND(lv)+'</span><button class="up" aria-label="Higher CPU level"'+(!host||lv>=25?' disabled':'')+'>+</button></div>':'')+'</div>'}).join('');
   root.prepend(t);
+  if(host)netBind(box,root,k);
   const redo=()=>{savePref();sfx.tap();setup();gateGo()};
   t.querySelectorAll('.pslot').forEach(r=>{const i=+r.dataset.s,on=(q,f)=>{const b=r.querySelector(q);if(b)b.onclick=()=>{f();redo()}};
     on('.stype .dn',()=>{PREF.nslots[i]=TY[TY.indexOf(k[i])-1]});on('.stype .up',()=>{PREF.nslots[i]=TY[TY.indexOf(k[i])+1]});
@@ -7709,6 +7713,23 @@ function netTable(){
     on('.pslv .dn',()=>{PREF.nlv[i]=Math.max(1,PREF.nlv[i]-1)});on('.pslv .up',()=>{PREF.nlv[i]=Math.min(25,PREF.nlv[i]+1)});
   });
 }
+/* Bind to account for Local players in an online lobby */
+function netBind(box,root,k){
+  const old=box.querySelector('.bindwrap'),open=old&&old.classList.contains('open');if(old)old.remove();
+  const rows=[2,3].filter(i=>k[i]==='player');if(!rows.length)return;
+  const clean=t=>String(t||'').replace(/[<>"&]/g,''),accs=linkAccts();
+  const name=l=>!l?'':String(l).startsWith('r:')?String(l).slice(2):((accs.find(a=>a.id===l)||{}).n||'');
+  const sum=()=>rows.map((_,n)=>clean(name(PREF.links[2+n]))).filter(Boolean).join(', ')||'Not bound';
+  const d=document.createElement('div');d.className='dd sdd bindwrap'+(open?' open':'');
+  d.innerHTML='<button type="button" class="ddbtn" aria-expanded="'+!!open+'"><span class="ddt"><b>Bind to account</b><small>'+sum()+'</small></span><span class="chev">'+ic('chev')+'</span></button><div class="ddwrap"><div class="ddin"><div class="grpbody lvcpus">'
+    +rows.map((i,n)=>'<div class="lkrow"><span class="lklab">Player '+(i+1)+'</span><input class="lkin" data-i="'+(2+n)+'" value="'+clean(name(PREF.links[2+n]))+'" placeholder="Type account name, press Enter" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Account name for Player '+(i+1)+'"></div>').join('')
+    +'</div><p class="mhint">If this Local player wins, your Stars from that match go to their account.</p></div></div>';
+  root.appendChild(d);
+  d.querySelectorAll('.lkin').forEach(x=>{x.onkeyup=e=>e.stopPropagation();x.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')x.blur()};
+    x.onchange=()=>{const n=+x.dataset.i,raw=clean(x.value).trim(),a=accs.find(v=>String(v.n).toLowerCase()===raw.toLowerCase());
+      PREF.links[n]=!raw?'':a?a.id:'r:'+raw;PREF.lkd[n]=raw;savePref();d.querySelector('.ddbtn small').textContent=sum()}});
+}
+window.netRedraw=()=>{try{setup()}catch(e){}};
 function slotTable(){
   const box=$('#setup');if(!box)return;if(netCount()){netTable();return}
   const root=box.querySelector(':scope>.pvs')||box,teams=TEAM_OK.includes(PREF.gm);
