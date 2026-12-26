@@ -649,7 +649,6 @@ small,.tleg{font-size:14px!important}
 #bomb .bkeys button:active:not(#_#_#_#_#_#_#_#_#_#_#_#_){translate:0 4px;box-shadow:none!important}
 #bomb .bkeys button:not(#_#_#_#_#_#_#_#_#_#_#_#_) *{color:#15151a!important;background-color:transparent}
 #bomb .bkeys button i:not(#_#_#_#_#_#_#_#_#_#_#_#_){background:#15151a!important}
-.nrow{display:grid;grid-template-columns:34px 1fr 90px;gap:6px;align-items:center;margin-bottom:6px}.nrow button{height:38px;border:2px solid var(--line);background:var(--card);color:var(--ink)}.nrow button:disabled{opacity:.55}
 #spchat{position:absolute;left:0;right:0;bottom:0;height:164px;box-sizing:border-box;z-index:9;background:var(--card);padding:4px 14px;display:flex;flex-direction:column;gap:3px;font-size:13px}#spchat .sl{height:40px;overflow:hidden}#spchat .sm{height:16px;text-align:center}#spchat .sr{display:flex;gap:4px}#spchat button{flex:1 1 0;min-width:0!important;width:0;height:36px!important;min-height:0!important;box-shadow:none!important;padding:0;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 #bword{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:space-around;align-items:center;pointer-events:none}#bword b{background:#2bd66a;color:#04210f;font-size:40px;padding:8px 24px;border:4px solid #04210f}#bword b:first-child{rotate:180deg}
 #spchat svg{width:18px;height:18px;vertical-align:middle}
@@ -661,23 +660,11 @@ small,.tleg{font-size:14px!important}
 #home#home>#mdrop:not(#_#_#_#_#_#_#_#_#_#_#_#_),#home#home>p:not(#_#_#_#_#_#_#_#_#_#_#_#_){grid-area:auto!important;grid-column:1/-1!important;grid-row:auto!important}
 body.inmenu #plist:not(#_#_#_#_#_#_#_#_#_#_#_#_){left:64px;pointer-events:none}
 @media(min-width:700px){body.inmenu #plist:not(#_#_#_#_#_#_#_#_#_#_#_#_){flex-direction:row;max-width:60vw;flex-wrap:wrap}}
-.nstep{display:flex;align-items:center;gap:4px;min-width:0}.nstep>span{flex:1;min-width:0;text-align:center;font-size:12px;line-height:1.1}.nrow .nstep button{flex:none;width:32px;padding:0;font-size:20px}
-/* one tidy card per player: square 36px buttons, never stretched */
-#menu .pstable:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_){display:flex!important;flex-direction:column;gap:8px;border:0!important;padding:0!important;background:none!important}
-#menu .nrow:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_){display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;gap:6px 6px!important;align-items:center;margin:0!important;padding:8px!important;border:2px solid var(--line)!important;background:var(--card);box-sizing:border-box}
-#menu .nrow>b:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_){grid-row:1/3;grid-column:1;text-align:center}
-#menu .nrow>.nstep,#menu .nrow>.nt:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_){grid-column:2;margin:0!important;width:100%!important;min-width:0}
-#menu .nrow .nstep:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_){display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px!important;gap:6px!important;align-items:center}
-#menu .nrow .nstep>button:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_){width:36px!important;height:36px!important;min-height:0!important;padding:0!important;font-size:20px!important;box-shadow:2px 2px 0 rgba(0,0,0,.25)!important;display:grid!important;place-items:center;text-align:center}
-#menu .nrow>.nt:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_){height:36px!important;min-height:0!important;padding:0!important;font-size:13px!important;box-shadow:none!important;border:2px dashed var(--line)!important}
-#menu .nrow>.nt:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_){display:grid!important;place-items:center;text-align:center}
-.nrow .nstep>span{text-align:center;font-size:13px;white-space:nowrap}
 /* wide layouts: each panel scrolls on its own instead of squeezing */
 @media(min-width:700px){#menu #home#home>#setup:not(#_#_#_#_#_#_#_#_#_#_#_#_){min-width:0;overflow-x:hidden!important}}
 /* wide screens: the message and Disconnect take their own slim rows under Start */
 @media(min-width:700px){#home#home>p:not(#_#_#_#_#_#_#_#_#_#_#_#_#_){grid-row:6!important;margin:0!important;font-size:12px}#home#home>#mdrop:not(#_#_#_#_#_#_#_#_#_#_#_#_#_){grid-row:7!important;justify-self:center;width:min(360px,100%)!important;height:42px!important;min-height:0!important}#home#home>#mdrop small{display:none}}
 html body #menu #home#home:not([hidden]):not(#_#_#_#_#_#_#_#_#_#_#_#_#_){height:calc(var(--appH,100dvh) / var(--z,1) - 32px)!important;max-height:calc(var(--appH,100dvh) / var(--z,1) - 32px)!important}
-#menu .nrow .nstep>button:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_),#menu .nrow>.nt:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_){display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;justify-items:center!important;text-align:center!important;line-height:1!important;gap:0!important}
 .cathead{font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;padding:6px 4px 0}
 #lpop{pointer-events:auto!important}#lpop button{display:block;width:100%;height:36px;margin-top:8px;font-size:14px}
 :not(#_#_#_#_#_#_#_#_#_#_#_#_),:not(#_#_#_#_#_#_#_#_#_#_#_#_)::before,:not(#_#_#_#_#_#_#_#_#_#_#_#_)::after{border-radius:0!important}
@@ -7660,6 +7647,7 @@ function slotOrder(){
 function slotSync(){
   slotInit();if(netCount()){const n=netCount();PREF.vs=n>=4?'quad':n===3?'trio':'2p';
     if(n===2){const k=netSlots();PREF.cpus=k.filter(v=>v==='cpu').length;
+      {const lv=[2,3].filter(i=>k[i]==='cpu').map(i=>(PREF.nlv||[])[i]||5);if(lv.length){PREF.lvl=lv[0];PREF.lvls=[...lv,lv[0],lv[0],lv[0]].slice(0,4)}}
       if(TEAM_OK.includes(PREF.gm)&&CFG[PREF.gm]){/* seats: guest, host, local players, CPUs */
         const order=[1,0,...[2,3].filter(i=>k[i]==='player'),...[2,3].filter(i=>k[i]==='cpu')],u=[...new Set(order.map(i=>PREF.slotTeam[i]))].sort(),on=u.length>1&&u.length<order.length;
         CFG[PREF.gm].teams=on?u.length:0;PREF.teamOf=[-1,-1,-1,-1];if(on)order.forEach((i,g)=>PREF.teamOf[g]=u.indexOf(PREF.slotTeam[i]));saveM()}}
@@ -7705,13 +7693,21 @@ function netSlots(){
 const netLocals=()=>netCount()?netSlots().filter(v=>v==='player').length:0;
 function netTable(){
   const box=$('#setup'),info=window.netInfo&&netInfo();if(!box||!netCount()||!info.host)return;
-  slotInit();const k=netSlots(),teams=TEAM_OK.includes(PREF.gm),TY=['none','player','cpu'],NM={none:'None',player:'Local Player',cpu:'CPU',conn:'Connected'};
+  slotInit();const k=netSlots(),teams=TEAM_OK.includes(PREF.gm),open=netCount()===2&&PREF.gm!=='bomb'&&PREF.gm!=='storm';
+  if(!Array.isArray(PREF.nlv)||PREF.nlv.length!==4)PREF.nlv=[5,5,5,5];
+  const root=box.querySelector(':scope>.pvs')||box;
+  [...root.children].forEach(e=>{if(!e.classList.contains('bindwrap'))e.remove()});
+  const TY=['none','player','cpu'],TN={none:'None',player:'Player',cpu:'CPU',conn:'Connected'};
+  const step=(cls,text,lo,hi,aria)=>'<div class="psstep '+cls+'"><button class="dn" aria-label="Previous '+aria+'"'+(lo?' disabled':'')+'>−</button><span>'+text+'</span><button class="up" aria-label="Next '+aria+'"'+(hi?' disabled':'')+'>+</button></div>';
   const t=document.createElement('div');t.className='pstable';
-  t.innerHTML=k.map((v,i)=>'<div class="nrow" data-s="'+i+'"><b>P'+(i+1)+'</b>'+(v==='conn'?'<button class="nt" disabled>'+NM[v]+'</button>':'<span class="nstep"><button data-d="-1" aria-label="Remove from P'+(i+1)+'"'+(v==='none'||netCount()!==2?' disabled':'')+'>−</button><span>'+NM[v]+'</span><button data-d="1" aria-label="Add to P'+(i+1)+'"'+(v==='cpu'||netCount()!==2?' disabled':'')+'>+</button></span>')+'<span class="nstep nm">'+[-1,1].map(d=>'<button data-d="'+d+'" aria-label="'+(d<0?'Lower':'Raise')+' P'+(i+1)+' team"'+(!teams||v==='none'||PREF.slotTeam[i]===(d<0?0:3)?' disabled':'')+'>'+(d<0?'−':'+')+'</button>').join('<span>Team '+(PREF.slotTeam[i]+1)+'</span>')+'</span></div>').join('');
-  (box.querySelector(':scope>.pvs')||box).prepend(t);
-  t.querySelectorAll('.nrow').forEach(r=>{const i=+r.dataset.s,redo=()=>{savePref();sfx.tap();setup();gateGo()};
-    r.querySelectorAll('.nstep:not(.nm) button').forEach(b=>b.onclick=()=>{PREF.nslots[i]=TY[Math.max(0,Math.min(2,TY.indexOf(k[i])+ +b.dataset.d))];redo()});
-    r.querySelectorAll('.nm button').forEach(b=>b.onclick=()=>{PREF.slotTeam[i]=Math.max(0,Math.min(3,PREF.slotTeam[i]+ +b.dataset.d));redo()})});
+  t.innerHTML=k.map((v,i)=>{const lv=PREF.nlv[i],c=v==='conn';return '<div class="pslot" data-s="'+i+'"><div class="psrow"><b>Player '+(i+1)+'</b>'+(c?'<div class="psstep stype" style="justify-content:center"><span>Connected</span></div>':step('stype',TN[v],!open||v==='none',!open||v==='cpu','type for player '+(i+1)))+step('steam','Team '+(PREF.slotTeam[i]+1),!teams||v==='none'||PREF.slotTeam[i]<=0,!teams||v==='none'||PREF.slotTeam[i]>=3,'team for player '+(i+1))+'</div>'+(v==='cpu'?'<div class="pslv"><button class="dn" aria-label="Lower CPU level"'+(lv<=1?' disabled':'')+'>−</button><span>Level '+lv+' · '+BAND(lv)+'</span><button class="up" aria-label="Higher CPU level"'+(lv>=25?' disabled':'')+'>+</button></div>':'')+'</div>'}).join('');
+  root.prepend(t);
+  const redo=()=>{savePref();sfx.tap();setup();gateGo()};
+  t.querySelectorAll('.pslot').forEach(r=>{const i=+r.dataset.s,on=(q,f)=>{const b=r.querySelector(q);if(b)b.onclick=()=>{f();redo()}};
+    on('.stype .dn',()=>{PREF.nslots[i]=TY[TY.indexOf(k[i])-1]});on('.stype .up',()=>{PREF.nslots[i]=TY[TY.indexOf(k[i])+1]});
+    on('.steam .dn',()=>{PREF.slotTeam[i]--});on('.steam .up',()=>{PREF.slotTeam[i]++});
+    on('.pslv .dn',()=>{PREF.nlv[i]=Math.max(1,PREF.nlv[i]-1)});on('.pslv .up',()=>{PREF.nlv[i]=Math.min(25,PREF.nlv[i]+1)});
+  });
 }
 function slotTable(){
   const box=$('#setup');if(!box)return;if(netCount()){netTable();return}
